@@ -1,9 +1,7 @@
 <?php
 
-namespace App\Infrastructure\Services;
+namespace App\Services;
 
-use App\Domain\Services\TranslatorInterface;
-use App\Domain\Services\TranslatorUnavailableException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 

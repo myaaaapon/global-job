@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Domain\Entities\Job;
+use App\Models\Job;
 
 class GetJobRequest extends FormRequest
 {

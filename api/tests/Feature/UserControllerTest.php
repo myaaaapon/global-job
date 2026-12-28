@@ -2,13 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Application\Contracts\UserUseCaseInterface;
-use App\Domain\Entities\User;
-use App\Domain\Entities\UserStatus;
+use App\Models\User;
+use App\Models\UserStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 /**
@@ -113,7 +111,11 @@ class UserControllerTest extends TestCase
         $this->assertGuestIsRejected('GET', '/api/users', $user);
 
         $headers = $this->bearer($user);
-        $match = $this->expectedItem($this->createItem(['php']), ['php']);
+        /**
+         * 認証が必須のため非会員の応答では確かめられず、JobResource にない項目が落ちることで確かめる。
+         * score は Item の列だが、JobResource は返さない。
+         */
+        $match = $this->expectedItem($this->createItem(['php'], ['score' => 1]), ['php']);
         $this->createItem(['go']);
         $profile = [
             'id' => $user->id,
@@ -133,22 +135,6 @@ class UserControllerTest extends TestCase
         $response = $this->send('GET', '/api/users', $headers);
         $this->assertStatusCode(200, $response, '一致する求人が5件ある情報を取得できる');
         $this->assertCount(4, $response->json('data.match'), '一致する求人は4件まで');
-
-        /**
-         * 認証が必須のため非会員の応答では確かめられず、JobResource にない項目が落ちることで確かめる。
-         * ルートはコントローラを使い回すため、捨ててからユースケースを差し替える。
-         */
-        foreach (Route::getRoutes() as $route) {
-            $route->flushController();
-        }
-        $this->mock(UserUseCaseInterface::class)
-            ->shouldReceive('getUserWithMatchingItems')
-            ->once()
-            ->andReturn(['match' => [$match + ['score' => 1]]] + $profile);
-
-        $response = $this->send('GET', '/api/users', $headers);
-        $this->assertStatusCode(200, $response, '差し替えた内容を取得できる');
-        $this->assertSameJson([$match], $response->json('data.match'), '一致する求人は JobResource で組み立てる');
     }
 
     /** @test */

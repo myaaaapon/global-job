@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Domain\Entities\UserStatus;
+use App\Models\UserStatus;
 
 class AddStatusIdToUsersTable extends Migration
 {

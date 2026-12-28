@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Application\Contracts\TranslateJobsUseCaseInterface;
-use App\Domain\Services\TranslatorUnavailableException;
+use App\Actions\Job\TranslateAction;
+use App\Services\TranslatorUnavailableException;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
@@ -30,10 +30,10 @@ class TranslateJobs extends Command
      * コマンドの実行
      * スケジューラから実行すると画面の出力は残らないため、失敗はログにも書きます。
      *
-     * @param TranslateJobsUseCaseInterface $useCase
+     * @param TranslateAction $translate
      * @return int 終了コード
      */
-    public function handle(TranslateJobsUseCaseInterface $useCase): int
+    public function handle(TranslateAction $translate): int
     {
         $limit = filter_var($this->option('limit'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         if ($limit === false) {
@@ -45,7 +45,7 @@ class TranslateJobs extends Command
         $this->info('翻訳を開始します。');
 
         try {
-            $result = $useCase->translate($limit);
+            $result = $translate($limit);
         } catch (TranslatorUnavailableException $e) {
             Log::error('batch:translate を中断しました。' . $e->getMessage());
             $this->error($e->getMessage());

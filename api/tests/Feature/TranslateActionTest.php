@@ -1,43 +1,49 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Feature;
 
-use App\Application\UseCases\TranslateJobsUseCase;
-use App\Domain\Entities\HtmlTag;
-use App\Domain\Entities\Job;
-use App\Domain\Repositories\TranslationRepositoryInterface;
-use App\Domain\Services\TranslatorInterface;
-use App\Domain\Services\TranslatorUnavailableException;
-use Mockery;
-use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
-use PHPUnit\Framework\TestCase;
+use App\Actions\Job\TranslateAction;
+use App\Models\Company;
+use App\Models\Country;
+use App\Models\HtmlTag;
+use App\Models\Item;
+use App\Models\Job;
+use App\Models\Language;
+use App\Models\Site;
+use App\Services\TranslatorInterface;
+use App\Services\TranslatorUnavailableException;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Mockery\MockInterface;
+use Tests\TestCase;
 
-class TranslateJobsUseCaseTest extends TestCase
+/**
+ * 翻訳サービスだけを置き換え、保存した内容は DB で確かめる。
+ */
+class TranslateActionTest extends TestCase
 {
-    use MockeryPHPUnitIntegration;
+    use RefreshDatabase;
 
-    private $repository;
-
-    private $translator;
-
-    private $useCase;
+    private MockInterface $translator;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->repository = Mockery::mock(TranslationRepositoryInterface::class);
-        $this->translator = Mockery::mock(TranslatorInterface::class);
-        $this->useCase = new TranslateJobsUseCase($this->repository, $this->translator);
+        $this->translator = $this->mock(TranslatorInterface::class);
     }
 
-    private function htmlTag(int $id): HtmlTag
+    private function htmlTag(int $number): HtmlTag
     {
-        $htmlTag = new HtmlTag();
-        $htmlTag->id = $id;
-        $htmlTag->setRelation('job', new Job(['content' => "content{$id}"]));
+        $site = Site::firstOrCreate(['name' => 'Example'], ['home_url' => 'https://example.com/']);
+        $job = Job::create(['site_id' => $site->id, 'url' => "https://example.com/{$number}", 'content' => "content{$number}"]);
+        $language = Language::firstOrCreate(['name' => '日本語']);
 
-        return $htmlTag;
+        return HtmlTag::create(['job_id' => $job->id, 'title' => 'title', 'body' => 'body', 'language_id' => $language->id]);
+    }
+
+    private function translate(int $limit): array
+    {
+        return $this->app->make(TranslateAction::class)($limit);
     }
 
     private function response(array $overrides = []): array
@@ -52,7 +58,7 @@ class TranslateJobsUseCaseTest extends TestCase
 
     public function test_values_are_normalized_before_saving(): void
     {
-        $this->repository->shouldReceive('getUntranslated')->with(5)->andReturn(collect([$this->htmlTag(1)]));
+        $htmlTag = $this->htmlTag(1);
         $this->translator->shouldReceive('translate')->with('content1')->andReturn($this->response([
             'title' => str_repeat('あ', 255),
             'body' => '<script>x</script><p>本文</p>',
@@ -61,24 +67,23 @@ class TranslateJobsUseCaseTest extends TestCase
             'image_url' => 'javascript:alert(1)',
             'tag' => ['PHP', 'PHP', '', null, 'Go'],
         ]));
-        $this->repository->shouldReceive('save')->once()->with(1, Mockery::on(function (array $translation) {
-            return $translation === [
-                'title' => str_repeat('あ', 255),
-                'body' => 'x本文',
-                'company_name' => 'ABC',
-                'company_country_name' => '日本',
-                'company_address' => '記載なし',
-                'price' => '500000',
-                'category_name' => 'その他',
-                'contract_type_name' => 'その他',
-                'remote_name' => 'その他',
-                'published_at' => null,
-                'image_url' => null,
-                'tags' => ['PHP', 'Go'],
-            ];
-        }));
 
-        $this->assertSame(['translated' => 1, 'failed' => 0], $this->useCase->translate(5));
+        $this->assertSame(['translated' => 1, 'failed' => 0], $this->translate(5));
+
+        $item = Item::sole();
+        $this->assertSame($htmlTag->id, (int) $item->html_tag_id);
+        $this->assertSame(str_repeat('あ', 255), $item->title);
+        $this->assertSame('x本文', $item->body);
+        $this->assertSame('ABC', $item->company->name);
+        $this->assertSame('日本', $item->company->country->name);
+        $this->assertSame('記載なし', $item->company->address);
+        $this->assertSame('500000', $item->price);
+        $this->assertSame('その他', $item->category->name);
+        $this->assertSame('その他', $item->contractType->name);
+        $this->assertSame('その他', $item->remote->name);
+        $this->assertNull($item->published_at);
+        $this->assertNull($item->image_url);
+        $this->assertSame(['PHP', 'Go'], $item->itemTags->map->tag->pluck('name')->all());
     }
 
     /**
@@ -86,13 +91,14 @@ class TranslateJobsUseCaseTest extends TestCase
      */
     public function test_unusable_response_is_marked_as_failed(?array $response, string $reason): void
     {
-        $this->repository->shouldReceive('getUntranslated')->andReturn(collect([$this->htmlTag(1)]));
-        $this->repository->shouldReceive('companyExists')->andReturn(false);
+        $htmlTag = $this->htmlTag(1);
         $this->translator->shouldReceive('translate')->andReturn($response);
-        $this->repository->shouldReceive('markFailed')->once()->with(1, $reason);
-        $this->repository->shouldNotReceive('save');
 
-        $this->assertSame(['translated' => 0, 'failed' => 1], $this->useCase->translate(10));
+        $this->assertSame(['translated' => 0, 'failed' => 1], $this->translate(10));
+
+        $this->assertNotNull($htmlTag->fresh()->translation_failed_at);
+        $this->assertSame($reason, $htmlTag->fresh()->translation_failed_reason);
+        $this->assertSame(0, Item::count());
     }
 
     public function unusableResponses(): array
@@ -110,23 +116,30 @@ class TranslateJobsUseCaseTest extends TestCase
 
     public function test_country_is_not_required_for_existing_company(): void
     {
-        $this->repository->shouldReceive('getUntranslated')->andReturn(collect([$this->htmlTag(1)]));
-        $this->repository->shouldReceive('companyExists')->with('ABC')->andReturn(true);
+        $this->htmlTag(1);
+        $country = Country::create(['name' => '日本']);
+        Company::create(['name' => 'ABC', 'address' => 'Tokyo', 'country_id' => $country->id]);
         $this->translator->shouldReceive('translate')->andReturn($this->response(['company_country_name' => null]));
-        $this->repository->shouldReceive('save')->once();
 
-        $this->assertSame(['translated' => 1, 'failed' => 0], $this->useCase->translate(10));
+        $this->assertSame(['translated' => 1, 'failed' => 0], $this->translate(10));
+
+        $this->assertSame(1, Item::count());
     }
 
     public function test_service_error_stops_without_marking(): void
     {
-        $this->repository->shouldReceive('getUntranslated')->andReturn(collect([$this->htmlTag(1), $this->htmlTag(2)]));
+        $this->htmlTag(1);
+        $this->htmlTag(2);
         $this->translator->shouldReceive('translate')->once()->andThrow(new TranslatorUnavailableException('error'));
-        $this->repository->shouldNotReceive('markFailed');
-        $this->repository->shouldNotReceive('save');
 
-        $this->expectException(TranslatorUnavailableException::class);
+        try {
+            $this->translate(10);
+            $this->fail('例外が投げられていない');
+        } catch (TranslatorUnavailableException $e) {
+            $this->assertSame('error', $e->getMessage());
+        }
 
-        $this->useCase->translate(10);
+        $this->assertSame(0, HtmlTag::whereNotNull('translation_failed_at')->count());
+        $this->assertSame(0, Item::count());
     }
 }

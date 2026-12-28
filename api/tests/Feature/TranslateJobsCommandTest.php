@@ -2,13 +2,12 @@
 
 namespace Tests\Feature;
 
-use App\Domain\Entities\Company;
-use App\Domain\Entities\HtmlTag;
-use App\Domain\Entities\Item;
-use App\Domain\Entities\Job;
-use App\Domain\Entities\Tag;
-use App\Domain\Repositories\JobRepositoryInterface;
-use App\Domain\Repositories\TranslationRepositoryInterface;
+use App\Actions\Job\ShowAction;
+use App\Models\Company;
+use App\Models\HtmlTag;
+use App\Models\Item;
+use App\Models\Job;
+use App\Models\Tag;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
@@ -134,7 +133,7 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(1, Tag::where('name', 'PHP')->count());
 
         /** API の詳細が読める形で保存されていること */
-        $this->assertSame('New Company', $this->app->make(JobRepositoryInterface::class)->getJobById($item->id)['company']['name']);
+        $this->assertSame('New Company', $this->app->make(ShowAction::class)($item->id)->company->name);
 
         /** 2回目は対象がないため、API を呼ばず行も増えない */
         $this->assertSame(0, $this->artisan('batch:translate'));
@@ -578,15 +577,23 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(str_repeat('あ', 21845), Item::sole()->body);
     }
 
+    /**
+     * 手動実行が重なると、対象を選んでから保存するまでの間に、別の実行が保存し得る。
+     */
     public function test_saving_twice_does_not_duplicate_item(): void
     {
         $htmlTag = $this->createHtmlTag();
-        Http::fake(['*' => Http::response($this->completion($this->translation()))]);
+        $companies = Company::count();
+        Http::fake(function () use ($htmlTag) {
+            $this->createItem([], ['html_tag_id' => $htmlTag->id]);
+
+            return Http::response($this->completion($this->translation()));
+        });
+
         $this->assertSame(0, $this->artisan('batch:translate'));
 
-        $this->app->make(TranslationRepositoryInterface::class)->save($htmlTag->id, []);
-
-        $this->assertSame(1, Item::count());
+        $this->assertSame(1, Item::where('html_tag_id', $htmlTag->id)->count());
+        $this->assertSame($companies, Company::count());
     }
 
     public function test_missing_key_fails_without_calling_api(): void

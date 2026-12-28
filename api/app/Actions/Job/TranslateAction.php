@@ -1,13 +1,25 @@
 <?php
 
-namespace App\Application\UseCases;
+namespace App\Actions\Job;
 
-use App\Application\Contracts\TranslateJobsUseCaseInterface;
-use App\Domain\Repositories\TranslationRepositoryInterface;
-use App\Domain\Services\TranslatorInterface;
-use App\Domain\Services\TranslatorUnavailableException;
+use App\Models\Category;
+use App\Models\Company;
+use App\Models\ContractType;
+use App\Models\Country;
+use App\Models\HtmlTag;
+use App\Models\Item;
+use App\Models\ItemTag;
+use App\Models\Remote;
+use App\Models\Tag;
+use App\Services\TranslatorInterface;
+use App\Services\TranslatorUnavailableException;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
-class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
+/**
+ * 未翻訳の求人を翻訳して保存する。
+ */
+class TranslateAction
 {
     /**
      * string 型のカラムに入る文字数
@@ -76,47 +88,41 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     ];
 
     /**
-     * @var TranslationRepositoryInterface
-     */
-    private $translationRepository;
-
-    /**
      * @var TranslatorInterface
      */
     private $translator;
 
-    public function __construct(TranslationRepositoryInterface $translationRepository, TranslatorInterface $translator)
+    public function __construct(TranslatorInterface $translator)
     {
-        $this->translationRepository = $translationRepository;
         $this->translator = $translator;
     }
 
     /**
-     * 未翻訳の求人を翻訳して保存します。保存できない翻訳結果は、失敗として記録します。
+     * 保存できない翻訳結果は、失敗として記録する。
      *
      * @param int $limit 1回に翻訳する件数の上限
      * @return array{translated: int, failed: int}
-     * @throws TranslatorUnavailableException 翻訳サービスを呼び出せない場合
+     * @throws TranslatorUnavailableException 翻訳サービスを呼び出せない場合。それまでに保存した分は残る
      */
-    public function translate(int $limit): array
+    public function __invoke(int $limit): array
     {
         $result = ['translated' => 0, 'failed' => 0];
 
-        foreach ($this->translationRepository->getUntranslated($limit) as $htmlTag) {
+        foreach ($this->untranslated($limit) as $htmlTag) {
             $content = mb_scrub((string) $htmlTag->job->content, 'UTF-8');
             $visible = $this->removeInvisible($content);
 
             /** 指示の上書きを試みる原文は、モデルに送らない */
             if ($this->attemptsOverride($content)) {
-                $this->translationRepository->recordSuspiciousInput($htmlTag->id, 'instruction_override');
-                $this->translationRepository->markFailed($htmlTag->id, 'instruction_override');
+                $this->recordSuspiciousInput($htmlTag->id, 'instruction_override');
+                $this->markFailed($htmlTag->id, 'instruction_override');
                 $result['failed']++;
                 continue;
             }
 
             /** 不可視の文字は通常のページにも混ざるため、記録して取り除いたうえで翻訳する */
             if ($visible !== $content) {
-                $this->translationRepository->recordSuspiciousInput($htmlTag->id, 'invisible_characters');
+                $this->recordSuspiciousInput($htmlTag->id, 'invisible_characters');
             }
 
             $response = $this->translator->translate($visible);
@@ -124,16 +130,125 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
             $translation = $response === null ? null : $this->normalize($response, $reason);
 
             if ($translation === null) {
-                $this->translationRepository->markFailed($htmlTag->id, $reason);
+                $this->markFailed($htmlTag->id, $reason);
                 $result['failed']++;
                 continue;
             }
 
-            $this->translationRepository->save($htmlTag->id, $translation);
+            $this->save($htmlTag->id, $translation);
             $result['translated']++;
         }
 
         return $result;
+    }
+
+    /**
+     * アイテムがなく、翻訳の失敗も記録されていない HTML タグを、求人とあわせて古い順に取得する。
+     *
+     * @param int $limit 取得する件数の上限
+     * @return Collection HtmlTag の一覧
+     */
+    private function untranslated(int $limit): Collection
+    {
+        return HtmlTag::with('job')
+            ->whereDoesntHave('item')
+            ->whereNull('translation_failed_at')
+            ->orderBy('id')
+            ->limit($limit)
+            ->get();
+    }
+
+    /**
+     * 翻訳結果を1つのトランザクションで保存する。対象にアイテムがすでにある場合は何もしない。
+     *
+     * @param int $htmlTagId
+     * @param array<string, mixed> $translation 検証済みの翻訳結果
+     * @return void
+     */
+    private function save(int $htmlTagId, array $translation): void
+    {
+        DB::transaction(function () use ($htmlTagId, $translation) {
+            /** 手動実行が重なってもアイテムが重複しないように、対象の行をロックしてから確かめる */
+            $htmlTag = HtmlTag::lockForUpdate()->findOrFail($htmlTagId);
+            if ($htmlTag->item()->exists()) {
+                return;
+            }
+
+            $item = Item::create([
+                'html_tag_id' => $htmlTag->id,
+                'title' => $translation['title'],
+                'body' => $translation['body'],
+                'company_id' => $this->findOrCreateCompany($translation)->id,
+                'price' => $translation['price'],
+                'category_id' => Category::firstOrCreate(['name' => $translation['category_name']])->id,
+                'contract_type_id' => ContractType::firstOrCreate(['name' => $translation['contract_type_name']])->id,
+                'remote_id' => Remote::firstOrCreate(['name' => $translation['remote_name']])->id,
+                'published_at' => $translation['published_at'],
+                'image_url' => $translation['image_url'],
+            ]);
+
+            /** 再試行で成功した行に、前回の失敗の理由を残さない */
+            $htmlTag->newQuery()->whereKey($htmlTag->id)->update(['translation_failed_reason' => null]);
+
+            foreach ($translation['tags'] as $name) {
+                /** DB の照合順序では大文字と小文字の違う名前が同じタグになるため、firstOrCreate で重複を防ぐ */
+                ItemTag::firstOrCreate([
+                    'item_id' => $item->id,
+                    'tag_id' => Tag::firstOrCreate(['name' => $name])->id,
+                ]);
+            }
+        });
+    }
+
+    /**
+     * 翻訳の失敗を日時と理由で記録する。
+     *
+     * @param int $htmlTagId
+     * @param string $reason 失敗の理由を表す識別子
+     * @return void
+     */
+    private function markFailed(int $htmlTagId, string $reason): void
+    {
+        HtmlTag::whereKey($htmlTagId)->update(['translation_failed_at' => now(), 'translation_failed_reason' => $reason]);
+    }
+
+    /**
+     * 原文に不審な内容を検知したことを記録する。
+     */
+    private function recordSuspiciousInput(int $htmlTagId, string $reason): void
+    {
+        HtmlTag::whereKey($htmlTagId)->update(['suspicious_input' => $reason]);
+    }
+
+    /**
+     * 会社が名前で登録されているかを返す。
+     *
+     * @param string $name 会社名
+     * @return bool
+     */
+    private function companyExists(string $name): bool
+    {
+        return Company::where('name', $name)->exists();
+    }
+
+    /**
+     * 会社を名前で引き、なければ国とともに登録する。登録済みの会社は上書きしない。
+     *
+     * @param array $translation
+     * @return Company
+     */
+    private function findOrCreateCompany(array $translation): Company
+    {
+        $company = Company::where('name', $translation['company_name'])->first();
+        if ($company) {
+            return $company;
+        }
+
+        return Company::create([
+            'name' => $translation['company_name'],
+            'address' => $translation['company_address'],
+            'country_id' => Country::firstOrCreate(['name' => $translation['company_country_name']])->id,
+        ]);
     }
 
     private function removeInvisible(string $text): string
@@ -142,10 +257,10 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     }
 
     /**
-     * タグや文字参照、全角の英字で言い回しを分断されても見つけられるように、読み替えた形も調べます。
-     * コメントや属性もモデルに届くため、原文そのものも対象にします。
+     * タグや文字参照、全角の英字で言い回しを分断されても見つけられるように、読み替えた形も調べる。
+     * コメントや属性もモデルに届くため、原文そのものも対象にする。
      *
-     * 不可視の文字は、単語の中に挟む形と区切りに使う形があるため、取り除いた形と空白にした形の両方を調べます。
+     * 不可視の文字は、単語の中に挟む形と区切りに使う形があるため、取り除いた形と空白にした形の両方を調べる。
      *
      * @param string $content 原文
      */
@@ -173,11 +288,11 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     }
 
     /**
-     * 翻訳結果を検証し、カラムに入る値へ整えます。
-     * 想定外のキー、型、長さ、文字種があれば、指示を上書きされた可能性があるため全体を保存しません。
-     * 本文は長い求人が正当にあり得るため、長さでは失敗にせず、カラムに入る大きさに切り詰めます。
-     * 題名、本文、会社名は代わりの値を作れないため必須です。
-     * 国は新しく登録する会社にだけ必要です。
+     * 翻訳結果を検証し、カラムに入る値へ整える。
+     * 想定外のキー、型、長さ、文字種があれば、指示を上書きされた可能性があるため全体を保存しない。
+     * 本文は長い求人が正当にあり得るため、長さでは失敗にせず、カラムに入る大きさに切り詰める。
+     * 題名、本文、会社名は代わりの値を作れないため必須である。
+     * 国は新しく登録する会社にだけ必要である。
      *
      * @param array $response
      * @param string $reason 保存できない場合に、理由を表す識別子を入れる
@@ -235,7 +350,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
             return null;
         }
 
-        if ($country === null && !$this->translationRepository->companyExists($companyName)) {
+        if ($country === null && !$this->companyExists($companyName)) {
             $reason = 'no_country';
 
             return null;
@@ -283,7 +398,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     }
 
     /**
-     * 1行の項目に長い文章が入るのは想定外のため、受け付けません。
+     * 1行の項目に長い文章が入るのは想定外のため、受け付けない。
      *
      * @param array $values 文字列か null の配列
      * @param int $length 上限の文字数
@@ -300,7 +415,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     }
 
     /**
-     * 1行の項目の URL は誘導に使われ得るため、調べます。
+     * 1行の項目の URL は誘導に使われ得るため、調べる。
      *
      * @param array $values 文字列か null の配列
      */
@@ -316,7 +431,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     }
 
     /**
-     * 1行の項目を整えます。改行とタブは空白にします。
+     * 1行の項目を整える。改行とタブは空白にする。
      *
      * @param mixed $value
      * @return string|null 文字列や数値でない場合と、空の場合は null
@@ -329,7 +444,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     }
 
     /**
-     * 原文は外部サイトから集めたもので、訳文にも HTML や不可視の文字が混ざり得るため、取り除きます。
+     * 原文は外部サイトから集めたもので、訳文にも HTML や不可視の文字が混ざり得るため、取り除く。
      *
      * @param mixed $value
      * @return string|null 文字列や数値でない場合と、空の場合は null
@@ -360,7 +475,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     }
 
     /**
-     * 画面のリンクや画像に使う値のため、http と https 以外は受け付けません。
+     * 画面のリンクや画像に使う値のため、http と https 以外は受け付けない。
      *
      * @param mixed $value
      * @return string|null
