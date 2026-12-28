@@ -1,28 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\Application\Controllers;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Response;
 use App\Http\Requests\CreateUserRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Http\Resources\UserResource;
 use App\Application\Contracts\UserUseCaseInterface as UserUseCase;
 use Illuminate\Http\JsonResponse;
 
 class UserController extends Controller
 {
-    private $userUseCase;
-
-    /**
-     * UserControllerのコンストラクタ
-     *
-     * @param  UserUseCase  $userUseCase
-     */
-    public function __construct(UserUseCase $userUseCase)
-    {
-        $this->userUseCase = $userUseCase;
-    }
+    public function __construct(private UserUseCase $userUseCase) {}
 
     /**
      * ユーザーをログインさせる。
@@ -56,7 +46,7 @@ class UserController extends Controller
      * @param  CreateUserRequest $request
      * @return \Illuminate\Http\JsonResponse JSONレスポンス
      */
-    public function createUser(CreateUserRequest $request): JsonResponse
+    public function store(CreateUserRequest $request): JsonResponse
     {
         $tagIds = $request->input('tag', []);
         $tagIds = array_map(fn ($tag) => $tag['id'], $tagIds);
@@ -73,13 +63,13 @@ class UserController extends Controller
     /**
      * ユーザー情報を取得する。
      *
-     * @return \Illuminate\Http\JsonResponse JSONレスポンス
+     * @return UserResource ユーザー情報のリソース
      */
-    public function getUserWithMatchingItems(): JsonResponse
+    public function show(): UserResource
     {
         $user = $this->userUseCase->getUserWithMatchingItems();
 
-        return response()->json($user, Response::HTTP_OK);
+        return new UserResource($user);
     }
 
     /**
@@ -88,7 +78,7 @@ class UserController extends Controller
      * @param  UpdateUserRequest $request
      * @return \Illuminate\Http\JsonResponse JSONレスポンス
      */
-    public function updateUser(UpdateUserRequest $request): JsonResponse
+    public function update(UpdateUserRequest $request): JsonResponse
     {
         $request->user()->id;
         $tagIds = $request->input('tag', []);
@@ -109,7 +99,7 @@ class UserController extends Controller
      * @return \Illuminate\Http\JsonResponse JSONレスポンス
      * @throws \Illuminate\Database\Eloquent\ModelNotFoundException モデルが見つからなかった場合の例外
      */
-    public function deleteUser(): JsonResponse
+    public function destroy(): JsonResponse
     {
         $this->userUseCase->deleteUser();
         return response()->json(['message' => 'Delete successfully'], Response::HTTP_OK);

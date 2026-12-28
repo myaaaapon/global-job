@@ -1,6 +1,7 @@
 # global-job
 
-このリポジトリは `api/` と `batch/` の2つで構成されます。
+このリポジトリのアプリケーションは `api/` にあります。
 
-- `api/`: 求人情報を提供する Laravel の API
-- `batch/`: 未翻訳の求人を翻訳して保存するバッチ
+- `api/`: 求人情報を提供する Laravel の API と、未翻訳の求人を翻訳して保存するバッチ
+
+起動手順とバッチの動かし方は [docs/development.md](docs/development.md) にあります。

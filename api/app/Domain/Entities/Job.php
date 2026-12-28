@@ -22,13 +22,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Job extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'jobs';
-
-    /**
      * フィルアブル属性
      *
      * @var array

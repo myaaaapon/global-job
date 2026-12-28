@@ -18,13 +18,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class ContractType extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'contract_types';
-
-    /**
      * フィルアブル属性
      *
      * @var array

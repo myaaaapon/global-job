@@ -4,7 +4,7 @@ AI コーディングエージェントがこのリポジトリで作業する�
 
 ## 進め方
 
-1. 着手前に対象の issue を読む。issue がなければ起票してから始める。
+1. 着手前に対象の issue を読む。issue がなければ起票してから始める。issue には「課題」と「方針」を書き、作業中に方針が変わったら issue を直す。
 2. 仕様に曖昧な点や矛盾があれば、推測で進めずに質問する。
 3. 1つの Pull Request では原則1つの issue を扱う。指示されていないリファクタリングはしない。
 4. 変更後は [docs/review.md](docs/review.md) の「確認する観点」で自己点検する。
@@ -16,41 +16,54 @@ AI コーディングエージェントがこのリポジトリで作業する�
 
 ### ブランチ名と Pull Request のタイトル
 
-- ブランチ名は `feature/<issue番号>-<内容>` にする。内容は英小文字とハイフンで書く（例: `feature/8-ai-dev-rules`）。
+- ブランチ名は `feature/<issue番号>` にする（例: `feature/8`）。
 - 接頭辞は、迷う余地をなくすため `feature/` に統一する。不具合の修正も、文書だけの変更も同じである。
 - ブランチ名の issue 番号は、代表の1つだけにする。
 - Pull Request のタイトルは `[#<issue番号>] <内容>` にする（例: `[#8] AI を使った開発の規約とレビュー観点を文書化する`）。GitHub はタイトルの `#8` をリンクにしないため、角括弧で番号だと分かる形にする。
 - 例外として複数の issue を閉じる場合は、まとめた理由を本文に書き、タイトルは `[#7][#23]` のように並べる。
 - タイトルの番号は `Closes` の代わりにならない。本文にも `Closes #<番号>` を書く。
 - issue のない作業はしない。
-- この命名規則は、新しく作るブランチと Pull Request に適用する。開いている #19、#20、#21 のブランチは改名せず、過去の Pull Request には遡って適用しない。
+- この命名規則は、新しく作るブランチと Pull Request に適用する。既存のブランチは改名せず、過去の Pull Request には遡って適用しない。
 - GitHub でブランチを改名すると、そのブランチを base にする Pull Request は追従するが、head にする Pull Request は閉じる。Pull Request を開いているブランチは改名しない。
 
 ## Pull Request の本文
 
-- [テンプレート](.github/pull_request_template.md)の「課題」「方針」「検証方法」を埋める。
+- [テンプレート](.github/pull_request_template.md)の「課題と方針」「対応内容」「却下した AI の提案」「証跡」を埋める。
+- 「課題と方針」は issue へのリンク（`Closes #<番号>`）だけを書く。複数の issue をまとめた場合は、その理由を1行で添える。
+- issue のない作業はしないため、Pull Request は必ず issue を閉じる。
+- 「対応内容」には、実際に変えたことを書く。issue と違う判断をした場合は、その理由も書く。
 - AI の提案を却下した箇所は、理由とともに「却下した AI の提案」に書く。
-- 「課題」「方針」「却下した AI の提案」は、合わせて 500 文字以内にする。コードブロックの中も数える。見出し行、HTML コメント、改行は数えない。
-- 「検証方法」には証跡を `<details><summary>証跡</summary>` で畳んで貼る。証跡は文字数に数えない。
-- 証跡は、実行したコマンドと出力をそのまま貼り、要約しない。終了コード、テスト件数、マイグレーション件数など、数で言えるものを含める。
-- 実行していないコマンドや、得ていない出力を書かない。
+- 本文は全体で 500 文字以内にする。証跡、コードブロック、チェックボックス、署名の行も数える。テンプレートの4つの見出し行、行頭の HTML コメント、URL、改行は数えない。証跡を外さないのは、そこに長文を書けないようにするためである。
+- 作成済みの Pull Request の本文は、この形式に書き換えない。手元の情報が出ている箇所を消す場合は除く。
 
-文字数は次のコマンドで数える。
+文字数は次のコマンドで数える。以前の形式の本文は数え直さない。
 
 ```
-gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; s/<!--.*?-->//gs; s/^## 検証方法.*//ms; s/^#{2,3} .*$//mg; s/\n//g; print length, "\n"'
+gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; s/^<!--.*?-->//gms; s/^## (?:課題と方針|対応内容|却下した AI の提案|証跡)[ \t]*$//mg; s{https?://[!-~]+}{}g; s/\n//g; print length, "\n"'
 ```
+
+このコマンドは完全ではない。コードブロックの中でも、行頭の HTML コメント、テンプレートと同じ見出し行、URL は数えない。
+
+### 証跡の書き方
+
+公開リポジトリに手元の情報が出るため、コマンドの出力をそのまま貼らない。Pull Request の本文とコメント、レビュー、issue のすべてに適用する。
+
+- 証跡は、数で言える要約にする（例: テスト 63 件が通過、終了コード 0、マイグレーション 20 件）。
+- 画面を見せるときは、スクリーンショットを貼る。
+- CI の結果は Actions の URL を貼る。出力を転記しない。
+- 貼る前に、パス、ホスト名、ユーザー名、環境変数、秘密情報が混ざっていないかを確かめる。スクリーンショットも同じである。
+- 迷ったら貼らない。
+- 実行していないコマンドや、得ていない出力を書かない。要約してよいことと、事実でないことを書いてよいことは別である。
 
 ## 構成
 
 | パス | 内容 |
 |---|---|
 | `api/` | 求人情報を提供する Laravel 8 の API |
-| `batch/` | 未翻訳の求人を翻訳して保存するバッチ |
 | `web/` | 求人の検索と詳細を表示する Next.js の画面。API には未接続 |
 | `docs/` | 開発の進め方に関する文書 |
 
-`batch/` は単体では動かない。`TranslateJobs.php` は `App\Console\Commands` 名前空間の Artisan コマンドで、`api/` の `App\Domain\Entities` に依存する。現状は実行できない（#14）。エンティティやマイグレーションを変えるときは、`batch/` への影響も確認する。
+未翻訳の求人を翻訳して保存するバッチは、`api/` の Artisan コマンド `batch:translate` である。エンティティやマイグレーションを変えるときは、バッチへの影響も確認する。
 
 - 文書を増やさない。新しいファイルを作る前に、既存の文書に追記できないかを考える。
 - 置き場所は次の表に限る。`README.md` は対象外である。
@@ -71,15 +84,16 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 | 層 | 置くもの | 依存してよい先 |
 |---|---|---|
+| `Console` | Artisan コマンド | `Application/Contracts`、`Domain` の例外の型 |
 | `Http` | ルートから呼ばれるコントローラ、FormRequest、ミドルウェア | `Application/Contracts`、定数を持つ `Domain/Entities` |
 | `Application` | ユースケース（`UseCases`）とそのインターフェース（`Contracts`） | `Domain`、ページネータと `ModelNotFoundException` の型 |
-| `Domain` | エンティティ（`Entities`）とリポジトリのインターフェース（`Repositories`） | どの層にも依存しない |
-| `Infrastructure` | リポジトリの実装（`Repositories`） | `Domain` |
+| `Domain` | エンティティ（`Entities`）、リポジトリと外部サービスのインターフェース（`Repositories`、`Services`） | どの層にも依存しない |
+| `Infrastructure` | リポジトリと外部サービスの実装（`Repositories`、`Services`） | `Domain` |
 
-- コントローラは `api/app/Http/Controllers/Application/Controllers/` に置く。
+- コントローラは `api/app/Http/Controllers/` に置く。
 - コントローラはユースケースのインターフェースを呼ぶ。クエリを書かず、リポジトリを直接呼ばない。
 - ユースケースはリポジトリのインターフェースを呼ぶ。HTTP のリクエストとレスポンスを知らない。
-- クエリと永続化は `Infrastructure` に書く。
+- クエリと永続化、外部 API の呼び出しは `Infrastructure` に書く。
 - インターフェースと実装の対応は `AppServiceProvider` に登録する。
 - エンティティは Eloquent モデルであり、`Domain` は Eloquent とページネータの型に依存している。この依存と、表に挙げた `Application` の依存は、現状の設計として認める。
 - モデルは `api/app/Domain/Entities` に置き、`app/Models` は作らない。テストでユーザーを作るときは `UserFactory::new()` を使う（`User` は `HasFactory` を使っていないため、`User::factory()` は呼べない）。`php artisan make:model` は `Domain/Entities/Xxx` のように指定する（名前だけだと `app/` 直下に作られる）。
@@ -115,7 +129,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 - ファイル名は `XxxTest.php` にする。
 - 外部 API はモックする。テストから実際に呼ばない。
-- `batch/` のテストの置き場所は未定である（#14 で決める）。
+- バッチのテストも上の表に従う。コマンドは Feature に置く。
 - テストはメモリ上の SQLite で実行し（`api/phpunit.xml`）、CI は `.github/workflows/test.yml` で定義している。実行手順は `docs/development.md` に従う。このファイルがないブランチでは、実行環境が未整備である（#7）。
 - 実行していないテストを、通ったと報告しない。実行できない場合は、その理由を書く。
 
