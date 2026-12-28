@@ -35,6 +35,7 @@ docker compose exec app php artisan db:seed
 ```sh
 docker compose up -d                        # 起動
 docker compose exec app php artisan test    # テスト
+docker compose exec app composer analyse    # 静的解析
 docker compose logs -f app                  # ログ
 docker compose down                         # 停止 (DB のデータは残る)
 docker compose down -v                      # 停止して DB のデータも消す

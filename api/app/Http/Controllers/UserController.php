@@ -12,6 +12,9 @@ use Illuminate\Http\JsonResponse;
 
 class UserController extends Controller
 {
+    /**
+     * @param UserUseCase $userUseCase
+     */
     public function __construct(private UserUseCase $userUseCase) {}
 
     /**

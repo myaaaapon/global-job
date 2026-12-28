@@ -25,16 +25,33 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
 
     private const OTHER = 'その他';
 
+    /**
+     * @var TranslationRepositoryInterface
+     */
     private $translationRepository;
 
+    /**
+     * @var TranslatorInterface
+     */
     private $translator;
 
+    /**
+     * @param TranslationRepositoryInterface $translationRepository
+     * @param TranslatorInterface $translator
+     */
     public function __construct(TranslationRepositoryInterface $translationRepository, TranslatorInterface $translator)
     {
         $this->translationRepository = $translationRepository;
         $this->translator = $translator;
     }
 
+    /**
+     * 未翻訳の求人を翻訳して保存します。保存できない翻訳結果は、失敗として記録します。
+     *
+     * @param int $limit 1回に翻訳する件数の上限
+     * @return array{translated: int, failed: int}
+     * @throws \App\Domain\Services\TranslatorUnavailableException 翻訳サービスを呼び出せない場合
+     */
     public function translate(int $limit): array
     {
         $result = ['translated' => 0, 'failed' => 0];

@@ -1,0 +1,27 @@
+includes:
+    - ./vendor/nunomaduro/larastan/extension.neon
+    - ./phpstan-baseline.neon
+
+parameters:
+    paths:
+        - app
+        - phpstan
+    # 2 以上はコードを直さないと通らないため、1 にしている
+    level: 1
+
+rules:
+    - Tools\PHPStan\RequirePhpDocRule
+    - Tools\PHPStan\CommentStyleRule
+    # PHPDoc の型の検査は本来レベル 2 以上だが、この2つはレベル 1 でも有効にする
+    - PHPStan\Rules\PhpDoc\InvalidPhpDocTagValueRule
+    - PHPStan\Rules\PhpDoc\InvalidThrowsPhpDocValueRule
+
+services:
+    -
+        class: PHPStan\Rules\PhpDoc\IncompatiblePhpDocTypeRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: PHPStan\Rules\PhpDoc\IncompatiblePropertyPhpDocTypeRule
+        tags:
+            - phpstan.rules.rule
