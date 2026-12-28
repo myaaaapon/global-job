@@ -6,6 +6,7 @@ use Illuminate\Http\Response;
 use App\Http\Requests\CreateUserRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Http\Resources\UserResource;
 use App\Application\Contracts\UserUseCaseInterface as UserUseCase;
 use Illuminate\Http\JsonResponse;
 
@@ -62,13 +63,13 @@ class UserController extends Controller
     /**
      * ユーザー情報を取得する。
      *
-     * @return \Illuminate\Http\JsonResponse JSONレスポンス
+     * @return UserResource ユーザー情報のリソース
      */
-    public function show(): JsonResponse
+    public function show(): UserResource
     {
         $user = $this->userUseCase->getUserWithMatchingItems();
 
-        return response()->json($user, Response::HTTP_OK);
+        return new UserResource($user);
     }
 
     /**
