@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useOptimistic, useRef, useTransition, type ReactNode } from 'react';
-import { EMPTY_FILTERS, SORT_ORDERS, type JobFilters } from '@/lib/api/jobs';
+import { EMPTY_FILTERS, type JobFilters, type SortOrder } from '@/lib/api/jobs';
 import type { Messages } from '@/lib/i18n/messages';
 import { toQueryString, type IdKey } from '@/lib/searchParams';
 import styles from './JobSearch.module.css';
@@ -18,13 +18,15 @@ type Props = {
   t: Messages;
   filters: JobFilters;
   facets: Facet[];
+  /** 選べる並び順 */
+  sorts: readonly SortOrder[];
   total: number;
   /** サーバーで描画した検索結果 */
   children: ReactNode;
 };
 
 /** 条件は URL に持たせ、変更のたびにサーバーで絞り込み直す */
-export function JobSearch({ t, filters, facets, total, children }: Props) {
+export function JobSearch({ t, filters, facets, sorts, total, children }: Props) {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const [current, setCurrent] = useOptimistic(filters);
@@ -118,10 +120,10 @@ export function JobSearch({ t, filters, facets, total, children }: Props) {
                 <select
                   value={current.sort}
                   onChange={(event) =>
-                    apply({ sort: SORT_ORDERS.find((order) => order === event.target.value) })
+                    apply({ sort: sorts.find((order) => order === event.target.value) })
                   }
                 >
-                  {SORT_ORDERS.map((order) => (
+                  {sorts.map((order) => (
                     <option key={order} value={order}>
                       {t[`sort_${order}`]}
                     </option>
@@ -130,15 +132,6 @@ export function JobSearch({ t, filters, facets, total, children }: Props) {
               </label>
             </div>
             {children}
-            {/* API に接続するまでは、モックと同じ見た目だけの表示 */}
-            <div className={styles.pager} aria-hidden="true">
-              <span className={styles.current}>1</span>
-              <span>2</span>
-              <span>3</span>
-              <span className={styles.gap}>…</span>
-              <span>43</span>
-              <span>›</span>
-            </div>
           </div>
         </div>
       </main>

@@ -3,10 +3,10 @@ import { setLocale, setViewer } from '@/lib/actions';
 import type { RequestContext } from '@/lib/api/jobs';
 import { LOCALES, messages } from '@/lib/i18n/messages';
 import { VIEWERS } from '@/lib/preferences';
+import { PendingLink } from './PendingLink';
 import styles from './SiteHeader.module.css';
 import ui from './ui.module.css';
 
-/** 会員登録、マイページ、ご利用ガイドなどは画面が未実装のため、リンク先は # にしている */
 export function SiteHeader({ locale, viewer }: RequestContext) {
   const t = messages[locale];
   const member = viewer === 'member';
@@ -16,8 +16,8 @@ export function SiteHeader({ locale, viewer }: RequestContext) {
         <div className={`${ui.wrap} ${styles.utilityInner}`}>
           <span className={styles.lead}>{t.tagline}</span>
           <span className={styles.spacer} />
-          <a href="#">{t.help}</a>
-          <a href="#">{t.contact}</a>
+          <PendingLink title={t.not_ready}>{t.help}</PendingLink>
+          <PendingLink title={t.not_ready}>{t.contact}</PendingLink>
           <form action={setLocale} className={styles.langSel}>
             {LOCALES.map((code) => (
               <button key={code} name="locale" value={code} aria-pressed={code === locale}>
@@ -38,7 +38,7 @@ export function SiteHeader({ locale, viewer }: RequestContext) {
             <Link href="/jobs" aria-current="page">
               {t.nav_search}
             </Link>
-            <a href="#">{member ? t.nav_mypage : t.nav_register}</a>
+            <PendingLink title={t.not_ready}>{member ? t.nav_mypage : t.nav_register}</PendingLink>
           </nav>
           <div className={styles.right}>
             <span className={styles.viewAs}>
@@ -52,9 +52,9 @@ export function SiteHeader({ locale, viewer }: RequestContext) {
               </form>
             </span>
             {!member && (
-              <a className={ui.btnSm} href="#">
+              <PendingLink className={ui.btnSm} title={t.not_ready}>
                 {t.nav_register}
-              </a>
+              </PendingLink>
             )}
           </div>
         </div>

@@ -46,7 +46,8 @@
   text-align: center;
 }
 
-.btn:hover {
+/** where は詳細度を増やさず、.btnLine の指定が勝つ状態を保つ */
+.btn:hover:where(:not([aria-disabled='true'])) {
   background-image: none;
   background-color: var(--accent-dark);
   border-color: var(--accent-dark);

@@ -17,6 +17,16 @@ export type RequestContext = {
 export const SORT_ORDERS = ['new', 'high', 'low'] as const;
 export type SortOrder = (typeof SORT_ORDERS)[number];
 
+/** 非会員は報酬順を使えない。値を隠しても、並び順から大小が分かるため */
+export function allowedSorts(viewer: Viewer): readonly SortOrder[] {
+  return viewer === 'member' ? SORT_ORDERS : ['new'];
+}
+
+/** 閲覧者に許されない並び順は、新着順に置き換える */
+export function restrictFilters(filters: JobFilters, viewer: Viewer): JobFilters {
+  return allowedSorts(viewer).includes(filters.sort) ? filters : { ...filters, sort: 'new' };
+}
+
 /**
  * 画面の絞り込み条件。
  * 現在の API が受け付けるのは category_id、country_id、remote_id（各1つ）、tag、limit だけで、
@@ -47,7 +57,7 @@ export async function getJobs(
   filters: JobFilters,
   context: RequestContext,
 ): Promise<Paginated<Job>> {
-  const data = searchJobs(filters, context);
+  const data = searchJobs(restrictFilters(filters, context.viewer), context);
   return { data, current_page: 1, last_page: 1, per_page: data.length, total: data.length };
 }
 

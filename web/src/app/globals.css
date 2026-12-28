@@ -24,6 +24,11 @@ a {
   text-decoration: none;
 }
 
+/** 未実装のリンク。押せないことをカーソルで示し、ホバーの見た目は変えない */
+a[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
 img {
   display: block;
   max-width: 100%;

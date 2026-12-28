@@ -1,5 +1,6 @@
 import { messages, type Locale, type Messages } from '@/lib/i18n/messages';
 import { CREDITS } from '@/lib/mock/content';
+import { PendingLink } from './PendingLink';
 import styles from './SiteFooter.module.css';
 import ui from './ui.module.css';
 
@@ -40,7 +41,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               </li>
               {links.map((key) => (
                 <li key={key}>
-                  <a href="#">{t[key]}</a>
+                  <PendingLink title={t.not_ready}>{t[key]}</PendingLink>
                 </li>
               ))}
             </ul>

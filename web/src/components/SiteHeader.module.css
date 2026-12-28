@@ -16,7 +16,7 @@
   margin-left: auto;
 }
 
-.utility a:hover {
+.utility a[href]:hover {
   color: var(--on-dark);
 }
 
@@ -86,7 +86,7 @@
   border-bottom: 2px solid transparent;
 }
 
-.nav a:hover {
+.nav a[href]:hover {
   color: var(--main);
 }
 

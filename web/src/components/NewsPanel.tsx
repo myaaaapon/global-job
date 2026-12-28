@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { messages, type Locale } from '@/lib/i18n/messages';
 import { NEWS } from '@/lib/mock/content';
+import { PendingLink } from './PendingLink';
 import styles from './JobDetail.module.css';
 import ui from './ui.module.css';
 
@@ -15,7 +16,7 @@ export function NewsPanel({ locale }: { locale: Locale }) {
             <div>
               <div className={styles.newsDate}>{item.d}</div>
               <h3>
-                <a href="#">{item.t[locale]}</a>
+                <PendingLink title={messages[locale].not_ready}>{item.t[locale]}</PendingLink>
               </h3>
             </div>
           </li>

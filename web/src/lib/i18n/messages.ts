@@ -70,6 +70,7 @@ const ja = {
   view_detail: '詳細を見る',
   credit_more: 'ほか',
   credit_sep: '、',
+  not_ready: '準備中です',
 };
 
 export type Messages = Record<keyof typeof ja, string>;
@@ -140,6 +141,7 @@ const en: Messages = {
   view_detail: 'View details',
   credit_more: 'ほか',
   credit_sep: '、',
+  not_ready: 'Not available yet',
 };
 
 export const messages: Record<Locale, Messages> = { ja, en };

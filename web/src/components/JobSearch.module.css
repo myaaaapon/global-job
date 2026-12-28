@@ -101,45 +101,6 @@
     calc(100% - 0.5rem) 0.8125rem;
 }
 
-/** ページャ */
-.pager {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--sp-1);
-  margin-top: var(--sp-5);
-}
-
-.pager a,
-.pager span {
-  min-width: var(--sp-8);
-  height: var(--sp-8);
-  display: grid;
-  place-items: center;
-  font-size: var(--fs-md);
-  border: 1px solid var(--base-line);
-  background: var(--base-surface);
-  border-radius: var(--radius);
-  color: var(--main-link);
-}
-
-.pager a:hover {
-  background: var(--main-tint);
-}
-
-.pager .current {
-  background: var(--main);
-  border-color: var(--main);
-  color: var(--on-dark);
-  font-weight: 700;
-}
-
-.pager .gap {
-  border: 0;
-  background: transparent;
-  color: var(--ink-3);
-}
-
 /** 狭い画面では入力と検索ボタンを縦に積む */
 @media (width <= 47.5rem) {
   .searchRow {

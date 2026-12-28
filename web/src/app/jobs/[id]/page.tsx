@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import styles from '@/components/JobDetail.module.css';
 import { JobList } from '@/components/JobList';
 import { NewsPanel } from '@/components/NewsPanel';
+import { PendingLink } from '@/components/PendingLink';
 import ui from '@/components/ui.module.css';
 import { getJob } from '@/lib/api/jobs';
 import { ago } from '@/lib/format';
@@ -144,9 +145,9 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]'>)
                       <br />
                       {t.unlock_p}
                     </p>
-                    <a className={ui.btnBlock} href="#">
+                    <PendingLink className={ui.btnBlock} title={t.not_ready}>
                       {t.unlock_btn}
-                    </a>
+                    </PendingLink>
                   </div>
                 )}
               </div>

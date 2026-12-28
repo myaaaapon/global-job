@@ -149,7 +149,7 @@
   font-weight: 600;
 }
 
-.news h3 a:hover {
+.news h3 a[href]:hover {
   color: var(--main-link);
   text-decoration: underline;
 }

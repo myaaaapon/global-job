@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { JobList } from '@/components/JobList';
 import { JobSearch } from '@/components/JobSearch';
 import ui from '@/components/ui.module.css';
-import { EMPTY_FILTERS, getJobs } from '@/lib/api/jobs';
+import { allowedSorts, EMPTY_FILTERS, getJobs, restrictFilters } from '@/lib/api/jobs';
 import { buildFacets } from '@/lib/facets';
 import { messages } from '@/lib/i18n/messages';
 import { getPreferences } from '@/lib/preferences';
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function JobsPage({ searchParams }: PageProps<'/jobs'>) {
   const context = await getPreferences();
   const t = messages[context.locale];
-  const filters = parseFilters(await searchParams);
+  const filters = restrictFilters(parseFilters(await searchParams), context.viewer);
   const [result, all] = await Promise.all([
     getJobs(filters, context),
     getJobs(EMPTY_FILTERS, context),
@@ -34,6 +34,7 @@ export default async function JobsPage({ searchParams }: PageProps<'/jobs'>) {
       <JobSearch
         t={t}
         filters={filters}
+        sorts={allowedSorts(context.viewer)}
         facets={buildFacets(all.data, context.locale)}
         total={result.total}
       >
