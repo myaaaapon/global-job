@@ -26,3 +26,7 @@ jobs:
           coverage: none
 
       - run: make check-api
+
+      # 既知の advisory は #63 で扱うため、失敗を表示して続ける
+      - run: make audit
+        continue-on-error: true

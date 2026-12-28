@@ -63,7 +63,7 @@ make up
 
 `node_modules` と `.next` は名前付きボリュームに置き、手元と共有しない。依存はコンテナの起動時に `npm ci` で入れるため、`web/package-lock.json` が変わったら `make down` してから `make up` する。
 
-CI は `Makefile` の `check-api` と `check-web` を `DOCKER=0` で呼ぶ。手元の `make check` は同じコマンドをコンテナ内で実行する。違いは、手元では `api/.env` と `APP_KEY` があれば作り直さないことである。
+CI は `Makefile` の `check-api`、`audit`、`check-web` を `DOCKER=0` で呼ぶ。手元の `make check` は同じコマンドを同じ順序でコンテナ内で実行する。違いは、手元では `api/.env` と `APP_KEY` があれば作り直さないことである。
 
 ### 構成の選定
 

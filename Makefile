@@ -11,7 +11,7 @@ WEB := docker compose run --rm --no-deps web
 CHECK_WEB := docker compose run --rm --no-deps web-check
 endif
 
-.PHONY: help up down reset logs seed fresh test analyse format translate schedule check check-api check-web check-ports install-api env key
+.PHONY: help up down reset logs seed fresh test analyse format translate schedule check check-api audit check-web check-ports install-api env key
 
 help: ## コマンドの一覧を表示する
 	@awk 'BEGIN { FS = ":.*## " } /^[a-z-]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -28,7 +28,7 @@ down: ## 停止する (DB のデータは残る)
 	docker compose down
 
 reset: ## 停止し、DB のデータと導入済みの node_modules を消す
-	docker compose down -v
+	docker compose --profile check down -v
 
 logs: ## api と web のログを表示し続ける
 	docker compose logs -f app web
@@ -54,15 +54,18 @@ translate: ## 翻訳バッチを実行する (料金がかかる。件数は LIM
 schedule: ## スケジューラを手元で動かす (キーがあれば毎時の翻訳で料金がかかる)
 	docker compose exec app php artisan schedule:work
 
+# 既知の advisory は #63 で扱うため、audit は失敗しても続ける
 check: ## CI と同じ検査を同じ順序で実行する
 	@$(MAKE) check-api
+	-@$(MAKE) audit
 	@$(MAKE) check-web
 
-# composer audit の既知の advisory は #63 で扱うため、報告だけにして失敗させない
-check-api: ## api の検査だけを実行する
+check-api: ## api の検査を実行する (audit を除く)
 	$(API) composer validate
 	@$(MAKE) install-api env key analyse test
-	-$(API) composer audit --locked
+
+audit: ## api の依存の脆弱性を調べる (既知の指摘があり失敗する)
+	$(API) composer audit --locked
 
 check-web: ## web の検査だけを実行する
 	$(CHECK_WEB) npm ci
@@ -84,10 +87,16 @@ key:
 
 # 他のプロセスが使うポートでも Docker は起動に成功することがあり、その場合 URL は別のアプリを開く
 check-ports:
-	@for entry in app:8000:$${APP_PORT:-8000}:APP_PORT db:3306:$${DB_FORWARD_PORT:-3306}:DB_FORWARD_PORT web:3000:$${WEB_PORT:-3000}:WEB_PORT; do \
+	@if ! command -v lsof >/dev/null; then \
+		echo "lsof がないため、ポートが使用中かは確認しない。"; exit 0; \
+	fi; \
+	busy=; args=; \
+	for entry in app:8000:$${APP_PORT:-8000}:APP_PORT db:3306:$${DB_FORWARD_PORT:-3306}:DB_FORWARD_PORT web:3000:$${WEB_PORT:-3000}:WEB_PORT; do \
 		IFS=:; set -- $$entry; unset IFS; \
-		[ "$$(docker compose port $$1 $$2 2>/dev/null)" = "127.0.0.1:$$3" ] && continue; \
-		if command -v lsof >/dev/null && lsof -nP -iTCP:$$3 -sTCP:LISTEN >/dev/null; then \
-			echo "$$3 番ポートは使用中。make up $$4=<空きポート> で指定する。"; exit 1; \
+		if [ "$$(docker compose port $$1 $$2 2>/dev/null)" != "127.0.0.1:$$3" ] && lsof -nP -iTCP:$$3 -sTCP:LISTEN >/dev/null; then \
+			echo "$$3 番ポートは使用中。"; busy=1; args="$$args $$4=<空きポート>"; \
+		elif [ "$$3" != "$$2" ]; then \
+			args="$$args $$4=$$3"; \
 		fi; \
-	done
+	done; \
+	if [ -n "$$busy" ]; then echo "make up$$args で指定する。"; exit 1; fi

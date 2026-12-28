@@ -29,9 +29,22 @@ make up
 make seed
 ```
 
-`make up` は `api/.env` の作成、依存の導入、api と web の起動、マイグレーションを行う。初回はイメージと依存の取得に数分かかる。`make seed` は空の DB に一度だけ実行する。停止は `make down` で行う。
+`make up` は `api/.env` の作成、依存の導入、api と web の起動、マイグレーションを行う。初回はイメージと依存の取得に数分かかる。`make seed` は空の DB に一度だけ実行する。
 
 `make up` が `Failed to open directory` で失敗した場合は、もう一度実行する。
+
+## 停止と後片付け
+
+```sh
+make down     # 停止する。DB のデータは残る
+make reset    # 停止し、DB のデータと名前付きボリュームを消す
+```
+
+どちらもイメージは残る。`api/.env` と `api/vendor/` も残る。
+
+## 別の場所の clone
+
+プロジェクト名は固定のため、別の場所の clone で `make up` すると、同じコンテナと DB を引き継ぐ。`make reset` はその DB を消す。分けるには[複数の clone や worktree で使う場合](docs/development.md#複数の-clone-や-worktree-で使う場合)に従う。
 
 ## 確認できる URL
 
@@ -44,7 +57,7 @@ make seed
 
 ## ポートが使用中の場合
 
-`make up` は 8000、3306、3000 番のどれかが使用中なら、起動せずに終了する。空いているポートを指定する。URL の番号も指定した値になる。
+`make up` は 8000、3306、3000 番のどれかが使用中なら、起動せずに終了する。この確認には `lsof` を使い、ない環境では確認しないことを表示して続ける。使用中の場合は空いているポートを指定する。URL の番号も指定した値になる。
 
 ```sh
 make up APP_PORT=8001 DB_FORWARD_PORT=3307 WEB_PORT=3001
