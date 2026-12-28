@@ -226,6 +226,7 @@ class TranslateJobsCommandTest extends TestCase
         $error = fn (string $code) => [400, ['error' => ['code' => $code, 'message' => 'response-body']]];
 
         return [
+            'broken json' => [200, $this->completion('{"title": "response-body",}')],
             'null content' => [200, ['choices' => [['message' => ['content' => null], 'finish_reason' => 'content_filter']]]],
             'context length' => $error('context_length_exceeded'),
             'content policy' => $error('content_policy_violation'),
