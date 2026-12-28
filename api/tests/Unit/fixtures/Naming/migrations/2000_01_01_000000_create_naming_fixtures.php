@@ -62,6 +62,8 @@ class CreateNamingFixtures extends Migration
             $table->decimal('tax_rate', 8, 2);
             $table->float('score');
             $table->decimal('total', 8, 2);
+            $table->string('legacy_price');
+            $table->date('announced_on');
             $table->softDeletes();
             $table->timestamps();
             $table->foreign('editor')->references('id')->on('authors');
@@ -73,16 +75,79 @@ class CreateNamingFixtures extends Migration
             $table->unsignedBigInteger('book_id')->index();
         });
         Schema::create('genre_book', function (Blueprint $table) {
+            $table->id();
             $table->unsignedBigInteger('genre_id')->index();
+            $table->unsignedBigInteger('book_id')->index();
+            $table->timestamps();
+        });
+        Schema::create('authors_genres', function (Blueprint $table) {
+            $table->unsignedBigInteger('author_id')->index();
+            $table->unsignedBigInteger('genre_id')->index();
+        });
+
+        /** 以下は改名を求めると誤りになるか、判断できないため、報告しない */
+        Schema::create('items', function (Blueprint $table) {
+            $table->id();
+        });
+        Schema::create('orders', function (Blueprint $table) {
+            $table->id();
+        });
+        Schema::create('order_items', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('order_id')->index();
+            $table->unsignedBigInteger('item_id')->index();
+            $table->integer('quantity');
+        });
+        Schema::create('social_accounts', function (Blueprint $table) {
+            $table->unsignedBigInteger('author_id')->index();
+            $table->string('provider_id');
+        });
+        Schema::create('follows', function (Blueprint $table) {
+            $table->unsignedBigInteger('follower_id');
+            $table->unsignedBigInteger('followed_id');
+        });
+        Schema::create('likes', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('author_id')->index();
+            $table->unsignedBigInteger('item_id')->index();
+            $table->timestamps();
+        });
+        Schema::create('genre_item', function (Blueprint $table) {
+            $table->unsignedBigInteger('genre_id')->index();
+            $table->unsignedBigInteger('item_id')->index();
+            $table->integer('position');
+        });
+        Schema::create('order_book', function (Blueprint $table) {
+            $table->unsignedBigInteger('order_id')->index();
             $table->unsignedBigInteger('book_id')->index();
             $table->integer('position');
         });
-        /** 外部キーだけを持つ中間テーブル。違反する */
-        Schema::create('links', function (Blueprint $table) {
+        Schema::create('cache', function (Blueprint $table) {
+            $table->string('key')->primary();
+        });
+        Schema::create('media', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('author_id')->index();
-            $table->unsignedBigInteger('genre_id')->index();
-            $table->timestamps();
+        });
+        Schema::create('externals', function (Blueprint $table) {
+            $table->id();
+            /** 外部の ID は外部キーではない */
+            $table->string('external_id');
+            $table->string('price_id');
+            $table->unsignedBigInteger('telegram_id');
+            $table->unsignedBigInteger('media_id')->index();
+            $table->unsignedBigInteger('analysis_id');
+            /** 複合索引の2番目も索引があるとみなす */
+            $table->unsignedBigInteger('item_id');
+            $table->unique(['external_id', 'item_id']);
+            /** 金額そのものではない */
+            $table->string('price_url');
+            $table->string('salary_note');
+            $table->string('price_per_unit');
+        });
+
+        /** 意図した違反は、設定で除外する */
+        Schema::create('legacy_record', function (Blueprint $table) {
+            $table->id();
         });
 
         /** 違反しない中間テーブル */

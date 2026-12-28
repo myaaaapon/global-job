@@ -176,11 +176,6 @@ parameters:
 			path: database/migrations/2023_07_24_193159_create_companies_table.php
 
 		-
-			message: "#^Foreign key jobs\\.site_id has no explicit index or unique\\.$#"
-			count: 1
-			path: database/migrations/2023_07_24_193159_create_jobs_table.php
-
-		-
 			message: "#^Foreign key html_tags\\.job_id has no explicit index or unique\\.$#"
 			count: 1
 			path: database/migrations/2023_07_24_193727_create_html_tags_table.php

@@ -28,10 +28,23 @@ class Book extends Model
         'tax_rate' => 'decimal:2',
         'score' => 'float',
         'total' => AsStringable::class,
+        /** PHP の組み込みクラス名と同じ指定は、独自のキャストではない */
+        'ratio' => 'datetime',
     ];
 
     /** @var string[] */
     protected $dates = ['sold_on'];
+
+    /**
+     * アクセサがあるカラムは、キャストがなくても報告しない。
+     *
+     * @param string|null $value
+     * @return string
+     */
+    public function getAnnouncedOnAttribute(?string $value): string
+    {
+        return (string) $value;
+    }
 
     public function redundantHasMany(): HasMany
     {

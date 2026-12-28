@@ -3,6 +3,7 @@
 namespace Tools\PHPStan;
 
 use Illuminate\Support\Facades\DB;
+use Throwable;
 
 /**
  * マイグレーションをメモリ上の SQLite で実行し、適用後のスキーマを読み取る。
@@ -13,7 +14,8 @@ class MigrationSchema
 {
     /**
      * @param string[] $files
-     * @return array<string, array{file: string, columns: array<string, array{type: string, file: string}>, indexed: string[], foreign: array<string, string>}>
+     * @return array<string, array{file: string, columns: array<string, array{type: string, file: string}>, indexed: string[], foreign: array<string, array{table: string, column: string|null}>}>
+     * @throws MigrationFailedException
      */
     public function read(array $files): array
     {
@@ -47,7 +49,11 @@ class MigrationSchema
 
             $tables = [];
             foreach ($files as $file) {
-                $migrator->run([$file]);
+                try {
+                    $migrator->run([$file]);
+                } catch (Throwable $e) {
+                    throw new MigrationFailedException($file, $e);
+                }
                 $tables = $this->inspect($tables, $file);
             }
 
@@ -73,7 +79,7 @@ class MigrationSchema
      *
      * @param array<string, array<string, mixed>> $previous
      * @param string $file
-     * @return array<string, array{file: string, columns: array<string, array{type: string, file: string}>, indexed: string[], foreign: array<string, string>}>
+     * @return array<string, array{file: string, columns: array<string, array{type: string, file: string}>, indexed: string[], foreign: array<string, array{table: string, column: string|null}>}>
      */
     private function inspect(array $previous, string $file): array
     {
@@ -92,17 +98,13 @@ class MigrationSchema
                     $indexed[] = $column->name;
                 }
             }
+            /** 複合索引は、何番目の列でも索引があるとみなす */
             foreach (DB::select("pragma index_list(\"{$table}\")") as $index) {
-                $parts = array_column(DB::select("pragma index_info(\"{$index->name}\")"), 'name');
-                $indexed[] = $parts[0];
-                /** morphs() の索引は (x_type, x_id) の順で、x_id は先頭にならない */
-                if (isset($parts[1]) && preg_replace('/_type$/', '_id', $parts[0]) === $parts[1]) {
-                    $indexed[] = $parts[1];
-                }
+                $indexed = array_merge($indexed, array_column(DB::select("pragma index_info(\"{$index->name}\")"), 'name'));
             }
             $foreign = [];
             foreach (DB::select("pragma foreign_key_list(\"{$table}\")") as $key) {
-                $foreign[$key->from] = $key->table;
+                $foreign[$key->from] = ['table' => $key->table, 'column' => $key->to];
             }
             $tables[$table] = [
                 'file' => $previous[$table]['file'] ?? $file,

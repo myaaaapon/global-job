@@ -54,7 +54,7 @@ class PHPStanRulesTest extends TestCase
      */
     public function test_phpstan_reports_violations_of_the_naming_rules(): void
     {
-        $messages = $this->analyse('tests/Unit/fixtures/Naming');
+        $messages = $this->analyse('tests/Unit/fixtures/Naming', 'tests/Unit/fixtures/Naming/phpstan.neon');
 
         $book = 'Tests\\Unit\\fixtures\\Naming\\Models\\Book';
         $expected = [
@@ -63,10 +63,11 @@ class PHPStanRulesTest extends TestCase
             'Table publisher is not plural.',
             'Pivot table author_books should be named author_book (singular, alphabetical order).',
             'Pivot table genre_book should be named book_genre (singular, alphabetical order).',
-            'Pivot table links should be named author_genre (singular, alphabetical order).',
+            'Pivot table authors_genres should be named author_genre (singular, alphabetical order).',
             'Foreign key books.author_id has no explicit index or unique.',
             'Foreign key books.genres_id should be named with a singular noun and _id.',
             'Foreign key books.editor does not end with _id.',
+            'Foreign key books.editor has no explicit index or unique.',
             'Boolean column books.visible should start with is_ or has_.',
             'Boolean column authors.active should start with is_ or has_.',
             'Datetime column books.released should end with _at.',
@@ -95,6 +96,28 @@ class PHPStanRulesTest extends TestCase
     }
 
     /**
+     * @return void
+     */
+    public function test_naming_rules_report_excluded_names_without_the_setting(): void
+    {
+        $messages = $this->analyse('tests/Unit/fixtures/Naming');
+
+        $this->assertContains('Table legacy_record is not plural.', $messages);
+        $this->assertContains('Money column books.legacy_price must not be a string.', $messages);
+    }
+
+    /**
+     * @return void
+     */
+    public function test_naming_rules_name_the_migration_that_cannot_run(): void
+    {
+        $messages = $this->analyse('tests/Unit/fixtures/NamingFailure');
+
+        $this->assertCount(1, $messages);
+        $this->assertStringStartsWith('Cannot run migration 2000_01_01_000000_run_mysql_sql.php', $messages[0]);
+    }
+
+    /**
      * 命名の検査は、解析対象のマイグレーションがないと何も報告しないため、設定に残っていることを確かめる。
      *
      * @return void
@@ -111,12 +134,13 @@ class PHPStanRulesTest extends TestCase
      * ルールのクラスだけでなく phpstan.neon への登録も確かめるため、実際の設定で解析する。
      *
      * @param string $path
+     * @param string $configuration
      * @return string[]
      */
-    private function analyse(string $path): array
+    private function analyse(string $path, string $configuration = 'phpstan.neon'): array
     {
         $process = new Process(
-            [PHP_BINARY, 'vendor/bin/phpstan', 'analyse', '--error-format=json', '--no-progress', '--memory-limit=1G', $path],
+            [PHP_BINARY, 'vendor/bin/phpstan', 'analyse', '--configuration=' . $configuration, '--error-format=json', '--no-progress', '--memory-limit=1G', $path],
             dirname(__DIR__, 2)
         );
         $process->run();
