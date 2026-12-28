@@ -26,7 +26,7 @@
 
 ```
 must: `env()` を `config/` の外で呼んでいる。
-根拠: `batch/TranslateJobs.php:45`
+根拠: `api/app/Console/Commands/TranslateJobs.php:45`
 理由: 設定をキャッシュすると `.env` が読み込まれず、値を取得できない場合がある。
 案: `config/` に定義して `config()` で読む。
 ```

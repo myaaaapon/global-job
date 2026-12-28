@@ -42,6 +42,27 @@ docker compose down -v                      # 停止して DB のデータも消
 
 テストはメモリ上の SQLite で実行し、`api/.env` の DB には接続しない。接続先は `api/phpunit.xml` で指定している。「テストはインメモリの SQLite でのみ実行する」と表示されて止まる場合は、設定キャッシュが残っているので `docker compose exec app php artisan config:clear` を実行する。
 
+## 翻訳バッチ
+
+`batch:translate` は、アイテムがまだない HTML タグを古い順に選び、求人の原文 (`jobs.content`) を OpenAI API で日本語にして `items` に保存する。1回の上限は 10 件で、`--limit` で変えられる。
+
+実行には `api/.env` の `OPENAI_API_KEY` が必要で、呼び出すと料金がかかる。モデルは `OPENAI_MODEL` で変えられる (既定は `gpt-3.5-turbo`。このモデルが現在も提供されているかは未確認)。`db:seed` 後の DB には未翻訳の行が含まれるため、キーを設定して実行するとシードのデータが送られる。
+
+```sh
+docker compose exec app php artisan batch:translate --limit=1
+docker compose exec app php artisan schedule:list
+```
+
+スケジューラには毎時の実行を登録している。サーバーでは cron に次の1行だけを置く (`/path/to/global-job` は配置先に置き換える)。
+
+```
+* * * * * cd /path/to/global-job/api && php artisan schedule:run >> /dev/null 2>&1
+```
+
+開発環境のコンテナは cron を動かさない。定期実行を手元で確かめるときは `docker compose exec app php artisan schedule:work` を使う。
+
+翻訳できなかった行 (応答が JSON でない、本文が空 (`content` が null)、題名、本文、会社名がない、新しい会社の国がない、400 のエラーコードが `context_length_exceeded`、`content_policy_violation`、`content_filter`、`invalid_prompt`) は `html_tags.translation_failed_at` に日時が入り、対象から外れる。もう一度試すときは値を NULL に戻す。API の呼び出し自体に失敗した場合 (上に挙げた以外のエラーを含む) は記録せずに中断し、次の実行でやり直す。同じ行が原因で失敗し続けると、後続は進まない。原因はログ (`api/storage/logs/laravel.log`) に残る。
+
 ## ポートが使用中の場合
 
 手元の 8000 番や 3306 番が使われているときは、環境変数で差し替える。

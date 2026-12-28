@@ -60,10 +60,9 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | パス | 内容 |
 |---|---|
 | `api/` | 求人情報を提供する Laravel 8 の API |
-| `batch/` | 未翻訳の求人を翻訳して保存するバッチ |
 | `docs/` | 開発の進め方に関する文書 |
 
-`batch/` は単体では動かない。`TranslateJobs.php` は `App\Console\Commands` 名前空間の Artisan コマンドで、`api/` の `App\Domain\Entities` に依存する。現状は実行できない（#14）。エンティティやマイグレーションを変えるときは、`batch/` への影響も確認する。
+未翻訳の求人を翻訳して保存するバッチは、`api/` の Artisan コマンド `batch:translate` である。エンティティやマイグレーションを変えるときは、バッチへの影響も確認する。
 
 - 文書を増やさない。新しいファイルを作る前に、既存の文書に追記できないかを考える。
 - 置き場所は次の表に限る。`README.md` は対象外である。
@@ -84,15 +83,16 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 | 層 | 置くもの | 依存してよい先 |
 |---|---|---|
+| `Console` | Artisan コマンド | `Application/Contracts`、`Domain` の例外の型 |
 | `Http` | ルートから呼ばれるコントローラ、FormRequest、ミドルウェア | `Application/Contracts`、定数を持つ `Domain/Entities` |
 | `Application` | ユースケース（`UseCases`）とそのインターフェース（`Contracts`） | `Domain`、ページネータと `ModelNotFoundException` の型 |
-| `Domain` | エンティティ（`Entities`）とリポジトリのインターフェース（`Repositories`） | どの層にも依存しない |
-| `Infrastructure` | リポジトリの実装（`Repositories`） | `Domain` |
+| `Domain` | エンティティ（`Entities`）、リポジトリと外部サービスのインターフェース（`Repositories`、`Services`） | どの層にも依存しない |
+| `Infrastructure` | リポジトリと外部サービスの実装（`Repositories`、`Services`） | `Domain` |
 
 - コントローラは `api/app/Http/Controllers/` に置く。
 - コントローラはユースケースのインターフェースを呼ぶ。クエリを書かず、リポジトリを直接呼ばない。
 - ユースケースはリポジトリのインターフェースを呼ぶ。HTTP のリクエストとレスポンスを知らない。
-- クエリと永続化は `Infrastructure` に書く。
+- クエリと永続化、外部 API の呼び出しは `Infrastructure` に書く。
 - インターフェースと実装の対応は `AppServiceProvider` に登録する。
 - エンティティは Eloquent モデルであり、`Domain` は Eloquent とページネータの型に依存している。この依存と、表に挙げた `Application` の依存は、現状の設計として認める。
 - モデルは `api/app/Domain/Entities` に置き、`app/Models` は作らない。テストでユーザーを作るときは `UserFactory::new()` を使う（`User` は `HasFactory` を使っていないため、`User::factory()` は呼べない）。`php artisan make:model` は `Domain/Entities/Xxx` のように指定する（名前だけだと `app/` 直下に作られる）。
@@ -128,7 +128,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 - ファイル名は `XxxTest.php` にする。
 - 外部 API はモックする。テストから実際に呼ばない。
-- `batch/` のテストの置き場所は未定である（#14 で決める）。
+- バッチのテストも上の表に従う。コマンドは Feature に置く。
 - テストはメモリ上の SQLite で実行し（`api/phpunit.xml`）、CI は `.github/workflows/test.yml` で定義している。実行手順は `docs/development.md` に従う。このファイルがないブランチでは、実行環境が未整備である（#7）。
 - 実行していないテストを、通ったと報告しない。実行できない場合は、その理由を書く。
 
