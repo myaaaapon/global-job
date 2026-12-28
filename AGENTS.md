@@ -60,6 +60,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | パス | 内容 |
 |---|---|
 | `api/` | 求人情報を提供する Laravel 8 の API |
+| `web/` | 求人の検索と詳細を表示する Next.js の画面。API には未接続 |
 | `docs/` | 開発の進め方に関する文書 |
 
 未翻訳の求人を翻訳して保存するバッチは、`api/` の Artisan コマンド `batch:translate` である。エンティティやマイグレーションを変えるときは、バッチへの影響も確認する。

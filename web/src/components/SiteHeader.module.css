@@ -1,0 +1,161 @@
+/** 上部の細いバー */
+.utility {
+  background: var(--main-dark);
+  color: var(--main-on-dark);
+  font-size: var(--fs-sm);
+}
+
+.utilityInner {
+  display: flex;
+  align-items: center;
+  height: var(--sp-8);
+  gap: var(--sp-5);
+}
+
+.spacer {
+  margin-left: auto;
+}
+
+.utility a[href]:hover {
+  color: var(--on-dark);
+}
+
+.langSel {
+  display: inline-flex;
+  border: 1px solid var(--main-on-dark-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.langSel button {
+  background: transparent;
+  border: 0;
+  color: var(--main-on-dark);
+  font-size: var(--fs-xs);
+  padding: var(--sp-1) var(--sp-3);
+  cursor: pointer;
+}
+
+.langSel button + button {
+  border-left: 1px solid var(--main-on-dark-line);
+}
+
+.langSel button[aria-pressed='true'] {
+  background: var(--on-dark);
+  color: var(--main-dark);
+  font-weight: 700;
+}
+
+/** ヘッダー */
+.header {
+  background: var(--base-surface);
+  border-bottom: 1px solid var(--base-line);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  height: var(--sp-14);
+  gap: var(--sp-8);
+}
+
+/** ロゴは紺のグラデーション。明るい側は白地で 4.5:1 を満たす限界に置く */
+.logo {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background-image: linear-gradient(100deg, var(--main-deep) 10%, var(--main-light) 90%);
+  background-clip: text;
+  color: transparent;
+}
+
+.logo em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: var(--sp-6);
+  font-size: var(--fs-md);
+}
+
+.nav a {
+  color: var(--ink-2);
+  padding-block: var(--sp-1);
+  border-bottom: 2px solid transparent;
+}
+
+.nav a[href]:hover {
+  color: var(--main);
+}
+
+.nav a[aria-current='page'] {
+  color: var(--main);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+.right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.viewAs {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--base-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.seg button {
+  background: var(--base-surface);
+  border: 0;
+  font-size: var(--fs-xs);
+  padding: var(--sp-1) var(--sp-3);
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.seg button + button {
+  border-left: 1px solid var(--base-line);
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--main);
+  color: var(--on-dark);
+}
+
+/** 狭い画面では左の文言を落とし、ヘッダーは2段にする */
+@media (width <= 47.5rem) {
+  .lead {
+    display: none;
+  }
+
+  .headerInner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: var(--sp-3);
+    gap: var(--sp-3);
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    gap: var(--sp-5);
+  }
+
+  .nav a {
+    padding-block: var(--sp-1) var(--sp-2);
+  }
+}

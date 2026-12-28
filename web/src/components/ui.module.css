@@ -1,0 +1,142 @@
+/**
+ * 画面をまたいで使う部品。
+ * 左端は .wrap の内縁にそろえる。.wrap と併用するクラスは padding-block だけを指定する。
+ */
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.main {
+  padding-block: var(--sp-6) var(--sp-14);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 14.75rem minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+.colsRail {
+  composes: cols;
+  grid-template-columns: minmax(0, 1fr) 18.75rem;
+}
+
+@media (width <= 57.5rem) {
+  .cols,
+  .colsRail {
+    grid-template-columns: 1fr;
+  }
+}
+
+/** ボタンは斜めのグラデーション。明るい側は白文字が 4.72:1 を保てる限界に置く */
+.btn {
+  display: inline-block;
+  border: 1px solid var(--accent-deep);
+  color: var(--on-dark);
+  background-color: var(--accent);
+  background-image: linear-gradient(135deg, var(--accent-deep), var(--accent));
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  padding: var(--sp-2) var(--sp-6);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: center;
+}
+
+/** where は詳細度を増やさず、.btnLine の指定が勝つ状態を保つ */
+.btn:hover:where(:not([aria-disabled='true'])) {
+  background-image: none;
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.btnSm {
+  composes: btn;
+  font-size: var(--fs-md);
+  padding: var(--sp-1) var(--sp-4);
+}
+
+.btnLine {
+  /** composes は Turbopack で2段目まで辿られないため、並べて書く */
+  composes: btn btnSm;
+  background-image: none;
+  background-color: var(--base-surface);
+  color: var(--main);
+  border-color: var(--line-strong);
+  font-weight: 600;
+}
+
+.btnLine:hover {
+  background-color: var(--main-tint);
+  border-color: var(--line-strong);
+}
+
+.btnBlock {
+  composes: btn;
+  display: block;
+  width: 100%;
+}
+
+.panel {
+  background: var(--base-surface);
+  border: 1px solid var(--base-line);
+  border-radius: var(--radius-lg);
+}
+
+.panel > h2 {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--main);
+  padding: var(--sp-3) var(--pad);
+  background: var(--main-tint);
+  border-bottom: 1px solid var(--base-line-2);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.pad {
+  padding: var(--pad);
+}
+
+.sectionHeading {
+  font-size: var(--fs-2xl);
+  margin: var(--sp-10) 0 var(--sp-3);
+  letter-spacing: -0.01em;
+}
+
+/** 上下の空きをそろえる。下側は .main の padding-top が受け持つ */
+.crumb {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  padding-block: var(--sp-6) 0;
+}
+
+.crumb a:hover {
+  text-decoration: underline;
+}
+
+.crumb span {
+  margin-inline: var(--sp-2);
+}
+
+.tag {
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  background: var(--tag-bg);
+  border: 1px solid var(--base-line-2);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--sp-2);
+}
+
+/** 見た目には出さず、支援技術には読ませる */
+.visuallyHidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
