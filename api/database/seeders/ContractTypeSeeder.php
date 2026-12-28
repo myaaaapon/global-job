@@ -24,14 +24,8 @@ class ContractTypeSeeder extends Seeder
             'その他',
         ];
 
-        $contractTypesData = [];
-
         foreach ($contractTypes as $type) {
-            $contractTypesData[] = [
-                'name' => $type,
-            ];
+            ContractType::firstOrCreate(['name' => $type]);
         }
-
-        ContractType::insert($contractTypesData);
     }
 }

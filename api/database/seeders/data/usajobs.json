@@ -1,0 +1,1174 @@
+{
+    "LanguageCode": "EN",
+    "SearchParameters": {},
+    "SearchResult": {
+        "SearchResultCount": 12,
+        "SearchResultCountAll": 12,
+        "SearchResultItems": [
+            {
+                "MatchedObjectId": "900001",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900001",
+                    "PositionTitle": "Information Technology Specialist (Systems Analysis)",
+                    "PositionURI": "https://public-openings.example/job/900001",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900001/apply"
+                    ],
+                    "PositionLocationDisplay": "Kansas City, Missouri",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Kansas City, Missouri",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Missouri",
+                            "CityName": "Kansas City",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Bureau of Inland Waterway Systems",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "89508.0",
+                            "MaximumRange": "116362.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900002",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900002",
+                    "PositionTitle": "IT Cybersecurity Specialist (INFOSEC)",
+                    "PositionURI": "https://public-openings.example/job/900002",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900002/apply"
+                    ],
+                    "PositionLocationDisplay": "Multiple Locations",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Kansas City, Missouri",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Missouri",
+                            "CityName": "Kansas City",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Pittsburgh, Pennsylvania",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Pennsylvania",
+                            "CityName": "Pittsburgh",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Bureau of Inland Waterway Systems",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "106437.0",
+                            "MaximumRange": "138370.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900003",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900003",
+                    "PositionTitle": "IT Specialist (Application Software)",
+                    "PositionURI": "https://public-openings.example/job/900003",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900003/apply"
+                    ],
+                    "PositionLocationDisplay": "St. Louis, Missouri",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "St. Louis, Missouri",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Missouri",
+                            "CityName": "St. Louis",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Bureau of Inland Waterway Systems",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "89508.0",
+                            "MaximumRange": "116362.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900004",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900004",
+                    "PositionTitle": "IT Specialist (Data Management)",
+                    "PositionURI": "https://public-openings.example/job/900004",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900004/apply"
+                    ],
+                    "PositionLocationDisplay": "Portland, Maine",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Portland, Maine",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Maine",
+                            "CityName": "Portland",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Office of Coastal Data Services",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "106437.0",
+                            "MaximumRange": "138370.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900005",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900005",
+                    "PositionTitle": "Computer Scientist",
+                    "PositionURI": "https://public-openings.example/job/900005",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900005/apply"
+                    ],
+                    "PositionLocationDisplay": "Seattle, Washington",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Seattle, Washington",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Washington",
+                            "CityName": "Seattle",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Office of Coastal Data Services",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Computer Science",
+                            "Code": "1550"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "106437.0",
+                            "MaximumRange": "138370.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900006",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900006",
+                    "PositionTitle": "IT Specialist (Cloud Platform)",
+                    "PositionURI": "https://public-openings.example/job/900006",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900006/apply"
+                    ],
+                    "PositionLocationDisplay": "Anywhere in the U.S. (remote job)",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Anywhere in the U.S. (remote job)",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "United States",
+                            "CityName": "Anywhere in the U.S. (remote job)",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Office of Coastal Data Services",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "125776.0",
+                            "MaximumRange": "163514.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900007",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900007",
+                    "PositionTitle": "IT Specialist (Internet)",
+                    "PositionURI": "https://public-openings.example/job/900007",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900007/apply"
+                    ],
+                    "PositionLocationDisplay": "Boise, Idaho",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Boise, Idaho",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Idaho",
+                            "CityName": "Boise",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Rangeland Survey and Mapping Service",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "89508.0",
+                            "MaximumRange": "116362.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900008",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900008",
+                    "PositionTitle": "Geospatial Software Developer",
+                    "PositionURI": "https://public-openings.example/job/900008",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900008/apply"
+                    ],
+                    "PositionLocationDisplay": "Multiple Locations",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Denver, Colorado",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Colorado",
+                            "CityName": "Denver",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Boise, Idaho",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Idaho",
+                            "CityName": "Boise",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Billings, Montana",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Montana",
+                            "CityName": "Billings",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Rangeland Survey and Mapping Service",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "89508.0",
+                            "MaximumRange": "116362.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900009",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900009",
+                    "PositionTitle": "IT Specialist (Data Management)",
+                    "PositionURI": "https://public-openings.example/job/900009",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900009/apply"
+                    ],
+                    "PositionLocationDisplay": "College Park, Maryland",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "College Park, Maryland",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Maryland",
+                            "CityName": "College Park",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "National Digital Records Commission",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "106437.0",
+                            "MaximumRange": "138370.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900010",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900010",
+                    "PositionTitle": "Mobile Application Developer",
+                    "PositionURI": "https://public-openings.example/job/900010",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900010/apply"
+                    ],
+                    "PositionLocationDisplay": "Washington, District of Columbia",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Washington, District of Columbia",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "District of Columbia",
+                            "CityName": "Washington",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "National Digital Records Commission",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "106437.0",
+                            "MaximumRange": "138370.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900011",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900011",
+                    "PositionTitle": "IT Specialist (Network Services)",
+                    "PositionURI": "https://public-openings.example/job/900011",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900011/apply"
+                    ],
+                    "PositionLocationDisplay": "Boulder, Colorado",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Boulder, Colorado",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Colorado",
+                            "CityName": "Boulder",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Upper Atmosphere Monitoring Administration",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "89508.0",
+                            "MaximumRange": "116362.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "900012",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-900012",
+                    "PositionTitle": "IT Specialist (System Administration)",
+                    "PositionURI": "https://public-openings.example/job/900012",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/900012/apply"
+                    ],
+                    "PositionLocationDisplay": "Anchorage, Alaska",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Anchorage, Alaska",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Alaska",
+                            "CityName": "Anchorage",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Upper Atmosphere Monitoring Administration",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "89508.0",
+                            "MaximumRange": "116362.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            }
+        ]
+    }
+}

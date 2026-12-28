@@ -1,0 +1,1000 @@
+{
+    "LanguageCode": "EN",
+    "SearchParameters": {},
+    "SearchResult": {
+        "SearchResultCount": 7,
+        "SearchResultCountAll": 7,
+        "SearchResultItems": [
+            {
+                "MatchedObjectId": "990001",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-990001",
+                    "PositionTitle": "Supervisory Information Technology Specialist (Application Software, Data Management, Customer Support, Policy and Planning) - Multiple Vacancies at Several Grades and Duty Stations - Multiple Vacancies at Several Grades and Duty Stations - Multiple Vacan",
+                    "PositionURI": "https://public-openings.example/job/990001",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/990001/apply"
+                    ],
+                    "PositionLocationDisplay": "Norfolk, Virginia",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Norfolk, Virginia",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Virginia",
+                            "CityName": "Norfolk",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Office of Coastal Data Services",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "125776.0",
+                            "MaximumRange": "163514.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "One announcement that covers several specialties and grades.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "990002",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-990002",
+                    "PositionTitle": "IT Program Manager (Full Position Description Included)",
+                    "PositionURI": "https://public-openings.example/job/990002",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/990002/apply"
+                    ],
+                    "PositionLocationDisplay": "College Park, Maryland",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "College Park, Maryland",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Maryland",
+                            "CityName": "College Park",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "National Digital Records Commission",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "125776.0",
+                            "MaximumRange": "163514.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "The announcement includes the complete position description.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Plans and carries out data migrations with tested rollback procedures.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "This office maintains data systems that other federal programs and the public depend on every day. Teams are small, own their services from design to operation, and record decisions in writing so that colleagues in other time zones can follow them. Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "990003",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-990003",
+                    "PositionTitle": "Développeur / Entwickler – Web Specialist (<canvas> & \"WebGL\") ＳＲＥ 🌸",
+                    "PositionURI": "https://public-openings.example/job/990003",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/990003/apply"
+                    ],
+                    "PositionLocationDisplay": "Yokosuka, Japan",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Yokosuka, Japan",
+                            "CountryCode": "Japan",
+                            "CountrySubDivisionCode": "Japan",
+                            "CityName": "Yokosuka",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Office of Coastal Data Services",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "89508.0",
+                            "MaximumRange": "116362.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Serve at an overseas duty station.\n\n• Liaise in English and 日本語\n• Support “on-site” users – São Paulo, Zürich, Kraków\n\n<p>Level &amp; step are set on arrival.</p> 🎌",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "<ul>\n<li>Passport required.</li>\n<li>髙橋・﨑などの異体字を扱う。</li>\n<li>ｶﾀｶﾅ（半角）と①②③、👨‍👩‍👧 を含む。</li>\n</ul>",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "990004",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-990004",
+                    "PositionTitle": "Student Trainee (Computer Science)",
+                    "PositionURI": "https://public-openings.example/job/990004",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/990004/apply"
+                    ],
+                    "PositionLocationDisplay": "Boise, Idaho",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Boise, Idaho",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Idaho",
+                            "CityName": "Boise",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Rangeland Survey and Mapping Service",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Computer Science",
+                            "Code": "1550"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Internships",
+                            "Code": "15328"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [],
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "A paid summer program for students.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "04",
+                            "HighGrade": "05",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "990005",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-990005",
+                    "PositionTitle": "IT Specialist (Policy and Planning)",
+                    "PositionURI": "https://public-openings.example/job/990005",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/990005/apply"
+                    ],
+                    "PositionLocationDisplay": "Multiple Locations",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Portland, Maine",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Maine",
+                            "CityName": "Portland",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Norfolk, Virginia",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Virginia",
+                            "CityName": "Norfolk",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Charleston, South Carolina",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "South Carolina",
+                            "CityName": "Charleston",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Mobile, Alabama",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Alabama",
+                            "CityName": "Mobile",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Galveston, Texas",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Texas",
+                            "CityName": "Galveston",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "San Diego, California",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "California",
+                            "CityName": "San Diego",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Astoria, Oregon",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Oregon",
+                            "CityName": "Astoria",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Seattle, Washington",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Washington",
+                            "CityName": "Seattle",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Anchorage, Alaska",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Alaska",
+                            "CityName": "Anchorage",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Honolulu, Hawaii",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Hawaii",
+                            "CityName": "Honolulu",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Duluth, Minnesota",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Minnesota",
+                            "CityName": "Duluth",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Erie, Pennsylvania",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Pennsylvania",
+                            "CityName": "Erie",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Joint Interagency Program Office for Inland Waterway, Coastal, Rangeland and Upper Atmosphere Geospatial Data Exchange, Records Retention, Cybersecurity Compliance and Shared Cloud Services of the Department of Sample Affairs, Western Division",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "106437.0",
+                            "MaximumRange": "138370.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "990006",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-990006",
+                    "PositionTitle": "IT Specialist (Customer Support)",
+                    "PositionURI": "https://public-openings.example/job/990006",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/990006/apply"
+                    ],
+                    "PositionLocationDisplay": "Multiple Locations",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Portland, Maine",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Maine",
+                            "CityName": "Portland",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Norfolk, Virginia",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Virginia",
+                            "CityName": "Norfolk",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Charleston, South Carolina",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "South Carolina",
+                            "CityName": "Charleston",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Mobile, Alabama",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Alabama",
+                            "CityName": "Mobile",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Galveston, Texas",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Texas",
+                            "CityName": "Galveston",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "San Diego, California",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "California",
+                            "CityName": "San Diego",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Astoria, Oregon",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Oregon",
+                            "CityName": "Astoria",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Seattle, Washington",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Washington",
+                            "CityName": "Seattle",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Anchorage, Alaska",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Alaska",
+                            "CityName": "Anchorage",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Honolulu, Hawaii",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Hawaii",
+                            "CityName": "Honolulu",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Duluth, Minnesota",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Minnesota",
+                            "CityName": "Duluth",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Erie, Pennsylvania",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Pennsylvania",
+                            "CityName": "Erie",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Bureau of Inland Waterway Systems",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Full-time",
+                            "Code": "1"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Permanent",
+                            "Code": "15317"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "89508.0",
+                            "MaximumRange": "116362.0",
+                            "RateIntervalCode": "PA"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            },
+            {
+                "MatchedObjectId": "990007",
+                "MatchedObjectDescriptor": {
+                    "PositionID": "SAMPLE-990007",
+                    "PositionTitle": "Information Technology Specialist (Part-Time)",
+                    "PositionURI": "https://public-openings.example/job/990007",
+                    "ApplyURI": [
+                        "https://public-openings.example/job/990007/apply"
+                    ],
+                    "PositionLocationDisplay": "Multiple Locations",
+                    "PositionLocation": [
+                        {
+                            "LocationName": "Boulder, Colorado",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Colorado",
+                            "CityName": "Boulder",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        },
+                        {
+                            "LocationName": "Anchorage, Alaska",
+                            "CountryCode": "United States",
+                            "CountrySubDivisionCode": "Alaska",
+                            "CityName": "Anchorage",
+                            "Longitude": 0.0,
+                            "Latitude": 0.0
+                        }
+                    ],
+                    "OrganizationName": "Upper Atmosphere Monitoring Administration",
+                    "DepartmentName": "Department of Sample Affairs",
+                    "JobCategory": [
+                        {
+                            "Name": "Information Technology Management",
+                            "Code": "2210"
+                        }
+                    ],
+                    "JobGrade": [
+                        {
+                            "Code": "GS"
+                        }
+                    ],
+                    "PositionSchedule": [
+                        {
+                            "Name": "Part-time",
+                            "Code": "2"
+                        }
+                    ],
+                    "PositionOfferingType": [
+                        {
+                            "Name": "Term",
+                            "Code": "15319"
+                        }
+                    ],
+                    "QualificationSummary": "Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Applicants must have one year of specialized experience equivalent to the next lower grade, including building and maintaining production software, working with relational databases, and explaining technical choices in clear written English. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help. Specialized experience also includes gathering requirements from non-technical colleagues, estimating work, testing changes before release, diagnosing production failures from logs and metrics, and writing documentation that another specialist could follow without help.",
+                    "PositionRemuneration": [
+                        {
+                            "MinimumRange": "43.08",
+                            "MaximumRange": "56.0",
+                            "RateIntervalCode": "PH"
+                        },
+                        {
+                            "MinimumRange": "48.12",
+                            "MaximumRange": "62.55",
+                            "RateIntervalCode": "PH"
+                        }
+                    ],
+                    "PublicationStartDate": "2026-11-02",
+                    "ApplicationCloseDate": "2027-03-31T23:59:59.9970",
+                    "UserArea": {
+                        "Details": {
+                            "JobSummary": "Supports the systems that the office runs.",
+                            "WhoMayApply": {
+                                "Name": "Open to the public",
+                                "Code": "15514"
+                            },
+                            "LowGrade": "12",
+                            "HighGrade": "13",
+                            "MajorDuties": [
+                                "Designs, builds and operates applications that process several million records per day against stated service level objectives.",
+                                "Writes design documents, gathers comments from partner offices and delivers the result in small, reviewable changes.",
+                                "Improves monitoring so that staff on call can find the cause of an outage without guessing.",
+                                "Plans and carries out data migrations with tested rollback procedures.",
+                                "Serves as a technical advisor to program offices, translating mission needs into system requirements and explaining the cost and risk of each alternative.",
+                                "Analyzes existing business processes, identifies manual steps that can be removed and documents the reasoning for changes that are deliberately not made.",
+                                "Reviews code and configuration changes prepared by staff and contractors to confirm that they follow security and accessibility standards.",
+                                "Maintains system security plans, responds to audit findings and tracks corrective actions until they are closed.",
+                                "Prepares acquisition packages, evaluates deliverables against the statement of work and reports schedule risks to management early.",
+                                "Trains users and support staff, writes operating procedures and keeps them current after each release.",
+                                "Takes part in the on-call rotation, coordinates the response to service disruptions and writes a follow-up that records causes and preventive measures."
+                            ],
+                            "Education": "There is no education requirement for this position. Relevant experience is accepted.",
+                            "Requirements": "You must be able to obtain a background clearance. A probationary period may apply. Selective Service registration may be required. You may be required to file a confidential financial disclosure statement. Occasional travel of up to five nights per month may be required, and work outside normal hours is expected during planned maintenance. Employees must complete security awareness training every year and must protect controlled unclassified information in accordance with agency policy.",
+                            "Evaluations": "You will be assessed on attention to detail, customer service, oral communication and problem solving. Your application is reviewed against the specialized experience described above. Candidates who meet the requirements are placed in quality categories.",
+                            "HowToApply": "Submit your application online before the closing date. You will answer an assessment questionnaire, upload your resume and supporting documents, and confirm that the information is accurate. Veterans claiming preference and applicants with a disability using a special hiring authority must include the documents that support the claim. Incomplete packages will not be considered. You may update your documents at any time while the announcement is open.",
+                            "WhatToExpectNext": "You will receive a notice after the closing date.",
+                            "RequiredDocuments": "A resume is required. Transcripts are required only if you qualify based on education.",
+                            "Benefits": "Flexible work schedules, transit subsidies and an employee assistance program are available depending on the duty station. Paid annual and sick leave, federal holidays, health and life insurance, and a retirement savings plan with matching contributions.",
+                            "OtherInformation": "Selections may be made at any grade listed. Additional vacancies may be filled from this announcement.",
+                            "KeyRequirements": [
+                                "U.S. citizenship is required.",
+                                "Suitable for federal employment, as determined by a background investigation."
+                            ]
+                        },
+                        "IsRadialSearch": false
+                    }
+                },
+                "RelevanceRank": 0.0
+            }
+        ]
+    }
+}

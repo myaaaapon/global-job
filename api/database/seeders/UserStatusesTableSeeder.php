@@ -14,10 +14,15 @@ class UserStatusesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        UserStatus::insert([
-            ['name' => '管理者'],
-            ['name' => '無料ユーザー'],
-            ['name' => '有料ユーザー'],
-        ]);
+        $names = [
+            UserStatus::ADMIN => '管理者',
+            UserStatus::FREE_USER => '無料ユーザー',
+            UserStatus::PAID_USER => '有料ユーザー',
+        ];
+
+        /** ID は定数で参照するため、指定して作る */
+        foreach ($names as $id => $name) {
+            UserStatus::unguarded(fn () => UserStatus::firstOrCreate(['id' => $id], ['name' => $name]));
+        }
     }
 }

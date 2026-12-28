@@ -27,13 +27,8 @@ class LanguageSeeder extends Seeder
             'その他',
         ];
 
-        $languagesData = [];
         foreach ($languages as $language) {
-            $languagesData[] = [
-                'name' => $language,
-            ];
+            Language::firstOrCreate(['name' => $language]);
         }
-
-        Language::insert($languagesData);
     }
 }

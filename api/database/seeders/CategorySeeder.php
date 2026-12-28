@@ -27,13 +27,8 @@ class CategorySeeder extends Seeder
             'その他',
         ];
 
-        $categoriesData = [];
         foreach ($categories as $category) {
-            $categoriesData[] = [
-                'name' => $category,
-            ];
+            Category::firstOrCreate(['name' => $category]);
         }
-
-        Category::insert($categoriesData);
     }
 }

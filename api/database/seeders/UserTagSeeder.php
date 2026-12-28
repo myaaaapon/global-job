@@ -16,19 +16,16 @@ class UserTagSeeder extends Seeder
      */
     public function run(): void
     {
-        $users = User::all();
-        $existingTags = Tag::all();
+        $tagNames = [
+            'free@example.com' => ['PHP', 'Go'],
+            'paid@example.com' => ['React', 'Python', 'Swift'],
+            'free2@example.com' => ['Java', 'Ruby'],
+        ];
 
-        foreach ($users as $user) {
-            // タグをランダムに選択します
-            $randomTags = $existingTags->random(rand(2, 3));
-
-            // ユーザーにタグを追加します
-            foreach ($randomTags as $tag) {
-                UserTag::create([
-                    'user_id' => $user->id,
-                    'tag_id' => $tag->id,
-                ]);
+        foreach ($tagNames as $email => $names) {
+            $user = User::withTrashed()->where('email', $email)->firstOrFail();
+            foreach (Tag::whereIn('name', $names)->get() as $tag) {
+                UserTag::firstOrCreate(['user_id' => $user->id, 'tag_id' => $tag->id]);
             }
         }
     }
