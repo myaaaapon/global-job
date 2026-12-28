@@ -23,7 +23,7 @@ use Throwable;
  * 誤った直し方を求めないことを優先し、判断できない形は報告しない。次は検出できない。
  * - テーブル名の末尾以外の単語の複数形と、user_datas のような不可算語の誤った複数形
  * - 外部キー以外のカラムを持つ中間テーブル、名前が2つの外部キーに由来しない中間テーブル、同じテーブルを2回参照する中間テーブル
- * - 外部キー制約がなく、整数型でないか、名前に対応するテーブルがない _id カラム (uuid、author_id、parent_id など)
+ * - 外部キー制約がなく、整数型でないか、名前に対応する別のテーブルがない _id カラム (uuid、author_id、parent_id など)
  * - 複合索引の2番目以降にしかないカラムの索引不足
  * - s で終わらない複数形や3文字以下の語の _id (people_id など)
  * - 末尾が金額の語でも、金額の語に min、max、from、to が続く形でもないカラム (price_per_unit、monthly_pay、price1 など)
@@ -127,7 +127,7 @@ class SchemaNamingRule implements Rule
             return [$this->error("Table {$name} is not snake_case.", $table['file'], $name)];
         }
 
-        $pivot = $this->pivotName($name, $table, $tableNames);
+        $pivot = $this->pivotName($name, $table, array_diff($tableNames, [$name]));
         if ($pivot !== null) {
             return $pivot === $name ? [] : [$this->error(
                 "Pivot table {$name} should be named {$pivot} (singular, alphabetical order).",
@@ -226,7 +226,7 @@ class SchemaNamingRule implements Rule
 
     /**
      * カラムが外部キーとして指すテーブルを返す。外部キーと判断できなければ空にする。
-     * 外部の ID を外部キーと誤らないように、制約があるか、整数型で名前に対応するテーブルがあるものに限る。
+     * 外部の ID を外部キーと誤らないように、制約があるか、整数型で名前に対応する別のテーブルがあるものに限る。
      *
      * @param string $column
      * @param string $type
@@ -264,7 +264,7 @@ class SchemaNamingRule implements Rule
                 continue;
             }
 
-            if ($this->references($name, $column['type'], $table['foreign'], $tableNames) !== []) {
+            if ($this->references($name, $column['type'], $table['foreign'], array_diff($tableNames, [$tableName])) !== []) {
                 if (substr($name, -3) !== '_id') {
                     $messages[] = "Foreign key {$id} does not end with _id.";
                 } elseif ($this->isPlural(substr($name, 0, -3), $tableNames)) {

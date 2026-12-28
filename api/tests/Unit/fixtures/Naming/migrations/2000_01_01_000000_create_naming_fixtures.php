@@ -145,6 +145,12 @@ class CreateNamingFixtures extends Migration
             $table->string('price_per_unit');
         });
 
+        /** 自分のテーブル名に対応するだけの整数は、外部の番号とみなす */
+        Schema::create('accounts', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('account_id');
+        });
+
         /** 意図した違反は、設定で除外する */
         Schema::create('legacy_record', function (Blueprint $table) {
             $table->id();
