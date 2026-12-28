@@ -9,7 +9,8 @@ AI コーディングエージェントがこのリポジトリで作業する�
 3. 1つの Pull Request では1つの issue を扱う。指示されていないリファクタリングはしない。
 4. 変更後は [docs/review-checklist.md](docs/review-checklist.md) で自己点検する。
 5. Pull Request は「Pull Request の本文」に従って書く。
-6. マージは人が判断する。エージェントはマージしない。
+6. レビューの指摘と返答は [docs/review-guide.md](docs/review-guide.md) に従って書く。
+7. マージは人が判断する。エージェントはマージしない。
 
 設計資料（要件定義、ER 図、API 設計、画面設計、技術選定）は [global-job-document](https://github.com/myaaaapon/global-job-document) にある。仕様と実装が食い違う場合は、どちらを正とするかを確認してから直す。
 
