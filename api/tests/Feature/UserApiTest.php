@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Application\Contracts\UserUseCaseInterface;
 use App\Domain\Entities\User;
 use App\Domain\Entities\UserStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -165,6 +166,31 @@ class UserApiTest extends TestCase
                 'tag' => [['id' => $this->master['php']->id, 'name' => 'PHP']],
                 'match' => [$this->expectedItem($match, ['php'])],
             ]]);
+    }
+
+    /**
+     * この API は認証が必須で、非会員の応答では確かめられない。
+     * そのため、JobResource にない項目が落ちることで確かめる。
+     */
+    public function test_matching_jobs_are_built_by_job_resource(): void
+    {
+        $user = $this->createMember();
+        $item = $this->expectedItem($this->createItem(['php']), ['php']);
+        $this->mock(UserUseCaseInterface::class)
+            ->shouldReceive('getUserWithMatchingItems')
+            ->once()
+            ->andReturn([
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'status' => ['id' => UserStatus::FREE_USER, 'name' => '無料ユーザー'],
+                'tag' => [],
+                'match' => [$item + ['score' => 1]],
+            ]);
+
+        $this->getJson('/api/users', $this->bearer($user))
+            ->assertOk()
+            ->assertJsonPath('data.match', [$item]);
     }
 
     public function test_matching_jobs_are_limited_to_4(): void
