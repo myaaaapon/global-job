@@ -6,9 +6,19 @@ parameters:
     paths:
         - app
         - phpstan
+        # テーブルとカラムの命名の検査は、ここにあるマイグレーションを実行して行う
+        - database/migrations
     # 3 以上はコードを直さないと通らないため、2 にしている
     level: 2
 
 rules:
     - Tools\PHPStan\RequirePhpDocRule
     - Tools\PHPStan\CommentStyleRule
+    - Tools\PHPStan\SchemaNamingRule
+    - Tools\PHPStan\RedundantRelationArgumentRule
+
+services:
+    -
+        class: Tools\PHPStan\NamingTargetCollector
+        tags:
+            - phpstan.collector

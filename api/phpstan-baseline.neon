@@ -1,6 +1,81 @@
 parameters:
 	ignoreErrors:
 		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\Category\\:\\:items\\(\\)\\: omit \\$foreignKey, \\$localKey of hasMany\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/Category.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\Company\\:\\:items\\(\\)\\: omit \\$foreignKey, \\$localKey of hasMany\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/Company.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\ContractType\\:\\:items\\(\\)\\: omit \\$foreignKey, \\$localKey of hasMany\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/ContractType.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\Country\\:\\:companies\\(\\)\\: omit \\$foreignKey, \\$localKey of hasMany\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/Country.php
+
+		-
+			message: "#^Model App\\\\Domain\\\\Entities\\\\HtmlTag has no date cast for html_tags\\.translation_failed_at\\.$#"
+			count: 1
+			path: app/Domain/Entities/HtmlTag.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\HtmlTag\\:\\:item\\(\\)\\: omit \\$foreignKey of hasOne\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/HtmlTag.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\HtmlTag\\:\\:job\\(\\)\\: omit \\$foreignKey of belongsTo\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/HtmlTag.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\HtmlTag\\:\\:language\\(\\)\\: omit \\$foreignKey, \\$ownerKey of belongsTo\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/HtmlTag.php
+
+		-
+			message: "#^Model App\\\\Domain\\\\Entities\\\\Item has no date cast for items\\.published_at\\.$#"
+			count: 1
+			path: app/Domain/Entities/Item.php
+
+		-
+			message: "#^Model App\\\\Domain\\\\Entities\\\\Item has no decimal cast for items\\.score\\.$#"
+			count: 1
+			path: app/Domain/Entities/Item.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\Item\\:\\:itemTags\\(\\)\\: omit \\$foreignKey of hasMany\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/Item.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\Job\\:\\:htmlTag\\(\\)\\: omit \\$foreignKey of hasOne\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/Job.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\Language\\:\\:htmlTags\\(\\)\\: omit \\$foreignKey, \\$localKey of hasMany\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/Language.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\Remote\\:\\:items\\(\\)\\: omit \\$foreignKey, \\$localKey of hasMany\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/Remote.php
+
+		-
+			message: "#^Redundant argument in App\\\\Domain\\\\Entities\\\\User\\:\\:status\\(\\)\\: omit \\$foreignKey of belongsTo\\(\\)\\.$#"
+			count: 1
+			path: app/Domain/Entities/User.php
+
+		-
 			message: "#^Use a /\\*\\* \\*/ comment instead of\\: //$#"
 			count: 2
 			path: app/Exceptions/Handler.php
@@ -74,3 +149,88 @@ parameters:
 			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // protected \\$namespace \\= 'App\\\\\\\\Http\\\\\\\\Controllers';$#"
 			count: 1
 			path: app/Providers/RouteServiceProvider.php
+
+		-
+			message: "#^Foreign key users\\.status_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_22_142831_add_status_id_to_users_table.php
+
+		-
+			message: "#^Foreign key user_tags\\.tag_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_23_024705_create_user_tags_table.php
+
+		-
+			message: "#^Foreign key user_tags\\.user_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_23_024705_create_user_tags_table.php
+
+		-
+			message: "#^Pivot table user_tags should be named tag_user \\(singular, alphabetical order\\)\\.$#"
+			count: 1
+			path: database/migrations/2023_07_23_024705_create_user_tags_table.php
+
+		-
+			message: "#^Foreign key companies\\.country_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_193159_create_companies_table.php
+
+		-
+			message: "#^Foreign key jobs\\.site_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_193159_create_jobs_table.php
+
+		-
+			message: "#^Foreign key html_tags\\.job_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_193727_create_html_tags_table.php
+
+		-
+			message: "#^Foreign key html_tags\\.language_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_193727_create_html_tags_table.php
+
+		-
+			message: "#^Foreign key items\\.category_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195310_create_items_table.php
+
+		-
+			message: "#^Foreign key items\\.company_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195310_create_items_table.php
+
+		-
+			message: "#^Foreign key items\\.contract_type_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195310_create_items_table.php
+
+		-
+			message: "#^Foreign key items\\.html_tag_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195310_create_items_table.php
+
+		-
+			message: "#^Foreign key items\\.remote_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195310_create_items_table.php
+
+		-
+			message: "#^Money column items\\.price must not be a string\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195310_create_items_table.php
+
+		-
+			message: "#^Foreign key item_tags\\.item_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195519_create_item_tags_table.php
+
+		-
+			message: "#^Foreign key item_tags\\.tag_id has no explicit index or unique\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195519_create_item_tags_table.php
+
+		-
+			message: "#^Pivot table item_tags should be named item_tag \\(singular, alphabetical order\\)\\.$#"
+			count: 1
+			path: database/migrations/2023_07_24_195519_create_item_tags_table.php
