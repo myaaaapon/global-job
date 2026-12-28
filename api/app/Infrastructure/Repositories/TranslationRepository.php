@@ -48,6 +48,9 @@ class TranslationRepository implements TranslationRepositoryInterface
                 'image_url' => $translation['image_url'],
             ]);
 
+            /** 再試行で成功した行に、前回の失敗の理由を残さない */
+            $htmlTag->newQuery()->whereKey($htmlTag->id)->update(['translation_failed_reason' => null]);
+
             foreach ($translation['tags'] as $name) {
                 /** DB の照合順序では大文字と小文字の違う名前が同じタグになるため、firstOrCreate で重複を防ぐ */
                 ItemTag::firstOrCreate([

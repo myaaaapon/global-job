@@ -53,23 +53,15 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
 
     /**
      * 箇条書きの項目や段落の境目。別々の項目の語がつながって指示に見えないように、文の区切りとして扱う。
+     * 垂直タブなどは区切りに使って検知を抜けられるため、改行とみなさない。
      */
-    private const ITEM_BREAK_PATTERN = '/<\/li\s*>|\R(?=[ \t]*(?:[-*]\s|[・•●■]|\d+[.)]\s|\R))/iu';
+    private const ITEM_BREAK_PATTERN = '/<\/li\s*>|(?>\r\n|\r|\n)(?=[ \t]*(?:[-*]\s|[・•●■]|\d+[.)]\s|[\r\n]))/iu';
 
     /**
-     * 1行の項目に含まれてはいけない、スキームや // で始まる形の URL。全角は半角にしてから調べる。
+     * 1行の項目に含まれてはいけない、スキーム、www、// で始まる形の URL。全角は半角にしてから調べる。
+     * ドメインだけの形は、Monday.com のようなサービス名や技術名と区別できないため対象にしない。
      */
     private const URL_PATTERN = '#://|www\.|//[a-z0-9-]+\.[a-z]{2,}|\b(?:javascript|vbscript):[!-~]*[(=]|\bdata:[a-z]+/[a-z0-9.+-]+[;,]#i';
-
-    /**
-     * スキームのないドメイン。技術名の Node.js などに当たらないように、末尾はよく使うものに限る。
-     */
-    private const DOMAIN_PATTERN = '/(?<![a-z0-9.-])(?:[a-z0-9-]+\.)+(?:com|net|org|jp|io|co|info|biz|xyz|top|ru|cn|me|dev|app|ly|gg|link|shop|site|online)(?![a-z0-9-])/i';
-
-    /**
-     * ドメインと同じ形の技術名
-     */
-    private const DOMAIN_LIKE_NAMES = '/\b(?:asp|vb|ado)\.net\b|\bsocket\.io\b/i';
 
     /**
      * モデルへの指示を上書きしようとする言い回し。網羅はできないため、入力の囲いと出力の検証を併用する。
@@ -227,8 +219,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
             return null;
         }
 
-        /** 会社名は Booking.com のようにドメインの形の名前があるため、ドメインだけでは失敗にしない */
-        if ($this->containsUrl(array_merge([$title, $address], $names), true) || $this->containsUrl([$companyName], false)) {
+        if ($this->containsUrl(array_merge([$title, $companyName, $address], $names))) {
             $reason = 'url_in_field';
 
             return null;
@@ -303,16 +294,12 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
      * 1行の項目の URL は誘導に使われ得るため、調べます。
      *
      * @param array $values 文字列か null の配列
-     * @param bool $includesDomain スキームのないドメインも URL とみなすか
      * @return bool
      */
-    private function containsUrl(array $values, bool $includesDomain): bool
+    private function containsUrl(array $values): bool
     {
         foreach ($values as $value) {
-            $value = mb_convert_kana((string) $value, 'as', 'UTF-8');
-
-            if (preg_match(self::URL_PATTERN, $value)
-                || ($includesDomain && preg_match(self::DOMAIN_PATTERN, preg_replace(self::DOMAIN_LIKE_NAMES, '', $value)))) {
+            if (preg_match(self::URL_PATTERN, mb_convert_kana((string) $value, 'as', 'UTF-8'))) {
                 return true;
             }
         }
