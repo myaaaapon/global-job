@@ -65,6 +65,8 @@ make up APP_PORT=8001 DB_FORWARD_PORT=3307 WEB_PORT=3001
 
 指定は保存されない。次に `make up` するときも同じ指定を付ける。
 
+`make test` と `make check` は、DB のコンテナがないときに作る。そのとき 3306 番が使用中なら終了するので、`make test DB_FORWARD_PORT=3307` のように指定する。
+
 `docker compose up` を直接使うとこの確認がなく、起動に成功しても URL が別のアプリを開くことがある。
 
 ## テストと検査
