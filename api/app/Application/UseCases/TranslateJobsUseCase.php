@@ -140,6 +140,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     /**
      * 翻訳結果を検証し、カラムに入る値へ整えます。
      * 想定外のキー、型、長さ、文字種があれば、指示を上書きされた可能性があるため全体を保存しません。
+     * 本文は長い求人が正当にあり得るため、長さでは失敗にせず、カラムに入る大きさに切り詰めます。
      * 題名、本文、会社名は代わりの値を作れないため必須です。
      * 国は新しく登録する会社にだけ必要です。
      *
@@ -159,8 +160,10 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
             return null;
         }
 
+        $body = mb_strcut($body, 0, self::MAX_TEXT_BYTES);
+
         /** 本文は日本語に訳した結果のため、日本語の文字がないものは翻訳結果とみなさない */
-        if (strlen($body) > self::MAX_TEXT_BYTES || !preg_match('/[\p{Hiragana}\p{Katakana}\p{Han}]/u', $body)) {
+        if (!preg_match('/[\p{Hiragana}\p{Katakana}\p{Han}]/u', $body)) {
             return null;
         }
 

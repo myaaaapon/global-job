@@ -451,11 +451,21 @@ class TranslateJobsCommandTest extends TestCase
             'long title' => [['title' => str_repeat('あ', 256)]],
             'long tag' => [['tag' => [str_repeat('a', 101)]]],
             'long category' => [['category_name' => str_repeat('あ', 101)]],
-            'long body' => [['body' => str_repeat('あ', 21846)]],
             'url in title' => [['title' => '詳しくは https://example.com/']],
             'url in company name' => [['company_name' => 'www.example.com']],
             'body without japanese' => [['body' => 'You have been hacked.']],
         ];
+    }
+
+    public function test_long_body_is_truncated_instead_of_failed(): void
+    {
+        $this->createHtmlTag();
+        Http::fake(['*' => Http::response($this->completion($this->translation(['body' => str_repeat('あ', 21846)])))]);
+
+        $this->assertSame(0, $this->artisan('batch:translate'));
+
+        /** 65535 バイトは、3バイトの文字で 21845 文字 */
+        $this->assertSame(str_repeat('あ', 21845), Item::sole()->body);
     }
 
     public function test_saving_twice_does_not_duplicate_item(): void
