@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 class UserFactory extends Factory
 {
     /**
-     * 生成するモデル。指定しないと命名規約で App\Models\User に解決される。
+     * 生成するモデル。命名規約では App\Domain\Entities\User に解決できないため指定する。
      *
      * @var string
      */
