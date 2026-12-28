@@ -35,12 +35,22 @@ docker compose exec app php artisan db:seed
 ```sh
 docker compose up -d                        # 起動
 docker compose exec app php artisan test    # テスト
+docker compose exec app composer analyse    # 静的解析
 docker compose logs -f app                  # ログ
 docker compose down                         # 停止 (DB のデータは残る)
 docker compose down -v                      # 停止して DB のデータも消す
 ```
 
 テストはメモリ上の SQLite で実行し、`api/.env` の DB には接続しない。接続先は `api/phpunit.xml` で指定している。「テストはインメモリの SQLite でのみ実行する」と表示されて止まる場合は、設定キャッシュが残っているので `docker compose exec app php artisan config:clear` を実行する。
+
+静的解析の設定は `api/phpstan.neon` にある。レベルは 2 である。レベル 3 の指摘は 1 件で、コードの修正が要るため、上げる対応は #63 で扱う。
+
+独自の検査 (`api/phpstan/`) が見るのは次のとおりである。理由や制約の書き漏れ、`array{}` のキーの誤りは検出できない。
+
+- PHPDoc: 型宣言がないか `array`、`iterable`、`object`、`mixed`、ページネータ、コレクションのプロパティ。同じ条件の引数と戻り値には `@param` と `@return`、本体で `throw` するメソッドには `@throws`
+- コメント: `/** */` 以外の形式、行頭の区切り装飾、PHPDoc の型の波括弧と `\` で始まる名前
+
+対象は `api/app` と `api/phpstan` だけである。`tests`、`database`、`routes`、`config` は、導入前からの違反 (Laravel の雛形を含む) が多いため外している。広げる対応は #63 で扱う。
 
 ## 翻訳バッチ
 

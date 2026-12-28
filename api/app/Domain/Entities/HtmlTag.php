@@ -5,6 +5,7 @@ namespace App\Domain\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Carbon\Carbon;
 
 /**
  * HTMLタグのEloquentモデル
@@ -14,8 +15,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string $title タイトル
  * @property string $body ボディ
  * @property int $language_id 言語ID
- * @property \Carbon\Carbon|null $created_at 作成日時
- * @property \Carbon\Carbon|null $updated_at 更新日時
+ * @property Carbon|null $created_at 作成日時
+ * @property Carbon|null $updated_at 更新日時
  *
  * @property-read BelongsTo|Job $job HTMLタグに関連する求人情報を含むBelongsToリレーション
  * @property-read HasOne|Item $item HTMLタグに関連するアイテムを含むHasOneリレーション
@@ -26,7 +27,7 @@ class HtmlTag extends Model
     /**
      * フィルアブル属性
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = ['job_id', 'title', 'body', 'language_id'];
 

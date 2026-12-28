@@ -9,6 +9,7 @@ use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\UserResource;
 use App\Application\Contracts\UserUseCaseInterface as UserUseCase;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class UserController extends Controller
 {
@@ -17,8 +18,8 @@ class UserController extends Controller
     /**
      * ユーザーをログインさせる。
      *
-     * @param  \App\Http\Requests\LoginRequest  $request
-     * @return \Illuminate\Http\JsonResponse JSONレスポンス
+     * @param  LoginRequest  $request
+     * @return JsonResponse JSONレスポンス
      */
     public function login(LoginRequest $request): JsonResponse
     {
@@ -32,7 +33,7 @@ class UserController extends Controller
     /**
      * ユーザーをログアウトする。
      *
-     * @return \Illuminate\Http\JsonResponse JSONレスポンス
+     * @return JsonResponse JSONレスポンス
      */
     public function logout(): JsonResponse
     {
@@ -44,7 +45,7 @@ class UserController extends Controller
      * ユーザーを作成する。
      *
      * @param  CreateUserRequest $request
-     * @return \Illuminate\Http\JsonResponse JSONレスポンス
+     * @return JsonResponse JSONレスポンス
      */
     public function store(CreateUserRequest $request): JsonResponse
     {
@@ -76,7 +77,7 @@ class UserController extends Controller
      * ユーザー情報を更新する。
      *
      * @param  UpdateUserRequest $request
-     * @return \Illuminate\Http\JsonResponse JSONレスポンス
+     * @return JsonResponse JSONレスポンス
      */
     public function update(UpdateUserRequest $request): JsonResponse
     {
@@ -96,8 +97,8 @@ class UserController extends Controller
     /**
      * ユーザーを削除する。
      *
-     * @return \Illuminate\Http\JsonResponse JSONレスポンス
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException モデルが見つからなかった場合の例外
+     * @return JsonResponse JSONレスポンス
+     * @throws ModelNotFoundException モデルが見つからなかった場合の例外
      */
     public function destroy(): JsonResponse
     {

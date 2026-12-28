@@ -50,6 +50,9 @@ class OpenAiTranslator implements TranslatorInterface
     /**
      * 例外のメッセージはログに残るため、応答の本文は含めない。
      * 認証エラーの本文には API キーの一部が含まれる。
+     *
+     * @return array|null 応答が JSON でない場合と、原文が原因で失敗した場合は null
+     * @throws TranslatorUnavailableException 接続できない場合と、原文が原因でないエラーが返った場合
      */
     public function translate(string $content): ?array
     {

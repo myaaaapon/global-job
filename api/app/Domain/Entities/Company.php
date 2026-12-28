@@ -5,6 +5,7 @@ namespace App\Domain\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Carbon\Carbon;
 
 /**
  * 企業のEloquentモデル
@@ -13,8 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $name 企業名
  * @property string $address 企業の所在地
  * @property int $country_id 所在国のID
- * @property \Carbon\Carbon|null $created_at 作成日時
- * @property \Carbon\Carbon|null $updated_at 更新日時
+ * @property Carbon|null $created_at 作成日時
+ * @property Carbon|null $updated_at 更新日時
  *
  * @property-read HasMany|Item[] $items この企業に関連するアイテムを含むHasManyリレーション
  * @property-read BelongsTo|Country $country この企業の所在国に対するBelongsToリレーション
@@ -24,7 +25,7 @@ class Company extends Model
     /**
      * フィルアブル属性
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = ['name', 'address', 'country_id'];
 

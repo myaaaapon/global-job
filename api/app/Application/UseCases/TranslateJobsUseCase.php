@@ -5,6 +5,7 @@ namespace App\Application\UseCases;
 use App\Application\Contracts\TranslateJobsUseCaseInterface;
 use App\Domain\Repositories\TranslationRepositoryInterface;
 use App\Domain\Services\TranslatorInterface;
+use App\Domain\Services\TranslatorUnavailableException;
 
 class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
 {
@@ -25,8 +26,14 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
 
     private const OTHER = 'その他';
 
+    /**
+     * @var TranslationRepositoryInterface
+     */
     private $translationRepository;
 
+    /**
+     * @var TranslatorInterface
+     */
     private $translator;
 
     public function __construct(TranslationRepositoryInterface $translationRepository, TranslatorInterface $translator)
@@ -35,6 +42,13 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
         $this->translator = $translator;
     }
 
+    /**
+     * 未翻訳の求人を翻訳して保存します。保存できない翻訳結果は、失敗として記録します。
+     *
+     * @param int $limit 1回に翻訳する件数の上限
+     * @return array{translated: int, failed: int}
+     * @throws TranslatorUnavailableException 翻訳サービスを呼び出せない場合
+     */
     public function translate(int $limit): array
     {
         $result = ['translated' => 0, 'failed' => 0];

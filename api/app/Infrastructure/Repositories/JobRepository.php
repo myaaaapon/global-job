@@ -95,7 +95,7 @@ class JobRepository implements JobRepositoryInterface
     /**
      * アイテムデータをフォーマットします。
      *
-     * @param \App\Domain\Entities\Item $item フォーマットするアイテム
+     * @param Item $item フォーマットするアイテム
      * @return array フォーマットされたアイテムデータの連想配列
      */
     private function formatItem(Item $item): array

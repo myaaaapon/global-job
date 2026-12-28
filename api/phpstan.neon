@@ -1,0 +1,14 @@
+includes:
+    - ./vendor/nunomaduro/larastan/extension.neon
+    - ./phpstan-baseline.neon
+
+parameters:
+    paths:
+        - app
+        - phpstan
+    # 3 以上はコードを直さないと通らないため、2 にしている
+    level: 2
+
+rules:
+    - Tools\PHPStan\RequirePhpDocRule
+    - Tools\PHPStan\CommentStyleRule

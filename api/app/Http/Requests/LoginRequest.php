@@ -35,10 +35,10 @@ class LoginRequest extends FormRequest
     /**
      * バリデーションが失敗した場合の処理を行います。
      *
-     * @param  \Illuminate\Contracts\Validation\Validator  $validator
+     * @param  Validator  $validator
      * @return void
      *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     protected function failedValidation(Validator $validator): void
     {
