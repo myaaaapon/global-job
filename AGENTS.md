@@ -81,7 +81,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 - クエリと永続化は `Infrastructure` に書く。
 - インターフェースと実装の対応は `AppServiceProvider` に登録する。
 - エンティティは Eloquent モデルであり、`Domain` は Eloquent とページネータの型に依存している。この依存と、表に挙げた `Application` の依存は、現状の設計として認める。
-- `app/Models` には Laravel の初期ファイルと同等のモデルが残っている。新しいクラスは追加せず、参照も増やさない。ただし `config/auth.php` は `App\Models\User` を参照しているため、認証まわりを変えるときは `App\Domain\Entities\User` との違いを確認する。`database/factories/UserFactory.php` は `$model` を指定していないため、`App\Models\User` に解決される。この二重定義は #22 で解消する。
+- モデルは `api/app/Domain/Entities` に置き、`app/Models` は作らない。テストでユーザーを作るときは `UserFactory::new()` を使う（`User` は `HasFactory` を使っていないため、`User::factory()` は呼べない）。`php artisan make:model` は `Domain/Entities/Xxx` のように指定する（名前だけだと `app/` 直下に作られる）。
 
 ## 命名
 
