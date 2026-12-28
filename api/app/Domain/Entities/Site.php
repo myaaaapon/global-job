@@ -19,13 +19,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Site extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'sites';
-
-    /**
      * フィルアブル属性
      *
      * @var array

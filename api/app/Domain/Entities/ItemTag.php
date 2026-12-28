@@ -8,13 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ItemTag extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'item_tags';
-
-    /**
      * フィルアブル属性
      *
      * @var array

@@ -16,13 +16,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Language extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'languages';
-
-    /**
      * フィルアブル属性
      *
      * @var array

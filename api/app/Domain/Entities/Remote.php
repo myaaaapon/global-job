@@ -18,13 +18,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Remote extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'remotes';
-
-    /**
      * フィルアブル属性
      *
      * @var array

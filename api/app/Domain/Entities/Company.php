@@ -22,13 +22,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Company extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'companies';
-
-    /**
      * フィルアブル属性
      *
      * @var array

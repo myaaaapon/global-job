@@ -54,13 +54,6 @@ class User extends Authenticatable
     ];
 
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'users';
-
-    /**
      * ソフトデリートの対象とするカラム
      *
      * @var array

@@ -27,13 +27,6 @@ class UserTag extends Model
     protected $fillable = ['user_id', 'tag_id'];
 
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'user_tags';
-
-    /**
      * ユーザーへのリレーション
      *
      * @return BelongsTo

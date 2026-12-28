@@ -18,13 +18,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Country extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'countries';
-
-    /**
      * フィルアブル属性
      *
      * @var array

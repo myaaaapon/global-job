@@ -24,13 +24,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class HtmlTag extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'html_tags';
-
-    /**
      * フィルアブル属性
      *
      * @var array
