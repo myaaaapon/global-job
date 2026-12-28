@@ -31,9 +31,9 @@ class JobApiTest extends TestCase
         $this->getJson('/api/jobs', $this->bearer($this->createMember()))
             ->assertOk()
             ->assertJsonPath('data', [$this->expectedItem($item, ['php'])])
-            ->assertJsonPath('current_page', 1)
-            ->assertJsonPath('per_page', 10)
-            ->assertJsonPath('total', 1);
+            ->assertJsonPath('meta.current_page', 1)
+            ->assertJsonPath('meta.per_page', 10)
+            ->assertJsonPath('meta.total', 1);
     }
 
     public function test_guest_gets_job_list(): void
@@ -44,7 +44,7 @@ class JobApiTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.0.id', $item->id)
             ->assertJsonPath('data.0.title', $item->title)
-            ->assertJsonPath('total', 1);
+            ->assertJsonPath('meta.total', 1);
     }
 
     public function test_job_list_without_jobs_is_empty_not_404(): void
@@ -52,7 +52,7 @@ class JobApiTest extends TestCase
         $this->getJson('/api/jobs')
             ->assertOk()
             ->assertJsonPath('data', [])
-            ->assertJsonPath('total', 0);
+            ->assertJsonPath('meta.total', 0);
     }
 
     public function test_job_list_is_filtered_by_each_condition(): void
@@ -80,7 +80,7 @@ class JobApiTest extends TestCase
         }
 
         $this->getJson('/api/jobs')->assertOk()->assertJsonCount(10, 'data');
-        $this->getJson('/api/jobs?limit=30')->assertOk()->assertJsonCount(11, 'data')->assertJsonPath('per_page', 30);
+        $this->getJson('/api/jobs?limit=30')->assertOk()->assertJsonCount(11, 'data')->assertJsonPath('meta.per_page', 30);
     }
 
     public function test_job_list_rejects_invalid_conditions(): void
@@ -108,10 +108,10 @@ class JobApiTest extends TestCase
 
         $this->getJson("/api/jobs/{$item->id}", $this->bearer($this->createMember()))
             ->assertOk()
-            ->assertExactJson(array_merge($this->expectedItem($item, ['php']), [
+            ->assertExactJson(['data' => array_merge($this->expectedItem($item, ['php']), [
                 'url' => 'https://example.com/jobs/1',
                 'relate' => [$this->expectedItem($related, ['php'])],
-            ]));
+            ])]);
     }
 
     public function test_guest_gets_job_detail(): void
@@ -120,8 +120,8 @@ class JobApiTest extends TestCase
 
         $this->getJson("/api/jobs/{$item->id}")
             ->assertOk()
-            ->assertJsonPath('id', $item->id)
-            ->assertJsonPath('title', $item->title);
+            ->assertJsonPath('data.id', $item->id)
+            ->assertJsonPath('data.title', $item->title);
     }
 
     public function test_job_detail_limits_related_jobs_to_4(): void
@@ -131,9 +131,9 @@ class JobApiTest extends TestCase
             $this->createItem(['php']);
         }
 
-        $response = $this->getJson("/api/jobs/{$item->id}")->assertOk()->assertJsonCount(4, 'relate');
+        $response = $this->getJson("/api/jobs/{$item->id}")->assertOk()->assertJsonCount(4, 'data.relate');
 
-        $this->assertNotContains($item->id, array_column($response->json('relate'), 'id'));
+        $this->assertNotContains($item->id, array_column($response->json('data.relate'), 'id'));
     }
 
     public function test_missing_job_returns_404(): void
@@ -158,9 +158,9 @@ class JobApiTest extends TestCase
 
         $this->getJson("/api/jobs/{$item->id}")
             ->assertOk()
-            ->assertExactJson(array_merge(Arr::except($this->expectedItem($item, ['php']), 'price'), [
+            ->assertExactJson(['data' => array_merge(Arr::except($this->expectedItem($item, ['php']), 'price'), [
                 'relate' => [],
-            ]));
+            ])]);
     }
 
     public function test_guest_does_not_receive_price_in_related_jobs(): void
@@ -170,7 +170,7 @@ class JobApiTest extends TestCase
 
         $this->getJson("/api/jobs/{$item->id}")
             ->assertOk()
-            ->assertJsonPath('relate', [Arr::except($this->expectedItem($related, ['php']), 'price')]);
+            ->assertJsonPath('data.relate', [Arr::except($this->expectedItem($related, ['php']), 'price')]);
     }
 
     public function test_invalid_token_is_treated_as_guest_and_looked_up_once(): void
@@ -184,23 +184,25 @@ class JobApiTest extends TestCase
             ->assertJsonMissing(['price' => '50万円/月'])
             ->assertJsonMissing(['url' => 'https://example.com/jobs/1']);
 
-        $this->assertCount(1, $response->json('relate'));
+        $this->assertCount(1, $response->json('data.relate'));
         $this->assertCount(1, array_filter(
             array_column(DB::getQueryLog(), 'query'),
             fn ($query) => str_contains($query, 'personal_access_tokens')
         ));
     }
 
-    public function test_job_list_keeps_pagination_keys_at_top_level(): void
+    public function test_job_list_uses_links_and_meta_for_pagination(): void
     {
         $this->createItem();
 
         $response = $this->getJson('/api/jobs')->assertOk();
 
-        $this->assertEqualsCanonicalizing([
-            'current_page', 'data', 'first_page_url', 'from', 'last_page', 'last_page_url',
-            'links', 'next_page_url', 'path', 'per_page', 'prev_page_url', 'to', 'total',
-        ], array_keys($response->json()));
+        $this->assertEqualsCanonicalizing(['data', 'links', 'meta'], array_keys($response->json()));
+        $this->assertEqualsCanonicalizing(['first', 'last', 'prev', 'next'], array_keys($response->json('links')));
+        $this->assertEqualsCanonicalizing(
+            ['current_page', 'from', 'last_page', 'links', 'path', 'per_page', 'to', 'total'],
+            array_keys($response->json('meta'))
+        );
     }
 
     private function assertJobIds(array $expected, string $query): void

@@ -13,13 +13,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
-     * 応答を data で包まない。
-     *
-     * @var string|null
-     */
-    public static $wrap = null;
-
-    /**
      * @param Request $request
      * @return array
      */

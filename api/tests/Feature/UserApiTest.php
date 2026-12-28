@@ -93,7 +93,7 @@ class UserApiTest extends TestCase
         $this->forgetAuthentication();
         $this->getJson('/api/users', ['Authorization' => "Bearer {$token}"])
             ->assertOk()
-            ->assertJsonPath('id', $user->id);
+            ->assertJsonPath('data.id', $user->id);
     }
 
     public function test_login_revokes_previous_tokens(): void
@@ -157,14 +157,14 @@ class UserApiTest extends TestCase
 
         $this->getJson('/api/users', $this->bearer($user))
             ->assertOk()
-            ->assertExactJson([
+            ->assertExactJson(['data' => [
                 'id' => $user->id,
                 'name' => 'member@example.com',
                 'email' => 'member@example.com',
                 'status' => ['id' => UserStatus::FREE_USER, 'name' => '無料ユーザー'],
                 'tag' => [['id' => $this->master['php']->id, 'name' => 'PHP']],
                 'match' => [$this->expectedItem($match, ['php'])],
-            ]);
+            ]]);
     }
 
     public function test_matching_jobs_are_limited_to_4(): void
@@ -174,7 +174,7 @@ class UserApiTest extends TestCase
             $this->createItem(['php']);
         }
 
-        $this->getJson('/api/users', $this->bearer($user))->assertOk()->assertJsonCount(4, 'match');
+        $this->getJson('/api/users', $this->bearer($user))->assertOk()->assertJsonCount(4, 'data.match');
     }
 
     public function test_member_can_update_profile_and_tags(): void
