@@ -1,0 +1,8 @@
+# エージェントの作業用 worktree が入る
+.claude/
+
+# OS が作るファイル
+.DS_Store
+
+# 手元の作業用
+99_tmp/

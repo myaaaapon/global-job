@@ -1,4 +1,4 @@
-FROM php:8.1-cli
+FROM php:8.1.34-cli-trixie
 
 # unzip と git は composer がパッケージを取得するのに使う
 RUN apt-get update \
@@ -6,6 +6,6 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && docker-php-ext-install bcmath pdo_mysql
 
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11 /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /var/www/html

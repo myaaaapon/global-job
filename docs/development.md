@@ -11,6 +11,8 @@
 
 DB のデータは名前付きボリューム `global-job_db-data` に残る。`compose.yaml` に書いた DB のパスワードは手元の開発専用である。
 
+`app` はコンテナ内で root (uid 0) として動く。コンテナが作る `api/vendor/`、`api/storage/logs/`、`api/bootstrap/cache/` のファイルは root 所有になる。Linux のホストではホスト側の所有者も root になり、手元で編集や削除ができなくなる (Linux では未確認)。その場合は `sudo chown -R "$(id -u):$(id -g)" api` で戻す。
+
 ## 初回の起動
 
 リポジトリ直下で実行する。
@@ -44,4 +46,15 @@ docker compose down -v                      # 停止して DB のデータも消
 
 ```sh
 APP_PORT=8001 DB_FORWARD_PORT=3307 docker compose up -d
+```
+
+環境変数を付けずに `up -d` し直すと、ポートは既定の 8000 と 3306 に戻る。
+
+## 複数の clone や worktree で使う場合
+
+プロジェクト名は `global-job` に固定しているため、別の場所で `up -d` すると同じコンテナと DB ボリュームを取り合う。分けるには `COMPOSE_PROJECT_NAME` を指定し、ポートも差し替える。以後の `docker compose` コマンドにも同じ指定が要るので、シェルで export しておく。
+
+```sh
+export COMPOSE_PROJECT_NAME=global-job-2 APP_PORT=8001 DB_FORWARD_PORT=3307
+docker compose up -d
 ```
