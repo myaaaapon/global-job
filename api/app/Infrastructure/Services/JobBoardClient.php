@@ -4,6 +4,7 @@ namespace App\Infrastructure\Services;
 
 use App\Domain\Services\JobBoardClientInterface;
 use App\Domain\Services\JobBoardUnavailableException;
+use Generator;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -34,39 +35,37 @@ class JobBoardClient implements JobBoardClientInterface
     private const FIRST_BACKOFF_SECONDS = 2.0;
 
     /**
-     * 残す項目。採用企業が自由に定義する metadata などは、担当者名が入り得るため含めない。
+     * 残す項目。入れ子も含めて、ここにないキーは捨てる。採用企業が自由に定義する metadata などは、担当者名が入り得る。
+     * true は文字列、数値、真偽値、null。'*' は配列の各要素。
      */
-    private const KEPT_KEYS = [
+    private const KEPT_FIELDS = [
         'greenhouse' => [
-            'id', 'title', 'absolute_url', 'content', 'location', 'departments', 'offices', 'company_name',
-            'language', 'updated_at', 'first_published', 'application_deadline',
+            'id' => true, 'title' => true, 'absolute_url' => true, 'content' => true, 'company_name' => true,
+            'language' => true, 'updated_at' => true, 'first_published' => true, 'application_deadline' => true,
+            'location' => ['name' => true],
+            'departments' => ['*' => ['id' => true, 'name' => true, 'child_ids' => ['*' => true], 'parent_id' => true]],
+            'offices' => ['*' => ['id' => true, 'name' => true, 'location' => true, 'child_ids' => ['*' => true], 'parent_id' => true]],
         ],
         'lever' => [
-            'id', 'text', 'hostedUrl', 'applyUrl', 'createdAt', 'categories', 'country', 'workplaceType',
-            'salaryRange', 'salaryDescription', 'salaryDescriptionPlain', 'description', 'descriptionPlain',
-            'descriptionBody', 'descriptionBodyPlain', 'opening', 'openingPlain', 'lists', 'additional', 'additionalPlain',
+            'id' => true, 'text' => true, 'hostedUrl' => true, 'applyUrl' => true, 'createdAt' => true, 'country' => true,
+            'workplaceType' => true, 'salaryDescription' => true, 'salaryDescriptionPlain' => true,
+            'description' => true, 'descriptionPlain' => true, 'descriptionBody' => true, 'descriptionBodyPlain' => true,
+            'opening' => true, 'openingPlain' => true, 'additional' => true, 'additionalPlain' => true,
+            'categories' => ['commitment' => true, 'department' => true, 'location' => true, 'team' => true, 'allLocations' => ['*' => true]],
+            'salaryRange' => ['currency' => true, 'interval' => true, 'min' => true, 'max' => true],
+            'lists' => ['*' => ['text' => true, 'content' => true]],
         ],
     ];
-
-    /**
-     * メールアドレス、tel: のリンク、+ で始まる国際形式の電話番号。
-     * 画像のファイル名の @2x は対象にしない。
-     * 長い文字列で計算が膨らまないように、メールアドレスは語の途中から調べ直さない。
-     */
-    private const CONTACT_PATTERNS = [
-        '/(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]++@(?!\dx\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/',
-        '/(?<=tel:)[+0-9().\x20-]+/i',
-        '/(?<![A-Za-z0-9])\+\d{1,3}(?:[\x20().-]{0,2}\d){7,12}(?!\d)/',
-    ];
-
-    private const REDACTED = '[削除]';
 
     /**
      * 展開した後の応答の上限。全件を1回で返す API のため、本文を含む大きな一覧が収まる大きさにする。
      */
     private const MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
 
-    private const CHUNK_BYTES = 8192;
+    /**
+     * 求人1件の上限。要素ごとに json_decode するため、1件が配列になったときの大きさをここで抑える。
+     */
+    private const MAX_POSTING_BYTES = 256 * 1024;
 
     private const MAX_JSON_DEPTH = 64;
 
@@ -96,6 +95,16 @@ class JobBoardClient implements JobBoardClientInterface
     private $lastRequestEndedAt;
 
     /**
+     * @var JsonArrayReader
+     */
+    private $reader;
+
+    /**
+     * @var ContactRedactor
+     */
+    private $redactor;
+
+    /**
      * @param callable|null $sleep 秒数を受け取って待つ処理。テストで実際に待たないために差し替える
      */
     public function __construct($sleep = null)
@@ -103,29 +112,42 @@ class JobBoardClient implements JobBoardClientInterface
         $this->sleep = $sleep ?? function (float $seconds) {
             usleep((int) ($seconds * 1000000));
         };
+        $this->reader = new JsonArrayReader();
+        $this->redactor = new ContactRedactor();
     }
 
     /**
      * @param string $type 取得元の種別
      * @param string $endpoint 取得元の URL
-     * @return array<int, array{external_id: string, url: string, content: string, raw_payload: string}|null>
-     *     保存できる形でない求人は null
-     * @throws JobBoardUnavailableException 許可していない URL の場合と、取得できない場合
+     * @return iterable 求人を1件ずつ返す。保存できる形でない求人は null。
+     *     要素は array{external_id: string, url: string, content: string, raw_payload: string}|null
+     * @throws JobBoardUnavailableException 許可していない URL の場合と、取得できない場合。
+     *     応答が途中で壊れている場合は、読み進めた所で投げる
      */
-    public function fetch(string $type, string $endpoint): array
+    public function fetch(string $type, string $endpoint): iterable
     {
         $this->assertAllowed($type, $endpoint);
 
-        $decoded = json_decode($this->download($endpoint), true, self::MAX_JSON_DEPTH);
-        $postings = $type === 'greenhouse' && is_array($decoded) ? ($decoded['jobs'] ?? null) : $decoded;
+        $body = $this->download($endpoint);
+        $start = $this->reader->open($body, $type === 'greenhouse' ? 'jobs' : null);
 
-        if (!is_array($postings) || array_values($postings) !== $postings) {
-            throw new JobBoardUnavailableException('応答が求人の一覧の JSON ではありません。');
+        return $this->postings($type, $body, $start);
+    }
+
+    /**
+     * 全件を配列にするとメモリの上限を超え得るため、1件ずつ変換して返す。
+     *
+     * @param string $type
+     * @param string $body
+     * @param int $start
+     * @return Generator
+     * @throws JobBoardUnavailableException 配列として読めない場合
+     */
+    private function postings(string $type, string $body, int $start): Generator
+    {
+        foreach ($this->reader->elements($body, $start, self::MAX_POSTING_BYTES) as $element) {
+            yield $element === null ? null : $this->posting($type, json_decode($element, true, self::MAX_JSON_DEPTH));
         }
-
-        return array_map(function ($posting) use ($type) {
-            return $this->posting($type, $posting);
-        }, $postings);
     }
 
     /**
@@ -137,7 +159,7 @@ class JobBoardClient implements JobBoardClientInterface
     private function assertAllowed(string $type, string $endpoint): void
     {
         $hosts = config("job_sources.allowed_hosts.{$type}");
-        if (!isset(self::KEPT_KEYS[$type]) || !is_array($hosts)) {
+        if (!isset(self::KEPT_FIELDS[$type]) || !is_array($hosts)) {
             throw new JobBoardUnavailableException('対応していない取得元の種別です。');
         }
 
@@ -193,55 +215,49 @@ class JobBoardClient implements JobBoardClientInterface
     }
 
     /**
-     * 上限を超えた応答を読み込まないように、少しずつ読む。
-     * ストリームでは timeout が読み込み1回ごとになるため、全体の時間もここで確かめる。
+     * cURL の timeout は転送全体にかかり、ヘッダーや本文を少しずつ返す相手も打ち切る。
      * リダイレクトは、許可していないホストへ移れるため追わない。
      *
      * @param string $endpoint
      * @return string 応答の本文
-     * @throws RetryableJobBoardException 接続できない、429、5xx、時間がかかりすぎる場合
+     * @throws RetryableJobBoardException 接続できない、時間内に終わらない、429、5xx の場合
      * @throws JobBoardUnavailableException それ以外の 200 以外と、大きすぎる場合
      */
     private function request(string $endpoint): string
     {
-        $deadline = microtime(true) + self::TIMEOUT_SECONDS;
+        $stream = ResponseBuffer::open(self::MAX_RESPONSE_BYTES);
+        $buffer = ResponseBuffer::of($stream);
 
         try {
-            $response = Http::withUserAgent(self::USER_AGENT)
+            $status = Http::withUserAgent(self::USER_AGENT)
                 ->accept('application/json')
                 ->timeout(self::TIMEOUT_SECONDS)
                 ->withoutRedirecting()
-                ->withOptions(['stream' => true])
-                ->get($endpoint);
-
-            $status = $response->status();
-            if ($status !== 200) {
-                $message = "取得元がエラーを返しました（HTTP {$status}）。";
-
-                throw $status === 429 || $status >= 500
-                    ? new RetryableJobBoardException($message)
-                    : new JobBoardUnavailableException($message);
-            }
-
-            $stream = $response->toPsrResponse()->getBody();
-            $body = '';
-            while (!$stream->eof()) {
-                $body .= $stream->read(self::CHUNK_BYTES);
-
-                if (strlen($body) > self::MAX_RESPONSE_BYTES) {
-                    throw new JobBoardUnavailableException('応答が大きすぎます。');
-                }
-                if (microtime(true) > $deadline) {
-                    throw new RetryableJobBoardException('応答の読み込みが時間内に終わりませんでした。');
-                }
-            }
-        } catch (JobBoardUnavailableException $e) {
-            throw $e;
+                ->withOptions(['sink' => $stream])
+                ->get($endpoint)
+                ->status();
         } catch (ConnectionException | RuntimeException $e) {
-            throw new RetryableJobBoardException('取得元に接続できないか、応答を読み込めませんでした。', 0, $e);
+            /** 上限を超えて打ち切った場合も例外になるが、送り直しても同じになる */
+            if ($buffer->overflowed()) {
+                throw new JobBoardUnavailableException('応答が大きすぎます。', 0, $e);
+            }
+
+            throw new RetryableJobBoardException('取得元に接続できないか、応答が時間内に終わりませんでした。', 0, $e);
         }
 
-        return $body;
+        if ($buffer->overflowed()) {
+            throw new JobBoardUnavailableException('応答が大きすぎます。');
+        }
+
+        if ($status !== 200) {
+            $message = "取得元がエラーを返しました（HTTP {$status}）。";
+
+            throw $status === 429 || $status >= 500
+                ? new RetryableJobBoardException($message)
+                : new JobBoardUnavailableException($message);
+        }
+
+        return $buffer->body();
     }
 
     /**
@@ -256,12 +272,13 @@ class JobBoardClient implements JobBoardClientInterface
         }
 
         /** 項目を絞るのと連絡先を伏せるのは、ほかの処理より先に行う */
-        $posting = $this->redact(array_intersect_key($posting, array_flip(self::KEPT_KEYS[$type])));
+        $posting = $this->redact($this->keep($posting, self::KEPT_FIELDS[$type]));
         $isGreenhouse = $type === 'greenhouse';
         $externalId = $this->externalId($posting['id'] ?? null);
         $url = $this->url($posting[$isGreenhouse ? 'absolute_url' : 'hostedUrl'] ?? null);
         $title = $posting[$isGreenhouse ? 'title' : 'text'] ?? null;
-        if ($externalId === null || $url === null || !is_string($title) || trim($title) === '') {
+        /** 連絡先を含んでいた URL は、置き換えると原典を指さなくなる */
+        if ($externalId === null || $url === null || strpos($url, ContactRedactor::REDACTED) !== false || !is_string($title) || trim($title) === '') {
             return null;
         }
 
@@ -276,14 +293,37 @@ class JobBoardClient implements JobBoardClientInterface
             'url' => $url,
             /** 翻訳バッチが読む原文。不審な内容の検知はバッチが行うため、ここでは取り除かない */
             /** Greenhouse の本文は文字参照を戻すと連絡先が現れ得るため、もう一度伏せる */
-            'content' => mb_strcut($this->redact('<h1>' . htmlspecialchars($title) . "</h1>\n" . $body), 0, self::MAX_TEXT_BYTES, 'UTF-8'),
+            'content' => mb_strcut($this->redactor->redact('<h1>' . htmlspecialchars($title) . "</h1>\n" . $body), 0, self::MAX_TEXT_BYTES, 'UTF-8'),
             'raw_payload' => $raw,
         ];
     }
 
     /**
-     * 個人の連絡先を伏せる。本文中の担当者の名前は、機械では見分けられないため残る。
-     *
+     * @param mixed $value
+     * @param array|bool $fields KEPT_FIELDS の形の指定
+     * @return mixed 指定した項目だけを残した値。型が指定と違う場合は null
+     */
+    private function keep($value, $fields)
+    {
+        if ($fields === true) {
+            return is_scalar($value) ? $value : null;
+        }
+        if (!is_array($value)) {
+            return null;
+        }
+
+        $kept = [];
+        foreach ($value as $key => $item) {
+            $field = $fields['*'] ?? $fields[$key] ?? null;
+            if ($field !== null) {
+                $kept[$key] = $this->keep($item, $field);
+            }
+        }
+
+        return isset($fields['*']) ? array_values($kept) : $kept;
+    }
+
+    /**
      * @param mixed $value
      * @return mixed 文字列と、配列の中の文字列を伏せた値
      */
@@ -295,12 +335,7 @@ class JobBoardClient implements JobBoardClientInterface
             }, $value);
         }
 
-        if (!is_string($value)) {
-            return $value;
-        }
-
-        /** 正規表現が失敗した場合は、伏せていない値を残さない */
-        return preg_replace(self::CONTACT_PATTERNS, self::REDACTED, $value) ?? self::REDACTED;
+        return is_string($value) ? $this->redactor->redact($value) : $value;
     }
 
     /**

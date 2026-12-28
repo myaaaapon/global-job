@@ -309,6 +309,111 @@ class FetchJobsCommandTest extends TestCase
         $this->assertStringContainsString("{$word} @ [削除]", Job::sole()->content);
     }
 
+    /**
+     * @dataProvider contacts
+     */
+    public function test_redacts_contact_written_in_another_form(string $written, string $expected): void
+    {
+        $this->useSources($this->source('lever', self::LEVER));
+        Http::fake(['*' => Http::response([['description' => $written] + $this->lever()])]);
+
+        Artisan::call('batch:fetch-jobs');
+
+        $this->assertSame($expected, json_decode(Job::sole()->raw_payload, true)['description']);
+    }
+
+    public function contacts(): array
+    {
+        return [
+            'double encoded' => ['mail hr&amp;#64;example.com now', 'mail [削除] now'],
+            'invisible characters' => ["mail h\u{200B}r@exam\u{00AD}ple.com now", 'mail [削除] now'],
+            'full width' => ["mail hr\u{FF20}example.com now", 'mail [削除] now'],
+            'split by a tag' => ['<p>hr@<b>example</b>.com</p>', '<p>[削除]</p>'],
+            'percent encoded' => ['<a href="mailto:hr%40example.com">x</a>', '<a href="mailto:[削除]">x</a>'],
+            'no break spaces' => ['call +81&nbsp;3&nbsp;1234&nbsp;5678 now', 'call [削除] now'],
+            'the rest keeps the original form' => ['&lt;b&gt; ＡＢＣ&nbsp;100%25', '&lt;b&gt; ＡＢＣ&nbsp;100%25'],
+        ];
+    }
+
+    public function test_drops_unknown_keys_in_nested_values(): void
+    {
+        $this->useSources($this->source('greenhouse', self::GREENHOUSE));
+        Http::fake(['*' => Http::response(['jobs' => [$this->greenhouse(1, [
+            'location' => ['name' => 'Tokyo', 'contact' => 'Jane Doe'],
+            'departments' => [['id' => 1, 'name' => 'R&D', 'lead' => 'Jane Doe', 'parent_id' => null]],
+        ])]])]);
+
+        Artisan::call('batch:fetch-jobs');
+
+        $raw = json_decode(Job::sole()->raw_payload, true);
+        $this->assertSame(['name' => 'Tokyo'], $raw['location']);
+        $this->assertSame([['id' => 1, 'name' => 'R&D', 'parent_id' => null]], $raw['departments']);
+    }
+
+    public function test_reads_the_list_after_other_keys(): void
+    {
+        $this->useSources($this->source('greenhouse', self::GREENHOUSE));
+        $job = json_encode($this->greenhouse(1, ['title' => 'a "quoted" ]} \\ title']));
+        Http::fake(['*' => Http::response("{ \"meta\": {\"total\": 1, \"note\": \"]\"}, \"jobs\" : [ {$job} ] }")]);
+
+        $this->assertSame(0, Artisan::call('batch:fetch-jobs'));
+
+        $this->assertSame(1, Job::count());
+    }
+
+    public function test_keeps_the_postings_read_before_a_broken_part_and_continues(): void
+    {
+        $this->useSources($this->source('greenhouse', self::GREENHOUSE), $this->source('lever', self::LEVER));
+        Http::fake([
+            'boards-api.greenhouse.io/*' => Http::response('{"jobs":[' . json_encode($this->greenhouse(1)) . ',{"id":2'),
+            '*' => Http::response([$this->lever()]),
+        ]);
+
+        $this->assertSame(1, Artisan::call('batch:fetch-jobs'));
+
+        $this->assertSame(['1', 'a1b2-c3'], Job::orderBy('id')->pluck('external_id')->all());
+    }
+
+    public function test_skips_a_posting_over_the_size_limit(): void
+    {
+        $this->useSources($this->source('greenhouse', self::GREENHOUSE));
+        Http::fake(['*' => Http::response(['jobs' => [
+            $this->greenhouse(1, ['content' => str_repeat('a', 300 * 1024)]),
+            $this->greenhouse(2),
+        ]])]);
+
+        Artisan::call('batch:fetch-jobs');
+
+        $this->assertSame(['2'], Job::pluck('external_id')->all());
+    }
+
+    public function test_an_unexpected_error_in_one_source_does_not_stop_the_next(): void
+    {
+        $this->useSources($this->source('greenhouse', self::GREENHOUSE), $this->source('lever', self::LEVER));
+        Http::fake([
+            'boards-api.greenhouse.io/*' => Http::response(['jobs' => [$this->greenhouse(1)]]),
+            '*' => Http::response([$this->lever()]),
+        ]);
+        Site::creating(function (Site $site) {
+            if ($site->name === 'greenhouse') {
+                throw new RuntimeException('secret-body');
+            }
+        });
+
+        $this->assertSame(1, Artisan::call('batch:fetch-jobs'));
+
+        $this->assertSame(['a1b2-c3'], Job::pluck('external_id')->all());
+        $this->assertStringNotContainsString('secret-body', implode("\n", $this->logged));
+    }
+
+    public function test_database_rejects_a_duplicated_site_name(): void
+    {
+        Site::create(['name' => 'Example', 'home_url' => 'https://example.com/']);
+
+        $this->expectException(QueryException::class);
+        Site::create(['name' => 'Example', 'home_url' => 'https://example.com/']);
+    }
+
     public function test_waits_at_least_one_second_between_requests_and_sends_a_generic_user_agent(): void
     {
         $this->useSources($this->source('greenhouse', self::GREENHOUSE), $this->source('lever', self::LEVER));
