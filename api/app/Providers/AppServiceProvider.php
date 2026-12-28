@@ -19,6 +19,12 @@ use App\Domain\Repositories\TranslationRepositoryInterface;
 use App\Infrastructure\Repositories\TranslationRepository;
 use App\Domain\Services\TranslatorInterface;
 use App\Infrastructure\Services\OpenAiTranslator;
+use App\Application\Contracts\FetchJobsUseCaseInterface;
+use App\Application\UseCases\FetchJobsUseCase;
+use App\Domain\Repositories\FetchedJobRepositoryInterface;
+use App\Infrastructure\Repositories\FetchedJobRepository;
+use App\Domain\Services\JobBoardClientInterface;
+use App\Infrastructure\Services\JobBoardClient;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,14 +39,17 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(UserUseCaseInterface::class, UserUseCase::class);
         $this->app->bind(JobUseCaseInterface::class, JobUseCase::class);
         $this->app->bind(TranslateJobsUseCaseInterface::class, TranslateJobsUseCase::class);
+        $this->app->bind(FetchJobsUseCaseInterface::class, FetchJobsUseCase::class);
 
         // Repositoryのバインド
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
         $this->app->bind(JobRepositoryInterface::class, JobRepository::class);
         $this->app->bind(TranslationRepositoryInterface::class, TranslationRepository::class);
+        $this->app->bind(FetchedJobRepositoryInterface::class, FetchedJobRepository::class);
 
         /** 外部サービスのバインド */
         $this->app->bind(TranslatorInterface::class, OpenAiTranslator::class);
+        $this->app->bind(JobBoardClientInterface::class, JobBoardClient::class);
     }
 
     /**

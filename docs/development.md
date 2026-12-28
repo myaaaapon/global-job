@@ -27,6 +27,22 @@ DB のデータは名前付きボリューム `global-job_db-data` に残る。`
 
 対象は `api/app` と `api/phpstan` だけである。`tests`、`database`、`routes`、`config` は、導入前からの違反 (Laravel の雛形を含む) が多いため外している。広げる対応は #63 で扱う。
 
+## 求人の取得
+
+`batch:fetch-jobs` は、`api/config/job_sources.php` の取得元から Greenhouse と Lever の公開 API で求人を取得し、`jobs` に保存する。キーは要らない。定期実行には登録していない。
+
+```sh
+make fetch
+```
+
+取得元を差し替えるときは、同じファイルの `sources` を変える。接続できるのは `allowed_hosts` のホストへの https だけで、リダイレクトは追わない。応答が 10MiB を超えるか、30 秒で読み終わらない取得元は失敗にする。
+
+`jobs` には、取得元と外部 ID の組を一意にして保存する。取得し直すと追加せずに更新する。原典の URL は `url`、取得元は `site_id`、最初に取得した日時は `created_at`、取得元で最後に確認した日時は `last_seen_at` である。取得元から消えた求人は削除しないため、表示するときは `last_seen_at` で除く。`content` は見出しと本文をつないだ原文、`raw_payload` は応答の求人1件分の JSON である。
+
+個人情報を保存しないように、決めた項目だけを残し (採用企業が自由に定義する `metadata` は捨てる)、メールアドレス、`tel:` のリンク、`+` で始まる電話番号は伏せる。本文中の担当者の名前と、国内形式の電話番号は残る。
+
+リクエストは 1 秒以上の間隔を空け、接続の失敗、429、5xx は 2、4、8 秒待って 3 回まで送り直す。User-Agent は `global-job/1.0` である。`html_tags` は作らないため、取得した求人は翻訳バッチの対象にならず、画面や API にも出ない。
+
 ## 翻訳バッチ
 
 `batch:translate` は、アイテムがまだない HTML タグを古い順に選び、求人の原文 (`jobs.content`) を OpenAI API で日本語にして `items` に保存する。1回の上限は 10 件で、`--limit` で変えられる。

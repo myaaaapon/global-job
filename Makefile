@@ -11,7 +11,7 @@ WEB := docker compose run --rm --no-deps web
 CHECK_WEB := docker compose run --rm --no-deps web-check
 endif
 
-.PHONY: help up down reset logs seed fresh test analyse format translate schedule check check-api audit check-web check-ports install-api env key
+.PHONY: help up down reset logs seed fresh test analyse format translate fetch schedule check check-api audit check-web check-ports install-api env key
 
 help: ## コマンドの一覧を表示する
 	@awk 'BEGIN { FS = ":.*## " } /^[a-z-]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -50,6 +50,9 @@ format: ## web を整形する (make up の後に実行する)
 
 translate: ## 翻訳バッチを実行する (料金がかかる。件数は LIMIT=1 のように指定する)
 	docker compose exec app php artisan batch:translate $(if $(LIMIT),--limit=$(LIMIT))
+
+fetch: ## 公開 API から求人を取得して保存する (外部に接続する)
+	docker compose exec app php artisan batch:fetch-jobs
 
 schedule: ## スケジューラを手元で動かす (キーがあれば毎時の翻訳で料金がかかる)
 	docker compose exec app php artisan schedule:work
