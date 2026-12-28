@@ -127,7 +127,7 @@ class SchemaNamingRule implements Rule
             return [$this->error("Table {$name} is not snake_case.", $table['file'], $name)];
         }
 
-        $pivot = $this->pivotName($name, $table, array_diff($tableNames, [$name]));
+        $pivot = $this->pivotName($name, $table, $tableNames);
         if ($pivot !== null) {
             return $pivot === $name ? [] : [$this->error(
                 "Pivot table {$name} should be named {$pivot} (singular, alphabetical order).",
@@ -170,7 +170,7 @@ class SchemaNamingRule implements Rule
     {
         $keys = [];
         foreach ($table['columns'] as $column => $definition) {
-            $references = $this->references($column, $definition['type'], $table['foreign'], $tableNames);
+            $references = $this->references($name, $column, $definition['type'], $table['foreign'], $tableNames);
             if ($references !== []) {
                 $candidates = substr($column, -3) === '_id' ? [substr($column, 0, -3)] : [];
                 if (isset($table['foreign'][$column])) {
@@ -227,14 +227,16 @@ class SchemaNamingRule implements Rule
     /**
      * カラムが外部キーとして指すテーブルを返す。外部キーと判断できなければ空にする。
      * 外部の ID を外部キーと誤らないように、制約があるか、整数型で名前に対応する別のテーブルがあるものに限る。
+     * users.status_id と user_statuses のように、自分の単数形を前に付けたテーブルも対応するとみなす。
      *
+     * @param string $table
      * @param string $column
      * @param string $type
      * @param array<string, array{table: string, column: string|null}> $foreign
      * @param string[] $tableNames
      * @return string[]
      */
-    private function references(string $column, string $type, array $foreign, array $tableNames): array
+    private function references(string $table, string $column, string $type, array $foreign, array $tableNames): array
     {
         if (isset($foreign[$column])) {
             return in_array($foreign[$column]['column'], ['id', null], true) ? [$foreign[$column]['table']] : [];
@@ -243,9 +245,10 @@ class SchemaNamingRule implements Rule
             return [];
         }
         $prefix = substr($column, 0, -3);
-        $pattern = '/(^|_)(' . preg_quote($prefix, '/') . '|' . preg_quote(Str::plural($prefix), '/') . ')$/';
+        $plural = Str::plural($prefix);
+        $names = [$prefix, $plural, Str::singular($table) . '_' . $plural];
 
-        return array_values((array) preg_grep($pattern, $tableNames));
+        return array_values(array_diff(array_intersect($names, $tableNames), [$table]));
     }
 
     /**
@@ -264,7 +267,7 @@ class SchemaNamingRule implements Rule
                 continue;
             }
 
-            if ($this->references($name, $column['type'], $table['foreign'], array_diff($tableNames, [$tableName])) !== []) {
+            if ($this->references($tableName, $name, $column['type'], $table['foreign'], $tableNames) !== []) {
                 if (substr($name, -3) !== '_id') {
                     $messages[] = "Foreign key {$id} does not end with _id.";
                 } elseif ($this->isPlural(substr($name, 0, -3), $tableNames)) {
