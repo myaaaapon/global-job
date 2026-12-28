@@ -1,5 +1,6 @@
-# エージェントの作業用 worktree が入る
-.claude/
+# エージェントの作業用 worktree と、端末ごとの設定。.claude/ のほかのファイルは共有できるように残す
+.claude/worktrees/
+.claude/settings.local.json
 
 # OS が作るファイル
 .DS_Store
