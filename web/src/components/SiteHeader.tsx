@@ -32,7 +32,7 @@ export function SiteHeader({ locale, viewer }: RequestContext) {
           <Link className={styles.logo} href="/">
             G<em>-</em>Job
           </Link>
-          <nav className={styles.nav}>
+          <nav className={styles.nav} aria-label={t.main_nav}>
             <Link href="/">{t.nav_home}</Link>
             {/* この PR の画面はどちらも「求人を探す」の配下にある */}
             <Link href="/jobs" aria-current="page">

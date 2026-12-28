@@ -6,6 +6,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'G-Job', template: '%s | G-Job' },
+  /** ロゴ画像がまだないため、空の指定で /favicon.ico への要求を出さない */
+  icons: { icon: 'data:,' },
 };
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {

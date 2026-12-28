@@ -71,6 +71,8 @@ const ja = {
   credit_more: 'ほか',
   credit_sep: '、',
   not_ready: '準備中です',
+  main_nav: 'メインメニュー',
+  footer_nav: 'フッターメニュー',
 };
 
 export type Messages = Record<keyof typeof ja, string>;
@@ -139,9 +141,11 @@ const en: Messages = {
   photo_credit: 'Photos: Unsplash',
   filters_h: 'Filters',
   view_detail: 'View details',
-  credit_more: 'ほか',
-  credit_sep: '、',
+  credit_more: 'and others',
+  credit_sep: ', ',
   not_ready: 'Not available yet',
+  main_nav: 'Main menu',
+  footer_nav: 'Footer menu',
 };
 
 export const messages: Record<Locale, Messages> = { ja, en };

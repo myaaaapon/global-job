@@ -3,7 +3,9 @@
  * 値は確定した画面モックから移した。
  */
 
-import type { JobFilters, RequestContext } from '@/lib/api/jobs';
+import 'server-only';
+import type { JobFilters } from '@/lib/api/filters';
+import type { RequestContext } from '@/lib/api/jobs';
 import type { Job, JobDetail, Named } from '@/lib/api/types';
 import type { Locale, Localized } from '@/lib/i18n/messages';
 

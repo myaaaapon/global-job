@@ -130,3 +130,13 @@
   border-radius: var(--radius-sm);
   padding: 0 var(--sp-2);
 }
+
+/** 見た目には出さず、支援技術には読ませる */
+.visuallyHidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

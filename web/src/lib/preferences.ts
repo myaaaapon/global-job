@@ -4,7 +4,8 @@
  */
 
 import { cookies } from 'next/headers';
-import type { RequestContext, Viewer } from '@/lib/api/jobs';
+import type { Viewer } from '@/lib/api/filters';
+import type { RequestContext } from '@/lib/api/jobs';
 import { LOCALES, type Locale } from '@/lib/i18n/messages';
 
 export const LOCALE_COOKIE = 'gjob-lang';

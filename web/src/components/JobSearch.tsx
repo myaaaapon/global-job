@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useOptimistic, useRef, useTransition, type ReactNode } from 'react';
-import { EMPTY_FILTERS, type JobFilters, type SortOrder } from '@/lib/api/jobs';
+import { EMPTY_FILTERS, type JobFilters, type SortOrder } from '@/lib/api/filters';
 import type { Messages } from '@/lib/i18n/messages';
 import { toQueryString, type IdKey } from '@/lib/searchParams';
 import styles from './JobSearch.module.css';

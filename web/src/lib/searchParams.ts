@@ -1,6 +1,6 @@
 /** 絞り込み条件と URL のクエリ文字列を相互に変換する */
 
-import { EMPTY_FILTERS, SORT_ORDERS, type JobFilters } from '@/lib/api/jobs';
+import { EMPTY_FILTERS, SORT_ORDERS, type JobFilters } from '@/lib/api/filters';
 
 export const ID_KEYS = [
   'category_id',

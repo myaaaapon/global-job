@@ -6,7 +6,6 @@
 import type { Localized } from '@/lib/i18n/messages';
 
 export const CREDITS: [name: string, url: string][] = [
-  ['Christin Hume', 'https://unsplash.com/photos/person-sitting-front-of-laptop-mfB1B1s4sMc'],
   [
     'Luca Bravo',
     'https://unsplash.com/photos/panoramic-photography-of-brooklyn-bridge-_QdFx92MO2U',

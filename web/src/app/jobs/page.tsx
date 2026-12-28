@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { JobList } from '@/components/JobList';
 import { JobSearch } from '@/components/JobSearch';
 import ui from '@/components/ui.module.css';
-import { allowedSorts, EMPTY_FILTERS, getJobs, restrictFilters } from '@/lib/api/jobs';
+import { allowedSorts, EMPTY_FILTERS, restrictFilters } from '@/lib/api/filters';
+import { getJobs } from '@/lib/api/jobs';
 import { buildFacets } from '@/lib/facets';
 import { messages } from '@/lib/i18n/messages';
 import { getPreferences } from '@/lib/preferences';
@@ -25,6 +26,7 @@ export default async function JobsPage({ searchParams }: PageProps<'/jobs'>) {
   return (
     <>
       <div className={ui.wrap}>
+        <h1 className={ui.visuallyHidden}>{t.nav_search}</h1>
         <div className={ui.crumb}>
           <Link href="/">{t.breadcrumb_home}</Link>
           <span>›</span>

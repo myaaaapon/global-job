@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { messages, type Locale, type Messages } from '@/lib/i18n/messages';
 import { CREDITS } from '@/lib/mock/content';
 import { PendingLink } from './PendingLink';
@@ -33,7 +34,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {t.credit_more}
           </p>
         </div>
-        <nav className={styles.nav}>
+        <nav className={styles.nav} aria-label={t.footer_nav}>
           {COLUMNS.map(({ heading, links }) => (
             <ul key={links.join()}>
               <li>
@@ -41,7 +42,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               </li>
               {links.map((key) => (
                 <li key={key}>
-                  <PendingLink title={t.not_ready}>{t[key]}</PendingLink>
+                  {key === 'nav_search' ? (
+                    <Link href="/jobs">{t[key]}</Link>
+                  ) : (
+                    <PendingLink title={t.not_ready}>{t[key]}</PendingLink>
+                  )}
                 </li>
               ))}
             </ul>
