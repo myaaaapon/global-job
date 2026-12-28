@@ -23,7 +23,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property \Carbon\Carbon|null $updated_at 更新日時
  * @property \Carbon\Carbon|null $deleted_at 削除日時
  *
- * @property-read Collection|UserToken[] $tokens ユーザートークンのコレクション
+ * @property-read Collection|\Laravel\Sanctum\PersonalAccessToken[] $tokens ユーザートークンのコレクション
  * @property-read UserStatus $status ユーザーステータス
  * @property-read Collection|UserTag[] $userTags ユーザータグのコレクション
  * @property-read Collection|Tag[] $tags ユーザーに関連するタグのコレクション

@@ -43,6 +43,8 @@ docker compose down -v                      # 停止して DB のデータも消
 
 テストはメモリ上の SQLite で実行し、`api/.env` の DB には接続しない。接続先は `api/phpunit.xml` で指定している。「テストはインメモリの SQLite でのみ実行する」と表示されて止まる場合は、設定キャッシュが残っているので `docker compose exec app php artisan config:clear` を実行する。
 
+静的解析の設定は `api/phpstan.neon` にある。レベルは 2 である。3 以上はコードの修正が要るため、上げる場合は別の issue で扱う。
+
 ## 翻訳バッチ
 
 `batch:translate` は、アイテムがまだない HTML タグを古い順に選び、求人の原文 (`jobs.content`) を OpenAI API で日本語にして `items` に保存する。1回の上限は 10 件で、`--limit` で変えられる。

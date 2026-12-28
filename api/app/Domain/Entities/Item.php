@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property \Carbon\Carbon|null $updated_at 更新日時
  *
  * @property-read BelongsTo|HtmlTag $htmlTag HtmlTagへのBelongsToリレーション
- * @property-read HasMany|ItemTag[] $itemTags ItemTagへのHasManyリレーション
+ * @property-read \Illuminate\Database\Eloquent\Collection|ItemTag[] $itemTags ItemTagへのHasManyリレーション
  * @property-read BelongsTo|Company $company CompanyへのBelongsToリレーション
  * @property-read BelongsTo|Category $category CategoryへのBelongsToリレーション
  * @property-read BelongsTo|ContractType $contractType ContractTypeへのBelongsToリレーション
@@ -36,7 +36,7 @@ class Item extends Model
     /**
      * フィルアブル属性
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = ['html_tag_id', 'title', 'body', 'company_id', 'price', 'category_id', 'contract_type_id', 'remote_id', 'published_at', 'image_url', 'score'];
 

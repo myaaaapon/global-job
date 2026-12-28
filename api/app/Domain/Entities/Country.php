@@ -20,7 +20,7 @@ class Country extends Model
     /**
      * フィルアブル属性
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = ['name'];
 

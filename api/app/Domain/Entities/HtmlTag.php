@@ -26,7 +26,7 @@ class HtmlTag extends Model
     /**
      * フィルアブル属性
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = ['job_id', 'title', 'body', 'language_id'];
 

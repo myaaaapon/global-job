@@ -22,7 +22,7 @@ class UserTag extends Model
     /**
      * フィルアブル属性
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = ['user_id', 'tag_id'];
 
