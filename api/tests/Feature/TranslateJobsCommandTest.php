@@ -476,6 +476,7 @@ class TranslateJobsCommandTest extends TestCase
             'protocol relative' => $url(['company_name' => '//evil.example']),
             'full width url' => $url(['company_name' => 'ｗｗｗ．ｅｘａｍｐｌｅ']),
             'full width scheme' => $url(['title' => 'ｈｔｔｐｓ：／／ｅｘａｍｐｌｅ']),
+            'ftp without slash' => $url(['title' => 'ftp:example']),
             'other scheme' => $url(['title' => 'tg://resolve']),
             'scheme with one slash' => $url(['title' => 'http:/example']),
             'scheme without slash' => $url(['title' => 'https:example']),
