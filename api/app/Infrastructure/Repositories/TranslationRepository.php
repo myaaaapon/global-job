@@ -63,6 +63,11 @@ class TranslationRepository implements TranslationRepositoryInterface
         HtmlTag::whereKey($htmlTagId)->update(['translation_failed_at' => now()]);
     }
 
+    public function recordSuspiciousInput(int $htmlTagId, string $reason): void
+    {
+        HtmlTag::whereKey($htmlTagId)->update(['suspicious_input' => $reason]);
+    }
+
     public function companyExists(string $name): bool
     {
         return Company::where('name', $name)->exists();

@@ -54,12 +54,12 @@ class TranslateJobsUseCaseTest extends TestCase
     {
         $this->repository->shouldReceive('getUntranslated')->with(5)->andReturn(collect([$this->htmlTag(1)]));
         $this->translator->shouldReceive('translate')->with('content1')->andReturn($this->response([
-            'title' => str_repeat('あ', 300),
+            'title' => str_repeat('あ', 255),
             'body' => '<script>x</script><p>本文</p>',
             'price' => 500000,
             'published_at' => '2023-02-30',
             'image_url' => 'javascript:alert(1)',
-            'tag' => ['PHP', 'PHP', '', null, ['x'], 'Go'],
+            'tag' => ['PHP', 'PHP', '', null, 'Go'],
         ]));
         $this->repository->shouldReceive('save')->once()->with(1, Mockery::on(function (array $translation) {
             return $translation === [

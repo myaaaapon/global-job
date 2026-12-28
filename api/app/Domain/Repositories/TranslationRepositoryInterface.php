@@ -32,6 +32,15 @@ interface TranslationRepositoryInterface
     public function markFailed(int $htmlTagId): void;
 
     /**
+     * 原文に不審な内容を検知したことを記録します。
+     *
+     * @param int $htmlTagId
+     * @param string $reason instruction_override か invisible_characters
+     * @return void
+     */
+    public function recordSuspiciousInput(int $htmlTagId, string $reason): void;
+
+    /**
      * 会社が登録されているかを返します。
      *
      * @param string $name 会社名
