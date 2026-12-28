@@ -3,6 +3,7 @@
 namespace App\Domain\Repositories;
 
 use App\Domain\Entities\UserStatus;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 interface UserRepositoryInterface
 {
@@ -19,7 +20,7 @@ interface UserRepositoryInterface
      * ユーザーをログアウトします。
      *
      * @return void
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException ユーザーが見つからない場合は例外をスローします
+     * @throws ModelNotFoundException ユーザーが見つからない場合は例外をスローします
      */
     public function logout(): void;
 
@@ -38,7 +39,7 @@ interface UserRepositoryInterface
      * ユーザー情報とマッチしたアイテム情報を取得します。
      *
      * @return array ユーザー情報とマッチしたアイテム情報の連想配列
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException ユーザーが見つからない場合は例外をスローします
+     * @throws ModelNotFoundException ユーザーが見つからない場合は例外をスローします
      */
     public function getUserWithMatchingItems(): array;
 
@@ -57,7 +58,7 @@ interface UserRepositoryInterface
      * ユーザーを削除します。
      *
      * @return void
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException ユーザーが見つからない場合は例外をスローします
+     * @throws ModelNotFoundException ユーザーが見つからない場合は例外をスローします
      */
     public function deleteUser(): void;
 

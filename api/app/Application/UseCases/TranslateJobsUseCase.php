@@ -5,6 +5,7 @@ namespace App\Application\UseCases;
 use App\Application\Contracts\TranslateJobsUseCaseInterface;
 use App\Domain\Repositories\TranslationRepositoryInterface;
 use App\Domain\Services\TranslatorInterface;
+use App\Domain\Services\TranslatorUnavailableException;
 
 class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
 {
@@ -35,10 +36,6 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
      */
     private $translator;
 
-    /**
-     * @param TranslationRepositoryInterface $translationRepository
-     * @param TranslatorInterface $translator
-     */
     public function __construct(TranslationRepositoryInterface $translationRepository, TranslatorInterface $translator)
     {
         $this->translationRepository = $translationRepository;
@@ -50,7 +47,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
      *
      * @param int $limit 1回に翻訳する件数の上限
      * @return array{translated: int, failed: int}
-     * @throws \App\Domain\Services\TranslatorUnavailableException 翻訳サービスを呼び出せない場合
+     * @throws TranslatorUnavailableException 翻訳サービスを呼び出せない場合
      */
     public function translate(int $limit): array
     {

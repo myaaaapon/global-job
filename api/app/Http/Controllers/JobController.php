@@ -9,9 +9,6 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class JobController extends Controller
 {
-    /**
-     * @param JobUseCase $jobUseCase
-     */
     public function __construct(private JobUseCase $jobUseCase) {}
 
     /**

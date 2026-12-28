@@ -3,6 +3,7 @@
 namespace App\Domain\Repositories;
 
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 interface JobRepositoryInterface
 {
@@ -15,7 +16,7 @@ interface JobRepositoryInterface
      * @param array|null $tagIds タグIDの配列
      * @param int|null $limit 表示件数
      * @return LengthAwarePaginator
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException 検索条件に合致する求人情報が見つからない場合に投げられます。
+     * @throws ModelNotFoundException 検索条件に合致する求人情報が見つからない場合に投げられます。
      */
     public function getAllJobsBySearch(?int $categoryId, ?int $countryId, ?int $remoteId, ?array $tagIds, ?int $limit): LengthAwarePaginator;
 
@@ -24,7 +25,7 @@ interface JobRepositoryInterface
      *
      * @param int $id
      * @return array
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException 指定されたIDに対応する求人情報が見つからない場合に投げられます。
+     * @throws ModelNotFoundException 指定されたIDに対応する求人情報が見つからない場合に投げられます。
      */
     public function getJobById(int $id): array;
 }

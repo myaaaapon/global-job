@@ -108,7 +108,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | 定数 | 大文字とアンダースコア | `RELATE_DISPLAY_LIMIT` |
 | テーブル、カラム、JSON のキー | snake_case（テーブルは複数形） | `item_tags`、`contract_type` |
 
-整形は `api/.editorconfig` に従う。整形のツールは未導入である（#17）。静的解析は `composer analyse` で、PHPDoc の欠落と「コメント」の規約も検査する。`api/phpstan-baseline.neon` には導入前からある `//` コメントだけを記録し、指摘を追加しない。
+整形は `api/.editorconfig` に従う。整形のツールは未導入である（#17）。静的解析は `composer analyse` で、PHPDoc の欠落と「コメント」の規約の一部も検査する。検査の範囲は `docs/development.md` にある。`api/phpstan-baseline.neon` には導入前からある `//` コメントだけを記録し、指摘を追加しない。
 
 ## コメント
 
@@ -116,6 +116,8 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 - `=====` や `--- 見出し ---` のような記号の区切り装飾を入れない。
 - コードから読み取れないこと（理由、前提、制約）を書く。
 - PHPDoc の型は波括弧で囲まない（`@param string $email`）。
+- PHPDoc のクラス名は `use` して短い名前で書き、`\` で始まる名前を書かない。
+- シグネチャを繰り返すだけの PHPDoc は書かない（型を宣言した昇格記法のコンストラクタなど）。
 - コードを変えたら、コメントの `@return` や `@throws` も合わせる。
 - 既存の `//` コメントは、依頼されていなければ書き換えない。
 

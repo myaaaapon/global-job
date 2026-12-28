@@ -5,6 +5,7 @@ namespace App\Application\UseCases;
 use App\Domain\Repositories\UserRepositoryInterface;
 use App\Application\Contracts\UserUseCaseInterface;
 use App\Domain\Entities\UserStatus;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class UserUseCase implements UserUseCaseInterface
 {
@@ -39,7 +40,7 @@ class UserUseCase implements UserUseCaseInterface
      * ユーザーをログアウトします。
      *
      * @return void
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException ユーザーが見つからない場合は例外をスローします
+     * @throws ModelNotFoundException ユーザーが見つからない場合は例外をスローします
      */
     public function logout(): void
     {
@@ -64,7 +65,7 @@ class UserUseCase implements UserUseCaseInterface
      * ユーザー情報とマッチしたアイテム情報を取得します。
      *
      * @return array ユーザー情報とマッチしたアイテム情報の連想配列
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException ユーザーが見つからない場合は例外をスローします
+     * @throws ModelNotFoundException ユーザーが見つからない場合は例外をスローします
      */
     public function getUserWithMatchingItems(): array
     {
@@ -89,7 +90,7 @@ class UserUseCase implements UserUseCaseInterface
      * ユーザーを削除します。
      *
      * @return void
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException ユーザーが見つからない場合は例外をスローします
+     * @throws ModelNotFoundException ユーザーが見つからない場合は例外をスローします
      */
     public function deleteUser(): void
     {

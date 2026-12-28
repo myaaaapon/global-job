@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Carbon\Carbon;
+use Laravel\Sanctum\PersonalAccessToken;
 
 /**
  * ユーザーのEloquentモデル
@@ -19,11 +21,11 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string $email ユーザーのメールアドレス
  * @property string $password ユーザーのパスワード
  * @property int $status_id ユーザーステータスID
- * @property \Carbon\Carbon|null $created_at 作成日時
- * @property \Carbon\Carbon|null $updated_at 更新日時
- * @property \Carbon\Carbon|null $deleted_at 削除日時
+ * @property Carbon|null $created_at 作成日時
+ * @property Carbon|null $updated_at 更新日時
+ * @property Carbon|null $deleted_at 削除日時
  *
- * @property-read Collection|\Laravel\Sanctum\PersonalAccessToken[] $tokens ユーザートークンのコレクション
+ * @property-read Collection|PersonalAccessToken[] $tokens ユーザートークンのコレクション
  * @property-read UserStatus $status ユーザーステータス
  * @property-read Collection|UserTag[] $userTags ユーザータグのコレクション
  * @property-read Collection|Tag[] $tags ユーザーに関連するタグのコレクション

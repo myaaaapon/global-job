@@ -7,6 +7,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use PHPStan\Rules\RuleError;
 
 /**
  * AGENTS.md の「コメント」の規約のうち、機械で判定できるものを報告します。
@@ -26,7 +27,7 @@ class CommentStyleRule implements Rule
     /**
      * @param Node $node
      * @param Scope $scope
-     * @return array<int, \PHPStan\Rules\RuleError>
+     * @return array<int, RuleError>
      */
     public function processNode(Node $node, Scope $scope): array
     {
@@ -41,14 +42,20 @@ class CommentStyleRule implements Rule
             $messages = [];
 
             /** 本文をメッセージに含めるのは、baseline に記録した既存のコメントと新しいコメントを区別するため */
-            if (strpos($text, '/*') !== 0) {
+            if ($token[0] === T_COMMENT) {
                 $messages[] = 'Use a /** */ comment instead of: ' . trim($text);
             }
-            if (preg_match('/={3,}|-{3,}/', $text)) {
+            /** 文中の === や表の区切りは対象にせず、行頭の装飾だけを見る */
+            if (preg_match('/^[ \t\/*#]*\|?[ \t]*[=\-]{3,}+(?!\|)/m', $text)) {
                 $messages[] = 'Comment contains a decorative separator.';
             }
             if (preg_match('/@(?:param|return|var|throws|property(?:-read|-write)?)\s+\{/', $text)) {
                 $messages[] = 'PHPDoc type must not be wrapped in braces.';
+            }
+            foreach ($token[0] === T_DOC_COMMENT ? $this->types($text) : [] as $type) {
+                if (preg_match('/(?<![\w\\\\])\\\\[A-Za-z_]/', $type)) {
+                    $messages[] = 'Import the class with use instead of a fully qualified name in PHPDoc: ' . $type;
+                }
             }
 
             foreach ($messages as $message) {
@@ -57,5 +64,44 @@ class CommentStyleRule implements Rule
         }
 
         return $errors;
+    }
+
+    /**
+     * PHPDoc のタグから型の部分だけを取り出します。説明文の中の \ を対象にしないためです。
+     * 型は、括弧の外で空白が現れるまでです。ただし : | & , の直後の空白は型の続きとみなします。
+     *
+     * @param string $docComment
+     * @return string[]
+     */
+    private function types(string $docComment): array
+    {
+        $body = (string) preg_replace(['/^[ \t]*\*(?!\/)/m', '/\*\/$/'], '', $docComment);
+        preg_match_all(
+            '/@(?:phpstan-)?(?:param|return|var|throws|property(?:-read|-write)?|mixin|method|extends|implements)\s+/',
+            $body,
+            $matches,
+            PREG_OFFSET_CAPTURE
+        );
+
+        $types = [];
+        foreach ($matches[0] as [$tag, $offset]) {
+            $type = '';
+            $depth = 0;
+            for ($i = $offset + strlen($tag); $i < strlen($body); $i++) {
+                $char = $body[$i];
+                /** method タグは戻り値の型のあとに引数の型が続くため、行末まで見る */
+                $ends = strpos($tag, '@method') === 0
+                    ? $char === "\n"
+                    : ctype_space($char) && !preg_match('/[:|&,]$/', rtrim($type));
+                if ($depth === 0 && $ends) {
+                    break;
+                }
+                $depth += substr_count('<([{', $char) - substr_count('>)]}', $char);
+                $type .= $char;
+            }
+            $types[] = trim($type);
+        }
+
+        return $types;
     }
 }

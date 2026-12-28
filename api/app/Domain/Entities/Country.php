@@ -4,14 +4,15 @@ namespace App\Domain\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Carbon\Carbon;
 
 /**
  * 国のEloquentモデル
  *
  * @property int $id 国ID
  * @property string $name 国名
- * @property \Carbon\Carbon|null $created_at 作成日時
- * @property \Carbon\Carbon|null $updated_at 更新日時
+ * @property Carbon|null $created_at 作成日時
+ * @property Carbon|null $updated_at 更新日時
  *
  * @property-read HasMany|Company[] $companies 国に関連する会社を含むHasManyリレーション
  */

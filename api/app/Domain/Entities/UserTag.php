@@ -4,6 +4,7 @@ namespace App\Domain\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Carbon\Carbon;
 
 /**
  * ユーザータグのEloquentモデル
@@ -11,8 +12,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id タグID
  * @property int $user_id ユーザーID
  * @property int $tag_id タグID
- * @property \Carbon\Carbon|null $created_at 作成日時
- * @property \Carbon\Carbon|null $updated_at 更新日時
+ * @property Carbon|null $created_at 作成日時
+ * @property Carbon|null $updated_at 更新日時
  *
  * @property-read BelongsTo|User $user ユーザーへのリレーション
  * @property-read BelongsTo|Tag $tag タグへのリレーション
