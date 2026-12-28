@@ -100,7 +100,7 @@ npm run format -- --check
 npm run lint
 npm run typecheck
 npm run build
-npm test                         # 非会員に報酬と URL が届かないこと (build の後に実行する)
+npm test                         # 非会員に報酬と URL が届かないこと (build の後に、npm run dev を止めて実行する)
 ```
 
 ### 構成の選定

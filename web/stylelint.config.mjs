@@ -38,11 +38,12 @@ const config = {
       'light-dark',
       'device-cmyk',
     ],
-    /** システムカラー */
+    /** システムカラー。grid-area: field などを落とさないよう、色を書けるプロパティだけを見る */
     'declaration-property-value-disallowed-list': {
-      '/.+/': [
-        '/(?<![-\\w])(accentcolor|accentcolortext|activetext|buttonborder|buttonface|buttontext|canvas|canvastext|field|fieldtext|graytext|highlight|highlighttext|linktext|mark|marktext|selecteditem|selecteditemtext|visitedtext)(?![-\\w])/i',
-      ],
+      '/^(--.+|color|.+-color|fill|stroke|background|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?|outline|column-rule|box-shadow|text-shadow|text-decoration|text-emphasis)$/':
+        [
+          '/(?<![-\\w])(accentcolor|accentcolortext|activetext|buttonborder|buttonface|buttontext|canvas|canvastext|field|fieldtext|graytext|highlight|highlighttext|linktext|mark|marktext|selecteditem|selecteditemtext|visitedtext)(?![-\\w])/i',
+        ],
     },
     /** CSS Modules のクラス名は TypeScript から参照するので camelCase にする */
     'selector-class-pattern': '^[a-z][a-zA-Z0-9]*$',

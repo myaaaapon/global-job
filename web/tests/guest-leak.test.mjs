@@ -122,3 +122,24 @@ test('開発サーバー: 非会員に報酬と URL が届かない', { timeout:
     await assertNoSecrets(await guestResponses(base));
   });
 });
+
+test('非会員は報酬順を使えない', { timeout: 120_000 }, async () => {
+  await withServer('start', async (base) => {
+    const view = async (path, headers) => {
+      const { ok, body } = await get(base + path, headers);
+      assert.ok(ok, `${path} が取得できません`);
+      const ids = [...body.matchAll(/href="\/jobs\/(\d+)"/g)].map((match) => match[1]);
+      return { body, ids: [...new Set(ids)] };
+    };
+    const newest = await view('/jobs');
+    assert.ok(newest.ids.length > 1, '一覧の求人を読み取れません');
+    for (const sort of ['high', 'low']) {
+      const guest = await view(`/jobs?sort=${sort}`);
+      assert.deepEqual(guest.ids, newest.ids, `非会員の並びが sort=${sort} で変わります`);
+      assert.ok(!guest.body.includes(`<option value="${sort}"`), `非会員に ${sort} を選べます`);
+      /** 検査が空振りしていないことを、会員の並びが変わることで確かめる */
+      const member = await view(`/jobs?sort=${sort}`, { Cookie: 'gjob-auth=member' });
+      assert.notDeepEqual(member.ids, newest.ids);
+    }
+  });
+});
