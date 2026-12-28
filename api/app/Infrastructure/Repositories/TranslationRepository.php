@@ -58,11 +58,16 @@ class TranslationRepository implements TranslationRepositoryInterface
         });
     }
 
-    public function markFailed(int $htmlTagId): void
+    public function markFailed(int $htmlTagId, string $reason): void
     {
-        HtmlTag::whereKey($htmlTagId)->update(['translation_failed_at' => now()]);
+        HtmlTag::whereKey($htmlTagId)->update(['translation_failed_at' => now(), 'translation_failed_reason' => $reason]);
     }
 
+    /**
+     * @param int $htmlTagId
+     * @param string $reason instruction_override か invisible_characters
+     * @return void
+     */
     public function recordSuspiciousInput(int $htmlTagId, string $reason): void
     {
         HtmlTag::whereKey($htmlTagId)->update(['suspicious_input' => $reason]);

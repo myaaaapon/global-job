@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddSuspiciousInputToHtmlTagsTable extends Migration
+class AddTranslationCheckColumnsToHtmlTagsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -16,6 +16,7 @@ class AddSuspiciousInputToHtmlTagsTable extends Migration
         Schema::table('html_tags', function (Blueprint $table) {
             /** 翻訳の成否と関係なく件数を数えられるように、translation_failed_at とは別に持つ */
             $table->string('suspicious_input')->nullable()->index();
+            $table->string('translation_failed_reason')->nullable();
         });
     }
 
@@ -28,7 +29,7 @@ class AddSuspiciousInputToHtmlTagsTable extends Migration
     {
         Schema::table('html_tags', function (Blueprint $table) {
             $table->dropIndex(['suspicious_input']);
-            $table->dropColumn('suspicious_input');
+            $table->dropColumn(['suspicious_input', 'translation_failed_reason']);
         });
     }
 }

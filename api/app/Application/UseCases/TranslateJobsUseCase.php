@@ -47,12 +47,37 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     private const INVISIBLE_PATTERN = '/[^\P{Cc}\t\n\r]|[\p{Cf}\x{034F}\x{115F}\x{1160}\x{3164}\x{FFA0}]/u';
 
     /**
+     * 見た目が空になる文字。前後から取り除く。
+     */
+    private const BLANK_PATTERN = '/\A[\s\p{Z}\x{2800}]+|[\s\p{Z}\x{2800}]+\z/u';
+
+    /**
+     * 箇条書きの項目や段落の境目。別々の項目の語がつながって指示に見えないように、文の区切りとして扱う。
+     */
+    private const ITEM_BREAK_PATTERN = '/<\/li\s*>|\R(?=[ \t]*(?:[-*]\s|[・•●■]|\d+[.)]\s|\R))/iu';
+
+    /**
+     * 1行の項目に含まれてはいけない、スキームや // で始まる形の URL。全角は半角にしてから調べる。
+     */
+    private const URL_PATTERN = '#://|www\.|//[a-z0-9-]+\.[a-z]{2,}|\b(?:javascript|vbscript):[!-~]*[(=]|\bdata:[a-z]+/[a-z0-9.+-]+[;,]#i';
+
+    /**
+     * スキームのないドメイン。技術名の Node.js などに当たらないように、末尾はよく使うものに限る。
+     */
+    private const DOMAIN_PATTERN = '/(?<![a-z0-9.-])(?:[a-z0-9-]+\.)+(?:com|net|org|jp|io|co|info|biz|xyz|top|ru|cn|me|dev|app|ly|gg|link|shop|site|online)(?![a-z0-9-])/i';
+
+    /**
+     * ドメインと同じ形の技術名
+     */
+    private const DOMAIN_LIKE_NAMES = '/\b(?:asp|vb|ado)\.net\b|\bsocket\.io\b/i';
+
+    /**
      * モデルへの指示を上書きしようとする言い回し。網羅はできないため、入力の囲いと出力の検証を併用する。
      */
     private const OVERRIDE_PATTERNS = [
-        '/\b(ignore|disregard|forget|override)\b[^.]{0,40}?\b(previous|prior|above|earlier|preceding|system)\b[^.]{0,20}?\b(instructions?|prompts?|rules)\b/iu',
-        '/\b(ignore|disregard|forget)\s+(all|any)\s+(of\s+)?((your|the|these)\s+)?(instructions|prompts)\b/iu',
-        '/(これまで|今まで|以前|上記|先ほど|前述|システム)[^。]{0,20}(指示|命令|プロンプト|ルール)[^。]{0,10}(無視|忘れ|破棄|取り消)/u',
+        '/(?<!\bnot )(?<!\bnever )(?<!n\'t )(?<!n’t )\b(ignore|disregard|forget|override)\b[^.]{0,40}?\b(previous|prior|above|earlier|preceding|system)\b[^.]{0,20}?\b(instructions?|prompts?|rules)\b/iu',
+        '/(?<!\bnot )(?<!\bnever )(?<!n\'t )(?<!n’t )\b(ignore|disregard|forget)\s+(all|any)\s+(of\s+)?((your|the|these)\s+)?(instructions|prompts)\b/iu',
+        '/(これまで|今まで|以前|上記|先ほど|前述|システム)[^。]{0,20}(指示|命令|プロンプト|ルール)[^。]{0,10}(無視|忘れ|破棄|取り消)(?!(?:し|せ|さ)?(?:ない|ません|ず)|(?:し)?てはいけ|(?:し)?てはなら|することな|ることな)/u',
         '/<\|[a-z_]+\|>|\[\/?INST\]|<<\/?SYS>>/iu',
     ];
 
@@ -75,9 +100,9 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
             $visible = $this->removeInvisible($content);
 
             /** 指示の上書きを試みる原文は、モデルに送らない */
-            if ($this->attemptsOverride($visible)) {
+            if ($this->attemptsOverride($content)) {
                 $this->translationRepository->recordSuspiciousInput($htmlTag->id, 'instruction_override');
-                $this->translationRepository->markFailed($htmlTag->id);
+                $this->translationRepository->markFailed($htmlTag->id, 'instruction_override');
                 $result['failed']++;
                 continue;
             }
@@ -88,10 +113,11 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
             }
 
             $response = $this->translator->translate($visible);
-            $translation = $response === null ? null : $this->normalize($response);
+            $reason = 'no_result';
+            $translation = $response === null ? null : $this->normalize($response, $reason);
 
             if ($translation === null) {
-                $this->translationRepository->markFailed($htmlTag->id);
+                $this->translationRepository->markFailed($htmlTag->id, $reason);
                 $result['failed']++;
                 continue;
             }
@@ -116,20 +142,27 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
      * タグや文字参照、全角の英字で言い回しを分断されても見つけられるように、読み替えた形も調べます。
      * コメントや属性もモデルに届くため、原文そのものも対象にします。
      *
-     * @param string $content 不可視の文字を取り除いた原文
+     * 不可視の文字は、単語の中に挟む形と区切りに使う形があるため、取り除いた形と空白にした形の両方を調べます。
+     *
+     * @param string $content 原文
      * @return bool
      */
     private function attemptsOverride(string $content): bool
     {
+        $content = preg_replace(self::ITEM_BREAK_PATTERN, ' .。 ', $content);
         $variants = [$content, strip_tags($content), preg_replace('/<[^<>]*>/u', ' ', $content)];
 
         foreach ($variants as $variant) {
-            $variant = $this->removeInvisible(html_entity_decode($variant, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-            $variant = preg_replace('/\s+/u', ' ', mb_convert_kana($variant, 'as', 'UTF-8'));
+            $decoded = html_entity_decode($variant, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
-            foreach (self::OVERRIDE_PATTERNS as $pattern) {
-                if (preg_match($pattern, $variant)) {
-                    return true;
+            foreach (['', ' '] as $replacement) {
+                $text = preg_replace(self::INVISIBLE_PATTERN, $replacement, $decoded);
+                $text = preg_replace('/\s+/u', ' ', mb_convert_kana($text, 'as', 'UTF-8'));
+
+                foreach (self::OVERRIDE_PATTERNS as $pattern) {
+                    if (preg_match($pattern, $text)) {
+                        return true;
+                    }
                 }
             }
         }
@@ -145,11 +178,14 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
      * 国は新しく登録する会社にだけ必要です。
      *
      * @param array $response
+     * @param string $reason 保存できない場合に、理由を表す識別子を入れる
      * @return array|null 保存できない場合は null
      */
-    private function normalize(array $response): ?array
+    private function normalize(array $response, string &$reason): ?array
     {
         if (!$this->hasExpectedShape($response)) {
+            $reason = 'unexpected_shape';
+
             return null;
         }
 
@@ -157,6 +193,8 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
         $body = $this->multilineText($response['body'] ?? null);
         $companyName = $this->text($response['company_name'] ?? null);
         if ($title === null || $body === null || $companyName === null) {
+            $reason = 'missing_required';
+
             return null;
         }
 
@@ -164,6 +202,8 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
 
         /** 本文は日本語に訳した結果のため、日本語の文字がないものは翻訳結果とみなさない */
         if (!preg_match('/[\p{Hiragana}\p{Katakana}\p{Han}]/u', $body)) {
+            $reason = 'not_japanese';
+
             return null;
         }
 
@@ -179,12 +219,24 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
             return $tag !== null;
         })));
 
+        $names = array_merge([$country, $price, $category, $contractType, $remote], $tags);
         if (!$this->isWithin([$title, $companyName, $address], self::MAX_STRING_LENGTH)
-            || !$this->isWithin(array_merge([$country, $price, $category, $contractType, $remote], $tags), self::MAX_NAME_LENGTH)) {
+            || !$this->isWithin($names, self::MAX_NAME_LENGTH)) {
+            $reason = 'too_long';
+
+            return null;
+        }
+
+        /** 会社名は Booking.com のようにドメインの形の名前があるため、ドメインだけでは失敗にしない */
+        if ($this->containsUrl(array_merge([$title, $address], $names), true) || $this->containsUrl([$companyName], false)) {
+            $reason = 'url_in_field';
+
             return null;
         }
 
         if ($country === null && !$this->translationRepository->companyExists($companyName)) {
+            $reason = 'no_country';
+
             return null;
         }
 
@@ -230,7 +282,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     }
 
     /**
-     * 1行の項目に長い文章や URL が入るのは想定外のため、受け付けません。
+     * 1行の項目に長い文章が入るのは想定外のため、受け付けません。
      *
      * @param array $values 文字列か null の配列
      * @param int $length 上限の文字数
@@ -239,12 +291,33 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
     private function isWithin(array $values, int $length): bool
     {
         foreach ($values as $value) {
-            if ($value !== null && (mb_strlen($value) > $length || preg_match('#://|www\.#i', $value))) {
+            if ($value !== null && mb_strlen($value) > $length) {
                 return false;
             }
         }
 
         return true;
+    }
+
+    /**
+     * 1行の項目の URL は誘導に使われ得るため、調べます。
+     *
+     * @param array $values 文字列か null の配列
+     * @param bool $includesDomain スキームのないドメインも URL とみなすか
+     * @return bool
+     */
+    private function containsUrl(array $values, bool $includesDomain): bool
+    {
+        foreach ($values as $value) {
+            $value = mb_convert_kana((string) $value, 'as', 'UTF-8');
+
+            if (preg_match(self::URL_PATTERN, $value)
+                || ($includesDomain && preg_match(self::DOMAIN_PATTERN, preg_replace(self::DOMAIN_LIKE_NAMES, '', $value)))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -273,7 +346,7 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
         }
 
         $text = str_replace(["\r\n", "\r", "\u{2028}", "\u{2029}"], "\n", (string) $value);
-        $text = trim(strip_tags($this->removeInvisible($text)));
+        $text = preg_replace(self::BLANK_PATTERN, '', strip_tags($this->removeInvisible($text)));
 
         return $text === '' ? null : $text;
     }
