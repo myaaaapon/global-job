@@ -27,6 +27,8 @@ class TagSeeder extends Seeder
             ['name' => 'Swift'],
         ];
 
-        Tag::insert($tags);
+        foreach ($tags as $tag) {
+            Tag::firstOrCreate($tag);
+        }
     }
 }

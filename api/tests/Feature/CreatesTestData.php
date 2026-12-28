@@ -24,7 +24,7 @@ use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\ValidationException;
 
 /**
- * シーダーは値が乱数で期待値を書けないため、テストで使うデータはここで作る。
+ * シーダーのデータを差し替えても期待値が変わらないように、テストで使うデータはここで作る。
  */
 trait CreatesTestData
 {

@@ -27,14 +27,8 @@ class CountrySeeder extends Seeder
             'インド',
         ];
 
-        $data = [];
         foreach ($countries as $country) {
-            $data[] = [
-                'name' => $country,
-            ];
+            Country::firstOrCreate(['name' => $country]);
         }
-
-        // データを一括で挿入
-        Country::insert($data);
     }
 }

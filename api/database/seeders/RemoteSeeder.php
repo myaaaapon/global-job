@@ -23,13 +23,8 @@ class RemoteSeeder extends Seeder
             'その他',
         ];
 
-        $remotesData = [];
         foreach ($remotes as $remote) {
-            $remotesData[] = [
-                'name' => $remote,
-            ];
+            Remote::firstOrCreate(['name' => $remote]);
         }
-
-        Remote::insert($remotesData);
     }
 }

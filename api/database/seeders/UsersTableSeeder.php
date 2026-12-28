@@ -16,27 +16,16 @@ class UsersTableSeeder extends Seeder
      */
     public function run(): void
     {
+        /** 個人を表さない名前と、例示用に予約された example.com のアドレスを使う */
         $users = [
-            [
-                'name' => '山田 太郎',
-                'email' => 'taro@example.com',
-                'password' => Hash::make('password'),
-                'status_id' => UserStatus::FREE_USER,
-            ],
-            [
-                'name' => '佐藤 花子',
-                'email' => 'hanako@example.com',
-                'password' => Hash::make('password'),
-                'status_id' => UserStatus::PAID_USER,
-            ],
-            [
-                'name' => '鈴木 次郎',
-                'email' => 'jiro@example.com',
-                'password' => Hash::make('password'),
-                'status_id' => UserStatus::FREE_USER,
-            ],
+            'free@example.com' => ['name' => 'サンプル無料会員', 'status_id' => UserStatus::FREE_USER],
+            'paid@example.com' => ['name' => 'サンプル有料会員', 'status_id' => UserStatus::PAID_USER],
+            'free2@example.com' => ['name' => 'サンプル無料会員2', 'status_id' => UserStatus::FREE_USER],
         ];
 
-        User::insert($users);
+        foreach ($users as $email => $attributes) {
+            /** 退会済みの行も email の一意制約の対象になるため、含めて探す */
+            User::withTrashed()->firstOrCreate(['email' => $email], $attributes + ['password' => Hash::make('password')]);
+        }
     }
 }

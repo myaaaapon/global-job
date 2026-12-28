@@ -27,6 +27,31 @@ DB のデータは名前付きボリューム `global-job_db-data` に残る。`
 
 対象は `api/app` と `api/phpstan` だけである。`tests`、`database`、`routes`、`config` は、導入前からの違反 (Laravel の雛形を含む) が多いため外している。広げる対応は #63 で扱う。
 
+## シードのデータ
+
+`make seed` が入れる求人は、USAJOBS Search API の応答の形を真似た架空のデータである (`api/database/seeders/data/`)。投入の後に、件数と意図した弱点ごとの内訳を表示する。何回流しても行は増えない。以前のシーダーで作ったデータは残るため、入れ替えるときは `make fresh` を使う。
+
+| ファイル | 内容 |
+|---|---|
+| `usajobs.json` | API の応答と同じ形。実データに差し替えるのはこのファイルだけである |
+| `usajobs_edge_cases.json` | 長い値、欠けた値、特殊文字など、設計の弱点を出すデータ |
+| `overlay.json` | 応答にない値 (訳文、区分、タグ、会社の住所)。`MatchedObjectId` で引き、なければ原文か「その他」「記載なし」を使う |
+
+| 応答の項目 (`MatchedObjectDescriptor`) | カラム |
+|---|---|
+| `PositionURI` | `jobs.url` |
+| 要素の全体 | `jobs.content` |
+| `PositionTitle` | `html_tags.title`、訳がなければ `items.title` |
+| `UserArea.Details` の各節、`QualificationSummary` | `html_tags.body`、訳がなければ `items.body` |
+| `OrganizationName` | `companies.name` |
+| `PositionRemuneration` | `items.price` (`USD 下限〜上限/単位` の文字列) |
+| `PositionOfferingType` | `items.contract_type_id` |
+| `PublicationStartDate` | `items.published_at` |
+
+`PositionLocation`、`ApplicationCloseDate`、`JobCategory`、`JobGrade`、`LowGrade`、`HighGrade`、`PositionSchedule` などは対応するカラムがなく、`jobs.content` にだけ残る。
+
+実際の応答には、担当者の氏名、メールアドレス、電話番号を持つ項目がある場合がある。差し替えるときは取り除く。
+
 ## 翻訳バッチ
 
 `batch:translate` は、アイテムがまだない HTML タグを古い順に選び、求人の原文 (`jobs.content`) を OpenAI API で日本語にして `items` に保存する。1回の上限は 10 件で、`--limit` で変えられる。
