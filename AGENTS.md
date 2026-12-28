@@ -14,6 +14,14 @@ AI コーディングエージェントがこのリポジトリで作業する�
 
 設計資料（要件定義、ER 図、API 設計、画面設計、技術選定）は [global-job-document](https://github.com/myaaaapon/global-job-document) にある。仕様と実装が食い違う場合は、どちらを正とするかを確認してから直す。
 
+### ブランチ名と Pull Request のタイトル
+
+- ブランチ名は `feature/<issue番号>-<内容>` にする。内容は英小文字とハイフンで書く（例: `feature/8-ai-dev-rules`）。
+- Pull Request のタイトルは `[#<issue番号>] <内容>` にする（例: `[#8] AI を使った開発の規約とレビュー観点を文書化する`）。GitHub はタイトルの `#8` をリンクにしないため、角括弧で番号だと分かる形にする。
+- 複数の issue を閉じる場合は `[#7][#23]` のように並べる。
+- タイトルの番号は `Closes` の代わりにならない。本文にも `Closes #<番号>` を書く。
+- issue のない作業はしない。
+
 ## Pull Request の本文
 
 - [テンプレート](.github/pull_request_template.md)の「課題」「方針」「検証方法」を埋める。
