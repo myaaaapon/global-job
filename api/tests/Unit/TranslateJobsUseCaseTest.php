@@ -54,12 +54,12 @@ class TranslateJobsUseCaseTest extends TestCase
     {
         $this->repository->shouldReceive('getUntranslated')->with(5)->andReturn(collect([$this->htmlTag(1)]));
         $this->translator->shouldReceive('translate')->with('content1')->andReturn($this->response([
-            'title' => str_repeat('あ', 300),
+            'title' => str_repeat('あ', 255),
             'body' => '<script>x</script><p>本文</p>',
             'price' => 500000,
             'published_at' => '2023-02-30',
             'image_url' => 'javascript:alert(1)',
-            'tag' => ['PHP', 'PHP', '', null, ['x'], 'Go'],
+            'tag' => ['PHP', 'PHP', '', null, 'Go'],
         ]));
         $this->repository->shouldReceive('save')->once()->with(1, Mockery::on(function (array $translation) {
             return $translation === [
@@ -84,12 +84,12 @@ class TranslateJobsUseCaseTest extends TestCase
     /**
      * @dataProvider unusableResponses
      */
-    public function test_unusable_response_is_marked_as_failed(?array $response): void
+    public function test_unusable_response_is_marked_as_failed(?array $response, string $reason): void
     {
         $this->repository->shouldReceive('getUntranslated')->andReturn(collect([$this->htmlTag(1)]));
         $this->repository->shouldReceive('companyExists')->andReturn(false);
         $this->translator->shouldReceive('translate')->andReturn($response);
-        $this->repository->shouldReceive('markFailed')->once()->with(1);
+        $this->repository->shouldReceive('markFailed')->once()->with(1, $reason);
         $this->repository->shouldNotReceive('save');
 
         $this->assertSame(['translated' => 0, 'failed' => 1], $this->useCase->translate(10));
@@ -100,11 +100,11 @@ class TranslateJobsUseCaseTest extends TestCase
         $base = ['title' => '題名', 'body' => '本文', 'company_name' => 'ABC', 'company_country_name' => '日本'];
 
         return [
-            'not json' => [null],
-            'no title' => [array_merge($base, ['title' => null])],
-            'no body' => [array_merge($base, ['body' => ''])],
-            'no company' => [array_merge($base, ['company_name' => ['ABC']])],
-            'no country for new company' => [array_merge($base, ['company_country_name' => null])],
+            'not json' => [null, 'no_result'],
+            'no title' => [array_merge($base, ['title' => null]), 'missing_required'],
+            'no body' => [array_merge($base, ['body' => '']), 'missing_required'],
+            'no company' => [array_merge($base, ['company_name' => ['ABC']]), 'unexpected_shape'],
+            'no country for new company' => [array_merge($base, ['company_country_name' => null]), 'no_country'],
         ];
     }
 

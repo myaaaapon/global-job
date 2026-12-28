@@ -24,12 +24,22 @@ interface TranslationRepositoryInterface
     public function save(int $htmlTagId, array $translation): void;
 
     /**
-     * 翻訳できなかったことを記録し、次回以降の対象から外します。
+     * 翻訳できなかったことを理由とともに記録し、次回以降の対象から外します。
      *
      * @param int $htmlTagId
+     * @param string $reason 失敗の理由を表す識別子
      * @return void
      */
-    public function markFailed(int $htmlTagId): void;
+    public function markFailed(int $htmlTagId, string $reason): void;
+
+    /**
+     * 原文に不審な内容を検知したことを記録します。
+     *
+     * @param int $htmlTagId
+     * @param string $reason instruction_override か invisible_characters
+     * @return void
+     */
+    public function recordSuspiciousInput(int $htmlTagId, string $reason): void;
 
     /**
      * 会社が登録されているかを返します。

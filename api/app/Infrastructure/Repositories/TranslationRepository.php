@@ -61,6 +61,9 @@ class TranslationRepository implements TranslationRepositoryInterface
                 'image_url' => $translation['image_url'],
             ]);
 
+            /** 再試行で成功した行に、前回の失敗の理由を残さない */
+            $htmlTag->newQuery()->whereKey($htmlTag->id)->update(['translation_failed_reason' => null]);
+
             foreach ($translation['tags'] as $name) {
                 /** DB の照合順序では大文字と小文字の違う名前が同じタグになるため、firstOrCreate で重複を防ぐ */
                 ItemTag::firstOrCreate([
@@ -72,14 +75,23 @@ class TranslationRepository implements TranslationRepositoryInterface
     }
 
     /**
-     * 翻訳の失敗を日時で記録します。
+     * 翻訳の失敗を日時と理由で記録します。
      *
      * @param int $htmlTagId
+     * @param string $reason 失敗の理由を表す識別子
      * @return void
      */
-    public function markFailed(int $htmlTagId): void
+    public function markFailed(int $htmlTagId, string $reason): void
     {
-        HtmlTag::whereKey($htmlTagId)->update(['translation_failed_at' => now()]);
+        HtmlTag::whereKey($htmlTagId)->update(['translation_failed_at' => now(), 'translation_failed_reason' => $reason]);
+    }
+
+    /**
+     * 原文に不審な内容を検知したことを記録します。
+     */
+    public function recordSuspiciousInput(int $htmlTagId, string $reason): void
+    {
+        HtmlTag::whereKey($htmlTagId)->update(['suspicious_input' => $reason]);
     }
 
     /**
