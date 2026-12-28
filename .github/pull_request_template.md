@@ -33,6 +33,6 @@ $
 
 </details>
 
-- [ ] [レビューチェックリスト](../blob/HEAD/docs/review-checklist.md) を確認した
+- [ ] [レビューの観点](../blob/HEAD/docs/review.md) を確認した
 
 Closes #

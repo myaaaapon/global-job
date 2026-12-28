@@ -7,9 +7,9 @@ AI コーディングエージェントがこのリポジトリで作業する�
 1. 着手前に対象の issue を読む。issue がなければ起票してから始める。
 2. 仕様に曖昧な点や矛盾があれば、推測で進めずに質問する。
 3. 1つの Pull Request では1つの issue を扱う。指示されていないリファクタリングはしない。
-4. 変更後は [docs/review-checklist.md](docs/review-checklist.md) で自己点検する。
+4. 変更後は [docs/review.md](docs/review.md) の「確認する観点」で自己点検する。
 5. Pull Request は「Pull Request の本文」に従って書く。
-6. レビューの指摘と返答は [docs/review-guide.md](docs/review-guide.md) に従って書く。
+6. レビューの指摘と返答は [docs/review.md](docs/review.md) の「書き方」に従う。
 7. マージは人が判断する。エージェントはマージしない。
 
 設計資料（要件定義、ER 図、API 設計、画面設計、技術選定）は [global-job-document](https://github.com/myaaaapon/global-job-document) にある。仕様と実装が食い違う場合は、どちらを正とするかを確認してから直す。
@@ -38,6 +38,9 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | `docs/` | 開発の進め方に関する文書 |
 
 `batch/` は単体では動かない。`TranslateJobs.php` は `App\Console\Commands` 名前空間の Artisan コマンドで、`api/` の `App\Domain\Entities` に依存する。現状は実行できない（#14）。エンティティやマイグレーションを変えるときは、`batch/` への影響も確認する。
+
+- 文書を増やさない。新しいファイルを作る前に、既存の文書に追記できないかを考える。
+- 文書の置き場所は、`AGENTS.md`（規約の正本）、`CLAUDE.md`（Claude Code 固有の事項のみ）、`docs/`（それ以外の文書）、`.github/`（GitHub が読むもの）に限る。`README.md` は除く。
 
 ## レイヤーの責務
 
