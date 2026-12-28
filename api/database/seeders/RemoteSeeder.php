@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Remote;
+use App\Models\Remote;
 
 class RemoteSeeder extends Seeder
 {

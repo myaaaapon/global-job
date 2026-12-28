@@ -2,13 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Application\Contracts\UserUseCaseInterface;
-use App\Domain\Entities\User;
-use App\Domain\Entities\UserStatus;
+use App\Models\User;
+use App\Models\UserStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 /**
@@ -83,14 +81,16 @@ class UserControllerTest extends TestCase
         $this->assertValidationErrors(['tag.0.id', 'tag.1.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [$php, $php]])), '重複したタグで登録できない');
         $this->assertSame(0, DB::table('users')->count(), '入力エラーでは登録しない');
 
-        $input = $this->userInput(['status_id' => UserStatus::ADMIN, 'tag' => [$php]]);
+        $go = ['id' => $this->master['go']->id];
+        $input = $this->userInput(['status_id' => UserStatus::ADMIN, 'tag' => [$php, $go]]);
         $this->assertResponse(200, ['message' => 'Create successfully'], $this->send('POST', '/api/users', [], $input), '非会員は登録できる');
         $user = User::where('email', 'new@example.com')->first();
         $this->assertNotNull($user, '登録した利用者が保存される');
+        $this->assertSame('new-user', $user->name, '指定した名前を保存する');
         $this->assertTrue(Hash::check('new-password', $user->password), 'パスワードはハッシュにして保存する');
         /** status_id は必須だが保存には使われない（#13） */
         $this->assertSame(UserStatus::FREE_USER, (int) $user->status_id, '指定した区分を使わず無料ユーザーで登録する');
-        $this->assertSame([$this->master['php']->id], $this->tagIds($user), '指定したタグを保存する');
+        $this->assertSame([$php['id'], $go['id']], $this->tagIds($user), '指定したタグをすべて保存する');
 
         $member = $this->createMember();
         $duplicated = $this->userInput(['name' => 'member@example.com', 'email' => 'member@example.com']);
@@ -113,7 +113,11 @@ class UserControllerTest extends TestCase
         $this->assertGuestIsRejected('GET', '/api/users', $user);
 
         $headers = $this->bearer($user);
-        $match = $this->expectedItem($this->createItem(['php']), ['php']);
+        /**
+         * 認証が必須のため非会員の応答では確かめられず、JobResource にない項目が落ちることで確かめる。
+         * score は Item の列だが、JobResource は返さない。
+         */
+        $match = $this->expectedItem($this->createItem(['php'], ['score' => 1]), ['php']);
         $this->createItem(['go']);
         $profile = [
             'id' => $user->id,
@@ -133,22 +137,6 @@ class UserControllerTest extends TestCase
         $response = $this->send('GET', '/api/users', $headers);
         $this->assertStatusCode(200, $response, '一致する求人が5件ある情報を取得できる');
         $this->assertCount(4, $response->json('data.match'), '一致する求人は4件まで');
-
-        /**
-         * 認証が必須のため非会員の応答では確かめられず、JobResource にない項目が落ちることで確かめる。
-         * ルートはコントローラを使い回すため、捨ててからユースケースを差し替える。
-         */
-        foreach (Route::getRoutes() as $route) {
-            $route->flushController();
-        }
-        $this->mock(UserUseCaseInterface::class)
-            ->shouldReceive('getUserWithMatchingItems')
-            ->once()
-            ->andReturn(['match' => [$match + ['score' => 1]]] + $profile);
-
-        $response = $this->send('GET', '/api/users', $headers);
-        $this->assertStatusCode(200, $response, '差し替えた内容を取得できる');
-        $this->assertSameJson([$match], $response->json('data.match'), '一致する求人は JobResource で組み立てる');
     }
 
     /** @test */

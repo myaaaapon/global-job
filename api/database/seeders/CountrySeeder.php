@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Country;
+use App\Models\Country;
 
 class CountrySeeder extends Seeder
 {

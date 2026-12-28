@@ -12,10 +12,10 @@
 | `web/` | 求人の検索と詳細を表示する Next.js の画面 |
 | `api/app/Console/Commands` | 未翻訳の求人を OpenAI API で日本語にして保存するバッチ |
 
-`api/app/` の層は次の向きに依存する。責務は [AGENTS.md](AGENTS.md) にある。
+`api/app/` は次の向きに依存する。責務は [AGENTS.md](AGENTS.md) にある。
 
 ```
-Http, Console → Application → Domain ← Infrastructure
+Http, Console → Actions → Models, Services
 ```
 
 ## 環境構築

@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Language;
+use App\Models\Language;
 
 class LanguageSeeder extends Seeder
 {

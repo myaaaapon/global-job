@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\ContractType;
+use App\Models\ContractType;
 
 class ContractTypeSeeder extends Seeder
 {

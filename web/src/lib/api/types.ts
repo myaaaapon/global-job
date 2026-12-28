@@ -1,6 +1,6 @@
 /**
  * GET /api/jobs と GET /api/jobs/{id} の応答の型。
- * キー名と入れ子は api の JobRepository::formatItem() に合わせる。
+ * キー名と入れ子は api の JobResource::toArray() に合わせる。
  */
 
 export type Named = {

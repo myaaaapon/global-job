@@ -2,14 +2,14 @@
 
 namespace Database\Factories;
 
-use App\Domain\Entities\User;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 class UserFactory extends Factory
 {
     /**
-     * 生成するモデル。命名規約では App\Domain\Entities\User に解決できないため指定する。
+     * 生成するモデル。
      *
      * @var string
      */

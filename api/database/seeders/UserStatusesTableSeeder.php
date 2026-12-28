@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\UserStatus;
+use App\Models\UserStatus;
 
 class UserStatusesTableSeeder extends Seeder
 {

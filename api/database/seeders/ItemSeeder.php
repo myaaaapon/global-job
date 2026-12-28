@@ -3,12 +3,12 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Item;
-use App\Domain\Entities\HtmlTag;
-use App\Domain\Entities\Company;
-use App\Domain\Entities\Category;
-use App\Domain\Entities\ContractType;
-use App\Domain\Entities\Remote;
+use App\Models\Item;
+use App\Models\HtmlTag;
+use App\Models\Company;
+use App\Models\Category;
+use App\Models\ContractType;
+use App\Models\Remote;
 use Faker\Factory as Faker;
 
 class ItemSeeder extends Seeder

@@ -63,7 +63,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | `web/` | 求人の検索と詳細を表示する Next.js の画面。API には未接続 |
 | `docs/` | 開発の進め方に関する文書 |
 
-未翻訳の求人を翻訳して保存するバッチは、`api/` の Artisan コマンド `batch:translate` である。エンティティやマイグレーションを変えるときは、バッチへの影響も確認する。
+未翻訳の求人を翻訳して保存するバッチは、`api/` の Artisan コマンド `batch:translate` である。モデルやマイグレーションを変えるときは、バッチへの影響も確認する。
 
 - 文書を増やさない。新しいファイルを作る前に、既存の文書に追記できないかを考える。
 - 置き場所は次の表に限る。`README.md` は対象外である。
@@ -80,32 +80,29 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 ## レイヤーの責務
 
-`api/app/` は次の4層に分ける。
+`api/app/` は Laravel の標準の構成にし、次の場所に分ける。
 
-| 層 | 置くもの | 依存してよい先 |
+| 場所 | 置くもの | 依存してよい先 |
 |---|---|---|
-| `Console` | Artisan コマンド | `Application/Contracts`、`Domain` の例外の型 |
-| `Http` | ルートから呼ばれるコントローラ、FormRequest、ミドルウェア | `Application/Contracts`、定数を持つ `Domain/Entities` |
-| `Application` | ユースケース（`UseCases`）とそのインターフェース（`Contracts`） | `Domain`、ページネータと `ModelNotFoundException` の型 |
-| `Domain` | エンティティ（`Entities`）、リポジトリと外部サービスのインターフェース（`Repositories`、`Services`） | どの層にも依存しない |
-| `Infrastructure` | リポジトリと外部サービスの実装（`Repositories`、`Services`） | `Domain` |
+| `Console`、`Http` | Artisan コマンド、コントローラ、FormRequest、ミドルウェア、Resource | `Actions`、`Models`、`Services` の例外の型 |
+| `Actions` | 何かをする操作。`Actions/<モデル>/<操作>Action.php` に、1操作1クラス、公開メソッドは `__invoke` だけ | `Models`、`Services` |
+| `Models` | Eloquent モデル | どこにも依存しない |
+| `Services` | 外部サービスの呼び出し | どこにも依存しない |
 
-- コントローラは `api/app/Http/Controllers/` に置く。
-- コントローラはユースケースのインターフェースを呼ぶ。クエリを書かず、リポジトリを直接呼ばない。
-- ユースケースはリポジトリのインターフェースを呼ぶ。HTTP のリクエストとレスポンスを知らない。
-- クエリと永続化、外部 API の呼び出しは `Infrastructure` に書く。
-- インターフェースと実装の対応は `AppServiceProvider` に登録する。
-- エンティティは Eloquent モデルであり、`Domain` は Eloquent とページネータの型に依存している。この依存と、表に挙げた `Application` の依存は、現状の設計として認める。
-- モデルは `api/app/Domain/Entities` に置き、`app/Models` は作らない。テストでユーザーを作るときは `UserFactory::new()` を使う（`User` は `HasFactory` を使っていないため、`User::factory()` は呼べない）。`php artisan make:model` は `Domain/Entities/Xxx` のように指定する（名前だけだと `app/` 直下に作られる）。
+- コントローラはアクションを呼び、クエリを書かない。アクション名はコントローラのメソッド名に合わせ、バッチは何をするかが分かる動詞にする（例: `Job/TranslateAction`）。
+- クエリと永続化は、アクションから Eloquent を直接呼ぶ。リポジトリは置かない。
+- アクションは HTTP のリクエストとレスポンスを知らない。
+- `Actions` には、変換や整形だけのクラスを置かない。応答の形は `Http/Resources` で決める。
+- インターフェースは、実装が2つ以上ありうるものにだけ置く。対応は `AppServiceProvider` に登録する。
+- モデルには `HasFactory` を付ける。テストでユーザーを作るときは `User::factory()` を使う。
 
 ## 命名
 
 | 対象 | 形式 | 例 |
 |---|---|---|
-| ユースケース | `XxxUseCase` と `XxxUseCaseInterface` | `JobUseCase` |
-| リポジトリ | `XxxRepository` と `XxxRepositoryInterface` | `JobRepository` |
+| アクション | `<操作>Action`（モデルごとのディレクトリに置く） | `Job/IndexAction` |
 | FormRequest | 操作と対象と `Request` | `CreateUserRequest` |
-| メソッド、変数 | camelCase | `getJobById` |
+| メソッド、変数 | camelCase | `markFailed` |
 | 定数 | 大文字とアンダースコア | `RELATE_DISPLAY_LIMIT` |
 | テーブル、カラム、JSON のキー | snake_case（テーブルは複数形） | `item_tags`、`contract_type` |
 
@@ -126,8 +123,8 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 | 種類 | 置き場所 | 対象 |
 |---|---|---|
-| Unit | `api/tests/Unit` | ユースケースなど。リポジトリはモックする |
-| Feature | `api/tests/Feature` | API のリクエストとレスポンス。認証ありと認証なしの両方を確認する |
+| Unit | `api/tests/Unit` | DB を使わないもの |
+| Feature | `api/tests/Feature` | API のリクエストとレスポンス、DB を使うアクション。API は認証ありと認証なしの両方を確認する |
 
 - ファイル名は `XxxTest.php` にする。
 - 外部 API はモックする。テストから実際に呼ばない。

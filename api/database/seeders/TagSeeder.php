@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Tag;
+use App\Models\Tag;
 
 class TagSeeder extends Seeder
 {

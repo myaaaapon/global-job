@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\User;
-use App\Domain\Entities\UserStatus;
+use App\Models\User;
+use App\Models\UserStatus;
 use Illuminate\Support\Facades\Hash;
 
 class UsersTableSeeder extends Seeder

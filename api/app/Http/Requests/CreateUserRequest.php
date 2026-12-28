@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use App\Domain\Entities\UserStatus;
+use App\Models\UserStatus;
 use Illuminate\Validation\Rule;
 
 class CreateUserRequest extends FormRequest

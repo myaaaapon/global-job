@@ -2,21 +2,21 @@
 
 namespace Tests\Feature;
 
-use App\Domain\Entities\Category;
-use App\Domain\Entities\Company;
-use App\Domain\Entities\ContractType;
-use App\Domain\Entities\Country;
-use App\Domain\Entities\HtmlTag;
-use App\Domain\Entities\Item;
-use App\Domain\Entities\ItemTag;
-use App\Domain\Entities\Job;
-use App\Domain\Entities\Language;
-use App\Domain\Entities\Remote;
-use App\Domain\Entities\Site;
-use App\Domain\Entities\Tag;
-use App\Domain\Entities\User;
-use App\Domain\Entities\UserStatus;
-use App\Domain\Entities\UserTag;
+use App\Models\Category;
+use App\Models\Company;
+use App\Models\ContractType;
+use App\Models\Country;
+use App\Models\HtmlTag;
+use App\Models\Item;
+use App\Models\ItemTag;
+use App\Models\Job;
+use App\Models\Language;
+use App\Models\Remote;
+use App\Models\Site;
+use App\Models\Tag;
+use App\Models\User;
+use App\Models\UserStatus;
+use App\Models\UserTag;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;

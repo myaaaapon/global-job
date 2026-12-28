@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\HtmlTag;
-use App\Domain\Entities\Job;
-use App\Domain\Entities\Language;
+use App\Models\HtmlTag;
+use App\Models\Job;
+use App\Models\Language;
 
 class HtmlTagSeeder extends Seeder
 {

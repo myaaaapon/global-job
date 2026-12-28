@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Job;
-use App\Domain\Entities\Site;
+use App\Models\Job;
+use App\Models\Site;
 
 class JobSeeder extends Seeder
 {

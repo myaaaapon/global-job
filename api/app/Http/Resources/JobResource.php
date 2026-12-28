@@ -2,13 +2,16 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Item;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * 求人1件分の応答。非会員に返さない項目はここで決める。
+ * 求人1件分の応答。返す形と、非会員に返さない項目はここで決める。
  *
- * リソースの中身はリポジトリが整形した配列である。url と relate は詳細の配列にだけある。
+ * リソースの中身は Item である。url 属性と relate リレーションは詳細にだけ付く。
+ *
+ * @property Item $resource
  */
 class JobResource extends JsonResource
 {
@@ -18,25 +21,49 @@ class JobResource extends JsonResource
      */
     public function toArray($request): array
     {
+        $item = $this->resource;
+
         return [
-            'id' => $this->resource['id'],
-            'title' => $this->resource['title'],
-            'body' => $this->resource['body'],
-            'published_at' => $this->resource['published_at'],
-            'image_url' => $this->resource['image_url'],
-            'price' => $this->when($this->isMember($request), $this->resource['price']),
-            'company' => $this->resource['company'],
-            'category' => $this->resource['category'],
-            'contract_type' => $this->resource['contract_type'],
-            'tag' => $this->resource['tag'],
-            'remote' => $this->resource['remote'],
+            'id' => $item->id,
+            'title' => $item->title,
+            'body' => $item->body,
+            'published_at' => $item->published_at,
+            'image_url' => $item->image_url,
+            'price' => $this->when($this->isMember($request), $item->price),
+            'company' => [
+                'id' => $item->company->id,
+                'name' => $item->company->name,
+                'address' => $item->company->address,
+                'country' => [
+                    'id' => $item->company->country->id,
+                    'name' => $item->company->country->name,
+                ],
+            ],
+            'category' => [
+                'id' => $item->category->id,
+                'name' => $item->category->name,
+            ],
+            'contract_type' => [
+                'id' => $item->contractType->id,
+                'name' => $item->contractType->name,
+            ],
+            'tag' => $item->itemTags->map(function ($itemTag) {
+                return [
+                    'id' => $itemTag->tag->id,
+                    'name' => $itemTag->tag->name,
+                ];
+            })->all(),
+            'remote' => [
+                'id' => $item->remote->id,
+                'name' => $item->remote->name,
+            ],
             'url' => $this->when(
-                isset($this->resource['url']) && $this->isMember($request),
-                fn () => $this->resource['url']
+                $item->getAttribute('url') !== null && $this->isMember($request),
+                fn () => $item->getAttribute('url')
             ),
             'relate' => $this->when(
-                isset($this->resource['relate']),
-                fn () => self::collection($this->resource['relate'])
+                $item->relationLoaded('relate'),
+                fn () => self::collection($item->getRelation('relate'))
             ),
         ];
     }

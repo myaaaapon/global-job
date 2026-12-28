@@ -2,24 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Application\Contracts\JobUseCaseInterface as JobUseCase;
+use App\Actions\Job\IndexAction;
+use App\Actions\Job\ShowAction;
 use App\Http\Requests\GetJobRequest;
 use App\Http\Resources\JobResource;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class JobController extends Controller
 {
-    public function __construct(private JobUseCase $jobUseCase) {}
-
     /**
      * 検索条件に基づいて求人情報を取得する。
      *
      * @param GetJobRequest $request リクエストオブジェクト
+     * @param IndexAction $action
      * @return AnonymousResourceCollection 求人一覧のリソース
      */
-    public function index(GetJobRequest $request): AnonymousResourceCollection
+    public function index(GetJobRequest $request, IndexAction $action): AnonymousResourceCollection
     {
-        $jobs = $this->jobUseCase->getAllJobsBySearch(
+        $jobs = $action(
             $request->category_id,
             $request->country_id,
             $request->remote_id,
@@ -33,11 +33,12 @@ class JobController extends Controller
      * 指定されたIDの求人情報を取得する。
      *
      * @param  int  $id
+     * @param  ShowAction  $action
      * @return JobResource 求人詳細のリソース
      */
-    public function show(int $id): JobResource
+    public function show(int $id, ShowAction $action): JobResource
     {
-        $job = $this->jobUseCase->getJobById($id);
+        $job = $action($id);
         return new JobResource($job);
     }
 }
