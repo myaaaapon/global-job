@@ -11,7 +11,7 @@ WEB := docker compose run --rm --no-deps web
 CHECK_WEB := docker compose run --rm --no-deps web-check
 endif
 
-.PHONY: help up down reset logs seed fresh test analyse format translate schedule check check-api audit check-web check-ports install-api env key
+.PHONY: help up down reset logs seed fresh test test-db analyse format translate schedule check check-api audit check-web check-ports install-api env key
 
 help: ## コマンドの一覧を表示する
 	@awk 'BEGIN { FS = ":.*## " } /^[a-z-]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -39,8 +39,15 @@ seed: ## 空の DB にデータを入れる (一度だけ)
 fresh: ## DB を作り直してデータを入れる (既存のデータは消える)
 	docker compose exec app php artisan migrate:fresh --seed
 
-test: ## api のテストを実行する
+test: ## api のテストを実行する (MySQL を起動する)
+	@$(MAKE) test-db
 	$(API) php artisan test
+
+# テストは開発用と別のデータベースを使う。作成済みのボリュームにも作れるように、毎回流す。
+# make up で指定したポートは保存されないため、起動中のコンテナは作り直さない
+test-db:
+	docker compose up -d --wait --no-recreate db
+	docker compose exec -T db sh -c 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot -e "CREATE DATABASE IF NOT EXISTS global_job_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL ON global_job_test.* TO \"$$MYSQL_USER\"@\"%\""'
 
 analyse: ## api の静的解析を実行する
 	$(API) composer analyse

@@ -16,7 +16,9 @@ DB のデータは名前付きボリューム `global-job_db-data` に残る。`
 
 ## テストと静的解析
 
-テストはメモリ上の SQLite で実行し、`api/.env` の DB には接続しない。接続先は `api/phpunit.xml` で指定している。「テストはインメモリの SQLite でのみ実行する」と表示されて止まる場合は、設定キャッシュが残っているので `docker compose exec app php artisan config:clear` を実行する。
+テストは開発と本番に合わせて MySQL 8.4 で実行する。開発用とは別のデータベース `global_job_test` を使うため、開発用のデータは消えない。接続先の DB 名は `api/phpunit.xml`、ホストとユーザーは `api/.env` から読む。`make test` と `make check` は `db` を起動し、データベースがなければ作る。CI も同じ `compose.yaml` の `db` を使う。「テストは MySQL の global_job_test でのみ実行する」と表示されて止まる場合は、設定キャッシュが残っているので `docker compose exec app php artisan config:clear` を実行する。
+
+手元の `make test` (136 件) の所要時間は、インメモリの SQLite でも MySQL でも約 6 秒である。`db` が停止している場合は、起動を待つため約 11 秒かかる。
 
 静的解析の設定は `api/phpstan.neon` にある。レベルは 2 である。レベル 3 の指摘は 1 件で、コードの修正が要るため、上げる対応は #63 で扱う。
 

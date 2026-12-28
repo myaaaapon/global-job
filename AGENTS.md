@@ -132,7 +132,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 - ファイル名は `XxxTest.php` にする。
 - 外部 API はモックする。テストから実際に呼ばない。
 - バッチのテストも上の表に従う。コマンドは Feature に置く。
-- テストはメモリ上の SQLite で実行し（`api/phpunit.xml`）、CI は `.github/workflows/test.yml` で定義している。実行手順は `docs/development.md` に従う。このファイルがないブランチでは、実行環境が未整備である（#7）。
+- テストは MySQL の専用データベース `global_job_test` で実行し（`api/phpunit.xml`）、CI は `.github/workflows/test.yml` で定義している。実行手順は `docs/development.md` に従う。このファイルがないブランチでは、実行環境が未整備である（#7）。
 - 実行していないテストを、通ったと報告しない。実行できない場合は、その理由を書く。
 
 ## やってはいけないこと
