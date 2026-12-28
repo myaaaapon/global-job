@@ -10,6 +10,7 @@ use App\Domain\Entities\Tag;
 use App\Domain\Repositories\JobRepositoryInterface;
 use App\Domain\Repositories\TranslationRepositoryInterface;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Artisan;
@@ -557,14 +558,29 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertNull($htmlTag->fresh()->translation_failed_reason);
     }
 
-    public function test_invalid_utf8_content_is_translated(): void
+    /**
+     * 以前は不正なバイトを含む原文が翻訳されることを確かめていた。それは SQLite が保存を受け付けるためで、
+     * 開発と本番の MySQL は utf8mb4 のカラムへの保存を拒否する。このような原文はコマンドに渡らないため、
+     * 拒否されることと、拒否された後もコマンドが他の求人を処理することを確かめる。
+     */
+    public function test_invalid_utf8_content_is_rejected_by_database(): void
     {
-        $this->createHtmlTag("Engineer \xB1 wanted");
+        $htmlTag = $this->createHtmlTag();
+
+        try {
+            $this->createHtmlTag("Engineer \xB1 wanted");
+            $this->fail('不正な UTF-8 が保存された');
+        } catch (QueryException $e) {
+            /** 1366 は Incorrect string value */
+            $this->assertSame(1366, $e->errorInfo[1]);
+        }
+
         Http::fake(['*' => Http::response($this->completion($this->translation()))]);
 
         $this->assertSame(0, $this->artisan('batch:translate'));
 
-        $this->assertSame(1, Item::count());
+        Http::assertSentCount(1);
+        $this->assertSame($htmlTag->id, (int) Item::sole()->html_tag_id);
     }
 
     public function test_long_body_is_truncated_instead_of_failed(): void
