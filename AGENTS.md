@@ -18,7 +18,7 @@ AI コーディングエージェントがこのリポジトリで作業する�
 6. レビューの指摘と返答は [docs/review.md](docs/review.md) の「書き方」に従う。
    - 別の担当がレビューすることは [docs/review.md](docs/review.md) の「AI にレビューさせるとき」、指摘がない場合の書き方は同じ文書の「根拠」に従う。
    - レビューの往復（指摘と返答で1回）は10回を上限とする。達した場合は、人に判断を仰ぐ。
-   - レビュー担当は、承認、マージ、ドラフト解除をしない。承認は GitHub の Approve を指し、LGTM はコメントである。エージェントはどちらもしない。
+   - レビュー担当は、[docs/review.md](docs/review.md) に従って LGTM を書いてよい。GitHub の Approve、マージ、ドラフト解除はしない。これは人が行う。
 7. マージは人が判断する。エージェントはマージしない。
 
 設計資料（要件定義、ER 図、API 設計、画面設計、技術選定）は [global-job-document](https://github.com/myaaaapon/global-job-document) にある。仕様と実装が食い違う場合は、どちらを正とするかを確認してから直す。
