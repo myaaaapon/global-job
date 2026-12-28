@@ -34,6 +34,11 @@ DB のデータは名前付きボリューム `global-job_db-data` に残る。`
 
 SQLite で実行できないマイグレーションがあると、そのファイル名を示して失敗し、命名の検査は行われない。MySQL 固有の SQL、`fullText()`、`dropForeign()`、定義していない接続名が該当する。`dropColumn`、`renameColumn`、`renameIndex`、`change` は `doctrine/dbal` がないため実行できない。テストも SQLite でマイグレーションするため、同じ制約がある。
 
+次の形は意図したものでも指摘するため、`namingExcludes` に書く。
+
+- 金額の名前の JSON カラム (SQLite では文字列と区別できない)
+- 外部キー2つだけを持ち、名前がその2つに由来する独立したテーブル (`quantity` などのカラムがない `order_items` など)
+
 次は検出できない。
 
 - テーブル名の末尾以外の単語の複数形と、`user_datas` のような不可算語の誤った複数形
