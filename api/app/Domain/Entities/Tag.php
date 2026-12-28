@@ -8,13 +8,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Tag extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'tags';
-
-    /**
      * フィルアブル属性
      *
      * @var array

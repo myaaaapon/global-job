@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * GET /api/job と GET /api/job/{id}。どちらも認証なしで呼べる。
+ * GET /api/jobs と GET /api/jobs/{id}。どちらも認証なしで呼べる。
  *
  * 項目の全体は認証ありで確認する。非会員に返す項目を固定するのは
  * current-behavior-12 グループのテストだけにして、#12 で直すとそこだけが失敗するようにする。
@@ -27,7 +27,7 @@ class JobApiTest extends TestCase
     {
         $item = $this->createItem(['php']);
 
-        $this->getJson('/api/job', $this->bearer($this->createMember()))
+        $this->getJson('/api/jobs', $this->bearer($this->createMember()))
             ->assertOk()
             ->assertJsonPath('data', [$this->expectedItem($item, ['php'])])
             ->assertJsonPath('current_page', 1)
@@ -39,7 +39,7 @@ class JobApiTest extends TestCase
     {
         $item = $this->createItem(['php']);
 
-        $this->getJson('/api/job')
+        $this->getJson('/api/jobs')
             ->assertOk()
             ->assertJsonPath('data.0.id', $item->id)
             ->assertJsonPath('data.0.title', $item->title)
@@ -48,7 +48,7 @@ class JobApiTest extends TestCase
 
     public function test_job_list_without_jobs_is_empty_not_404(): void
     {
-        $this->getJson('/api/job')
+        $this->getJson('/api/jobs')
             ->assertOk()
             ->assertJsonPath('data', [])
             ->assertJsonPath('total', 0);
@@ -78,13 +78,13 @@ class JobApiTest extends TestCase
             $this->createItem();
         }
 
-        $this->getJson('/api/job')->assertOk()->assertJsonCount(10, 'data');
-        $this->getJson('/api/job?limit=30')->assertOk()->assertJsonCount(11, 'data')->assertJsonPath('per_page', 30);
+        $this->getJson('/api/jobs')->assertOk()->assertJsonCount(10, 'data');
+        $this->getJson('/api/jobs?limit=30')->assertOk()->assertJsonCount(11, 'data')->assertJsonPath('per_page', 30);
     }
 
     public function test_job_list_rejects_invalid_conditions(): void
     {
-        $this->getJson('/api/job?limit=20&category_id=999&country_id=999&remote_id=999&tag[0][id]=999')
+        $this->getJson('/api/jobs?limit=20&category_id=999&country_id=999&remote_id=999&tag[0][id]=999')
             ->assertStatus(422)
             ->assertJsonPath('message', '入力エラーが発生しました。')
             ->assertJsonValidationErrors(['limit', 'category_id', 'country_id', 'remote_id', 'tag.0.id']);
@@ -94,7 +94,7 @@ class JobApiTest extends TestCase
     {
         $id = $this->master['php']->id;
 
-        $this->getJson("/api/job?tag[0][id]={$id}&tag[1][id]={$id}")
+        $this->getJson("/api/jobs?tag[0][id]={$id}&tag[1][id]={$id}")
             ->assertStatus(422)
             ->assertJsonValidationErrors(['tag.0.id', 'tag.1.id']);
     }
@@ -105,7 +105,7 @@ class JobApiTest extends TestCase
         $related = $this->createItem(['php']);
         $this->createItem(['go']);
 
-        $this->getJson("/api/job/{$item->id}", $this->bearer($this->createMember()))
+        $this->getJson("/api/jobs/{$item->id}", $this->bearer($this->createMember()))
             ->assertOk()
             ->assertExactJson(array_merge($this->expectedItem($item, ['php']), [
                 'url' => 'https://example.com/jobs/1',
@@ -117,7 +117,7 @@ class JobApiTest extends TestCase
     {
         $item = $this->createItem(['php']);
 
-        $this->getJson("/api/job/{$item->id}")
+        $this->getJson("/api/jobs/{$item->id}")
             ->assertOk()
             ->assertJsonPath('id', $item->id)
             ->assertJsonPath('title', $item->title);
@@ -130,16 +130,16 @@ class JobApiTest extends TestCase
             $this->createItem(['php']);
         }
 
-        $response = $this->getJson("/api/job/{$item->id}")->assertOk()->assertJsonCount(4, 'relate');
+        $response = $this->getJson("/api/jobs/{$item->id}")->assertOk()->assertJsonCount(4, 'relate');
 
         $this->assertNotContains($item->id, array_column($response->json('relate'), 'id'));
     }
 
     public function test_missing_job_returns_404(): void
     {
-        $this->getJson('/api/job/999')->assertNotFound();
+        $this->getJson('/api/jobs/999')->assertNotFound();
 
-        $this->getJson('/api/job/999', $this->bearer($this->createMember()))->assertNotFound();
+        $this->getJson('/api/jobs/999', $this->bearer($this->createMember()))->assertNotFound();
     }
 
     /**
@@ -151,7 +151,7 @@ class JobApiTest extends TestCase
     {
         $this->createItem(['php']);
 
-        $this->getJson('/api/job')->assertOk()->assertJsonPath('data.0.price', '50万円/月');
+        $this->getJson('/api/jobs')->assertOk()->assertJsonPath('data.0.price', '50万円/月');
     }
 
     /**
@@ -163,7 +163,7 @@ class JobApiTest extends TestCase
     {
         $item = $this->createItem(['php']);
 
-        $this->getJson("/api/job/{$item->id}")
+        $this->getJson("/api/jobs/{$item->id}")
             ->assertOk()
             ->assertJsonPath('price', '50万円/月')
             ->assertJsonPath('url', 'https://example.com/jobs/1');
@@ -179,12 +179,12 @@ class JobApiTest extends TestCase
         $item = $this->createItem(['php']);
         $this->createItem(['php']);
 
-        $this->getJson("/api/job/{$item->id}")->assertOk()->assertJsonPath('relate.0.price', '50万円/月');
+        $this->getJson("/api/jobs/{$item->id}")->assertOk()->assertJsonPath('relate.0.price', '50万円/月');
     }
 
     private function assertJobIds(array $expected, string $query): void
     {
-        $response = $this->getJson("/api/job?{$query}")->assertOk();
+        $response = $this->getJson("/api/jobs?{$query}")->assertOk();
 
         $this->assertEqualsCanonicalizing($expected, array_column($response->json('data'), 'id'), $query);
     }

@@ -22,13 +22,6 @@ class UserStatus extends Model
     public const PAID_USER = 3;
 
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'user_statuses';
-
-    /**
      * フィルアブル属性
      *
      * @var array

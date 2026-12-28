@@ -18,13 +18,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Category extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'categories';
-
-    /**
      * フィルアブル属性
      *
      * @var array

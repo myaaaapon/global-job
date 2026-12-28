@@ -34,13 +34,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Item extends Model
 {
     /**
-     * テーブル名
-     *
-     * @var string
-     */
-    protected $table = 'items';
-
-    /**
      * フィルアブル属性
      *
      * @var array
