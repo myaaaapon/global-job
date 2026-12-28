@@ -16,6 +16,12 @@ use Illuminate\Support\Facades\DB;
 
 class TranslationRepository implements TranslationRepositoryInterface
 {
+    /**
+     * アイテムがなく、翻訳の失敗も記録されていない HTML タグを、求人とあわせて古い順に取得します。
+     *
+     * @param int $limit 取得する件数の上限
+     * @return iterable HtmlTag の一覧
+     */
     public function getUntranslated(int $limit): iterable
     {
         return HtmlTag::with('job')
@@ -26,6 +32,13 @@ class TranslationRepository implements TranslationRepositoryInterface
             ->get();
     }
 
+    /**
+     * 翻訳結果を1つのトランザクションで保存します。対象にアイテムがすでにある場合は何もしません。
+     *
+     * @param int $htmlTagId
+     * @param array<string, mixed> $translation 検証済みの翻訳結果
+     * @return void
+     */
     public function save(int $htmlTagId, array $translation): void
     {
         DB::transaction(function () use ($htmlTagId, $translation) {
@@ -61,21 +74,32 @@ class TranslationRepository implements TranslationRepositoryInterface
         });
     }
 
+    /**
+     * 翻訳の失敗を日時と理由で記録します。
+     *
+     * @param int $htmlTagId
+     * @param string $reason 失敗の理由を表す識別子
+     * @return void
+     */
     public function markFailed(int $htmlTagId, string $reason): void
     {
         HtmlTag::whereKey($htmlTagId)->update(['translation_failed_at' => now(), 'translation_failed_reason' => $reason]);
     }
 
     /**
-     * @param int $htmlTagId
-     * @param string $reason instruction_override か invisible_characters
-     * @return void
+     * 原文に不審な内容を検知したことを記録します。
      */
     public function recordSuspiciousInput(int $htmlTagId, string $reason): void
     {
         HtmlTag::whereKey($htmlTagId)->update(['suspicious_input' => $reason]);
     }
 
+    /**
+     * 会社が名前で登録されているかを返します。
+     *
+     * @param string $name 会社名
+     * @return bool
+     */
     public function companyExists(string $name): bool
     {
         return Company::where('name', $name)->exists();

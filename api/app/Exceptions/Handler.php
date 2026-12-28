@@ -6,6 +6,7 @@ use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\Request;
 
 class Handler extends ExceptionHandler
 {
@@ -41,6 +42,13 @@ class Handler extends ExceptionHandler
         });
     }
 
+    /**
+     * JSON を期待するリクエストの入力エラーは、日本語のメッセージと項目ごとのエラーを 422 で返します。
+     *
+     * @param Request $request
+     * @param Throwable $exception
+     * @return Response
+     */
     public function render($request, Throwable $exception)
     {
         if ($exception instanceof ValidationException && $request->expectsJson()) {

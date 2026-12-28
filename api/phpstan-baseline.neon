@@ -1,0 +1,76 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: //$#"
+			count: 2
+			path: app/Exceptions/Handler.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // \\\\App\\\\Http\\\\Middleware\\\\TrustHosts\\:\\:class,$#"
+			count: 1
+			path: app/Http/Kernel.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // \\\\Illuminate\\\\Session\\\\Middleware\\\\AuthenticateSession\\:\\:class,$#"
+			count: 1
+			path: app/Http/Kernel.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: //$#"
+			count: 1
+			path: app/Http/Middleware/EncryptCookies.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: //$#"
+			count: 1
+			path: app/Http/Middleware/PreventRequestsDuringMaintenance.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: //$#"
+			count: 1
+			path: app/Http/Middleware/VerifyCsrfToken.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // 特定の認可ロジックがないため、常に true に設定します。$#"
+			count: 1
+			path: app/Http/Requests/LoginRequest.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // ユーザーが持つタグIDと一致するItemを取得$#"
+			count: 1
+			path: app/Infrastructure/Repositories/UserRepository.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // ユーザーが持つタグのIDの配列を取得$#"
+			count: 1
+			path: app/Infrastructure/Repositories/UserRepository.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // Repositoryのバインド$#"
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // UseCaseのバインド$#"
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: //$#"
+			count: 1
+			path: app/Providers/AuthServiceProvider.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // 'App\\\\Models\\\\Model' \\=\\> 'App\\\\Policies\\\\ModelPolicy',$#"
+			count: 1
+			path: app/Providers/AuthServiceProvider.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: //$#"
+			count: 1
+			path: app/Providers/EventServiceProvider.php
+
+		-
+			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // protected \\$namespace \\= 'App\\\\\\\\Http\\\\\\\\Controllers';$#"
+			count: 1
+			path: app/Providers/RouteServiceProvider.php

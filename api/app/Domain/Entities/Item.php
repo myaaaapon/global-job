@@ -5,6 +5,8 @@ namespace App\Domain\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
  * アイテムのEloquentモデル
@@ -18,14 +20,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $category_id カテゴリID
  * @property int $contract_type_id 契約タイプID
  * @property int $remote_id リモートID
- * @property \Carbon\Carbon|null $published_at 公開日時
+ * @property Carbon|null $published_at 公開日時
  * @property string|null $image_url 画像URL
  * @property float|null $score スコア
- * @property \Carbon\Carbon|null $created_at 作成日時
- * @property \Carbon\Carbon|null $updated_at 更新日時
+ * @property Carbon|null $created_at 作成日時
+ * @property Carbon|null $updated_at 更新日時
  *
  * @property-read BelongsTo|HtmlTag $htmlTag HtmlTagへのBelongsToリレーション
- * @property-read HasMany|ItemTag[] $itemTags ItemTagへのHasManyリレーション
+ * @property-read Collection|ItemTag[] $itemTags ItemTagへのHasManyリレーション
  * @property-read BelongsTo|Company $company CompanyへのBelongsToリレーション
  * @property-read BelongsTo|Category $category CategoryへのBelongsToリレーション
  * @property-read BelongsTo|ContractType $contractType ContractTypeへのBelongsToリレーション
@@ -36,7 +38,7 @@ class Item extends Model
     /**
      * フィルアブル属性
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = ['html_tag_id', 'title', 'body', 'company_id', 'price', 'category_id', 'contract_type_id', 'remote_id', 'published_at', 'image_url', 'score'];
 

@@ -1,0 +1,161 @@
+.cover {
+  position: relative;
+  height: 10.625rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+  background: var(--photo-bg);
+}
+
+.cover img {
+  object-fit: cover;
+}
+
+.head {
+  padding: var(--sp-5) var(--pad);
+  border-bottom: 1px solid var(--base-line-2);
+}
+
+.head h1 {
+  font-size: var(--fs-3xl);
+  margin: 0 0 var(--sp-1);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.org {
+  font-size: var(--fs-md);
+  color: var(--ink-2);
+}
+
+.spec {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+
+.spec th,
+.spec td {
+  text-align: left;
+  padding: var(--sp-3) var(--pad);
+  border-bottom: 1px solid var(--base-line-2);
+  vertical-align: top;
+}
+
+.spec th {
+  width: 8.5rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  background: var(--base-sunken);
+}
+
+.prose {
+  padding: var(--sp-5) var(--pad);
+  font-size: var(--fs-lg);
+  color: var(--ink-2);
+}
+
+.prose h2 {
+  font-size: var(--fs-xl);
+  color: var(--ink);
+  margin: 0 0 var(--sp-3);
+}
+
+.prose p {
+  margin: 0 0 var(--sp-4);
+  white-space: pre-line;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.applyCard {
+  position: sticky;
+  top: var(--sp-4);
+  text-align: center;
+}
+
+.amount {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.per {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  margin-bottom: var(--sp-4);
+}
+
+.note {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  margin: var(--sp-3) 0 0;
+  line-height: 1.55;
+}
+
+.locked {
+  background: var(--base-sunken);
+  border: 1px dashed var(--base-line);
+  border-radius: var(--radius-lg);
+  padding: var(--pad);
+}
+
+.locked p {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  margin: 0 0 var(--sp-3);
+}
+
+.railGap {
+  margin-top: var(--sp-4);
+}
+
+.news {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news li {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--pad);
+  border-bottom: 1px solid var(--base-line-2);
+}
+
+.news li:last-child {
+  border-bottom: 0;
+}
+
+.news img {
+  width: 4rem;
+  height: 2.875rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+  flex: none;
+}
+
+.newsDate {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.news h3 {
+  font-size: var(--fs-sm);
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.news h3 a[href]:hover {
+  color: var(--main-link);
+  text-decoration: underline;
+}
+
+@media (width <= 47.5rem) {
+  .spec th {
+    width: 6rem;
+  }
+}

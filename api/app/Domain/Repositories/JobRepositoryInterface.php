@@ -3,6 +3,7 @@
 namespace App\Domain\Repositories;
 
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 interface JobRepositoryInterface
 {

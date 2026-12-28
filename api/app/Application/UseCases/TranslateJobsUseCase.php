@@ -5,6 +5,7 @@ namespace App\Application\UseCases;
 use App\Application\Contracts\TranslateJobsUseCaseInterface;
 use App\Domain\Repositories\TranslationRepositoryInterface;
 use App\Domain\Services\TranslatorInterface;
+use App\Domain\Services\TranslatorUnavailableException;
 
 class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
 {
@@ -74,8 +75,14 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
         '/<\|[a-z_]+\|>|\[\/?INST\]|<<\/?SYS>>/iu',
     ];
 
+    /**
+     * @var TranslationRepositoryInterface
+     */
     private $translationRepository;
 
+    /**
+     * @var TranslatorInterface
+     */
     private $translator;
 
     public function __construct(TranslationRepositoryInterface $translationRepository, TranslatorInterface $translator)
@@ -84,6 +91,13 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
         $this->translator = $translator;
     }
 
+    /**
+     * 未翻訳の求人を翻訳して保存します。保存できない翻訳結果は、失敗として記録します。
+     *
+     * @param int $limit 1回に翻訳する件数の上限
+     * @return array{translated: int, failed: int}
+     * @throws TranslatorUnavailableException 翻訳サービスを呼び出せない場合
+     */
     public function translate(int $limit): array
     {
         $result = ['translated' => 0, 'failed' => 0];
@@ -122,10 +136,6 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
         return $result;
     }
 
-    /**
-     * @param string $text 不可視の文字を含み得る文字列
-     * @return string
-     */
     private function removeInvisible(string $text): string
     {
         return preg_replace(self::INVISIBLE_PATTERN, '', $text);
@@ -138,7 +148,6 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
      * 不可視の文字は、単語の中に挟む形と区切りに使う形があるため、取り除いた形と空白にした形の両方を調べます。
      *
      * @param string $content 原文
-     * @return bool
      */
     private function attemptsOverride(string $content): bool
     {
@@ -278,7 +287,6 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
      *
      * @param array $values 文字列か null の配列
      * @param int $length 上限の文字数
-     * @return bool
      */
     private function isWithin(array $values, int $length): bool
     {
@@ -295,7 +303,6 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
      * 1行の項目の URL は誘導に使われ得るため、調べます。
      *
      * @param array $values 文字列か null の配列
-     * @return bool
      */
     private function containsUrl(array $values): bool
     {

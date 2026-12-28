@@ -5,6 +5,7 @@ namespace App\Domain\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Carbon\Carbon;
 
 /**
  * 求人情報のEloquentモデル
@@ -13,8 +14,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property int $site_id サイトID
  * @property string $url URL
  * @property string $content コンテンツ
- * @property \Carbon\Carbon|null $created_at 作成日時
- * @property \Carbon\Carbon|null $updated_at 更新日時
+ * @property Carbon|null $created_at 作成日時
+ * @property Carbon|null $updated_at 更新日時
  *
  * @property-read BelongsTo|Site $site SiteへのBelongsToリレーション
  * @property-read HasOne|HtmlTag $htmlTag HtmlTagへのHasOneリレーション
@@ -24,7 +25,7 @@ class Job extends Model
     /**
      * フィルアブル属性
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = ['site_id', 'url', 'content'];
 

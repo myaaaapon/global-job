@@ -19,6 +19,9 @@ use App\Domain\Entities\UserStatus;
 use App\Domain\Entities\UserTag;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
+use Illuminate\Validation\ValidationException;
 
 /**
  * シーダーは値が乱数で期待値を書けないため、テストで使うデータはここで作る。
@@ -153,5 +156,65 @@ trait CreatesTestData
         Auth::shouldUse('web');
         Auth::forgetGuards();
         $this->app['session']->flush();
+    }
+
+    /**
+     * 1つのテストで認証の異なるリクエストを続けて送るため、毎回、前の認証状態を捨ててから送る。
+     */
+    private function send(string $method, string $uri, array $headers = [], array $data = []): TestResponse
+    {
+        $this->forgetAuthentication();
+
+        return $this->json($method, $uri, $data, $headers);
+    }
+
+    /**
+     * キーの順序は問わず、型と配列の並びは比べる。
+     */
+    private function assertSameJson($expected, $actual, string $message): void
+    {
+        $sort = function ($value) use (&$sort) {
+            if (is_array($value)) {
+                $value = array_map($sort, $value);
+                ksort($value);
+            }
+
+            return $value;
+        };
+
+        $this->assertSame($sort($expected), $sort($actual), $message);
+    }
+
+    /**
+     * 失敗したときに原因が分かるように、例外のメッセージか本文を説明に足す。
+     */
+    private function assertStatusCode(int $status, TestResponse $response, string $message): void
+    {
+        $exception = $response->exception;
+        if ($exception instanceof ValidationException) {
+            $cause = 'ValidationException: ' . implode(', ', array_keys($exception->errors()));
+        } else {
+            $cause = $exception ? get_class($exception) . ': ' . $exception->getMessage() : $response->getContent();
+        }
+
+        $this->assertSame($status, $response->status(), "{$message}（応答: " . Str::limit($cause, 500) . '）');
+    }
+
+    /**
+     * ステータスと本文全体を比べる。
+     */
+    private function assertResponse(int $status, $body, TestResponse $response, string $message): void
+    {
+        $this->assertStatusCode($status, $response, "{$message}（ステータス）");
+        $this->assertSameJson($body, $response->json(), "{$message}（本文）");
+    }
+
+    /**
+     * エラーになる項目は過不足なく比べる。
+     */
+    private function assertValidationErrors(array $keys, TestResponse $response, string $message): void
+    {
+        $this->assertStatusCode(422, $response, "{$message}（ステータス）");
+        $this->assertEqualsCanonicalizing($keys, array_keys($response->json('errors') ?? []), "{$message}（エラーの項目）");
     }
 }
