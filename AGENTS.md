@@ -8,10 +8,25 @@ AI コーディングエージェントがこのリポジトリで作業する�
 2. 仕様に曖昧な点や矛盾があれば、推測で進めずに質問する。
 3. 1つの Pull Request では1つの issue を扱う。指示されていないリファクタリングはしない。
 4. 変更後は [docs/review-checklist.md](docs/review-checklist.md) で自己点検する。
-5. Pull Request はテンプレートに沿って書く。AI の提案を却下した箇所があれば、理由とともに記録する。
+5. Pull Request は「Pull Request の本文」に従って書く。
 6. マージは人が判断する。エージェントはマージしない。
 
 設計資料（要件定義、ER 図、API 設計、画面設計、技術選定）は [global-job-document](https://github.com/myaaaapon/global-job-document) にある。仕様と実装が食い違う場合は、どちらを正とするかを確認してから直す。
+
+## Pull Request の本文
+
+- [テンプレート](.github/pull_request_template.md)の「課題」「方針」「検証方法」を埋める。
+- AI の提案を却下した箇所は、理由とともに「却下した AI の提案」に書く。
+- 「課題」「方針」「却下した AI の提案」は、合わせて 500 文字以内にする。コードブロックの中も数える。見出し行、HTML コメント、改行は数えない。
+- 「検証方法」には証跡を `<details><summary>証跡</summary>` で畳んで貼る。証跡は文字数に数えない。
+- 証跡は、実行したコマンドと出力をそのまま貼り、要約しない。終了コード、テスト件数、マイグレーション件数など、数で言えるものを含める。
+- 実行していないコマンドや、得ていない出力を書かない。
+
+文字数は次のコマンドで数える。
+
+```
+gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; s/<!--.*?-->//gs; s/^## 検証方法.*//ms; s/^#{2,3} .*$//mg; s/\n//g; print length, "\n"'
+```
 
 ## 構成
 
@@ -29,17 +44,18 @@ AI コーディングエージェントがこのリポジトリで作業する�
 
 | 層 | 置くもの | 依存してよい先 |
 |---|---|---|
-| `Http` | ルートから呼ばれるコントローラ、FormRequest、ミドルウェア | `Application/Contracts`、区分値の定数を持つ `Domain/Entities` |
-| `Application` | ユースケース（`UseCases`）とそのインターフェース（`Contracts`） | `Domain` |
+| `Http` | ルートから呼ばれるコントローラ、FormRequest、ミドルウェア | `Application/Contracts`、定数を持つ `Domain/Entities` |
+| `Application` | ユースケース（`UseCases`）とそのインターフェース（`Contracts`） | `Domain`、ページネータと `ModelNotFoundException` の型 |
 | `Domain` | エンティティ（`Entities`）とリポジトリのインターフェース（`Repositories`） | どの層にも依存しない |
 | `Infrastructure` | リポジトリの実装（`Repositories`） | `Domain` |
 
+- コントローラは `api/app/Http/Controllers/Application/Controllers/` に置く。
 - コントローラはユースケースのインターフェースを呼ぶ。クエリを書かず、リポジトリを直接呼ばない。
 - ユースケースはリポジトリのインターフェースを呼ぶ。HTTP のリクエストとレスポンスを知らない。
 - クエリと永続化は `Infrastructure` に書く。
 - インターフェースと実装の対応は `AppServiceProvider` に登録する。
-- エンティティは Eloquent モデルであり、`Domain` は Eloquent とページネータの型に依存している。この依存は現状の設計として認める。
-- `app/Models` には Laravel の初期ファイルと同等のモデルが残っている。新しいクラスは追加せず、参照も増やさない。ただし `config/auth.php` は `App\Models\User` を参照しているため、認証まわりを変えるときは `App\Domain\Entities\User` との違いを確認する。
+- エンティティは Eloquent モデルであり、`Domain` は Eloquent とページネータの型に依存している。この依存と、表に挙げた `Application` の依存は、現状の設計として認める。
+- `app/Models` には Laravel の初期ファイルと同等のモデルが残っている。新しいクラスは追加せず、参照も増やさない。ただし `config/auth.php` は `App\Models\User` を参照しているため、認証まわりを変えるときは `App\Domain\Entities\User` との違いを確認する。`database/factories/UserFactory.php` は `$model` を指定していないため、`App\Models\User` に解決される。この二重定義は #22 で解消する。
 
 ## 命名
 
@@ -73,7 +89,7 @@ AI コーディングエージェントがこのリポジトリで作業する�
 - ファイル名は `XxxTest.php` にする。
 - 外部 API はモックする。テストから実際に呼ばない。
 - `batch/` のテストの置き場所は未定である（#14 で決める）。
-- 現状のテストは Laravel の初期ファイルのみで、テスト基盤と CI は未導入である（#10）。実行環境も未整備である（#7）。
+- 現状のテストは Laravel の初期ファイルのみで、テスト基盤と CI は未導入である（#10）。実行手順は `docs/development.md` に従う。このファイルがないブランチでは、実行環境が未整備である（#7）。
 - 実行していないテストを、通ったと報告しない。実行できない場合は、その理由を書く。
 
 ## やってはいけないこと
