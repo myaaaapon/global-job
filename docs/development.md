@@ -1,6 +1,6 @@
 # 開発環境
 
-`api/` を Docker で動かす手順である。手元に必要なのは Docker (Compose v2) のみで、PHP と composer はコンテナ内のものを使う。
+環境構築の手順は [README](../README.md) にある。コマンドの一覧は `make help` で表示する。定義は `Makefile` にある。
 
 ## 構成
 
@@ -8,38 +8,13 @@
 |---|---|---|
 | `app` | PHP 8.1 の組み込みサーバーと composer | http://localhost:8000 |
 | `db` | MySQL 8.4 (utf8mb4) | 127.0.0.1:3306 |
+| `web` | Node.js 24 で動く Next.js の開発サーバー | http://localhost:3000 |
 
 DB のデータは名前付きボリューム `global-job_db-data` に残る。`compose.yaml` に書いた DB のパスワードは手元の開発専用である。
 
-`app` はコンテナ内で root (uid 0) として動く。コンテナが作る `api/vendor/`、`api/storage/logs/`、`api/bootstrap/cache/` のファイルは root 所有になる。Linux のホストではホスト側の所有者も root になり、手元で編集や削除ができなくなる (Linux では未確認)。その場合は `sudo chown -R "$(id -u):$(id -g)" api` で戻す。
+`app` と `web` はコンテナ内で root (uid 0) として動く。コンテナが作る `api/vendor/`、`api/storage/logs/`、`api/bootstrap/cache/`、`web/next-env.d.ts` などのファイルは root 所有になる。Linux のホストではホスト側の所有者も root になり、手元で編集や削除ができなくなる (Linux では未確認)。その場合は `sudo chown -R "$(id -u):$(id -g)" api web` で戻す。
 
-## 初回の起動
-
-リポジトリ直下で実行する。
-
-```sh
-cp api/.env.example api/.env
-docker compose up -d
-docker compose exec app composer install
-docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate
-docker compose exec app php artisan db:seed
-```
-
-`db:seed` は空の DB に一度だけ実行する。入れ直すときは `php artisan migrate:fresh --seed` を使う。
-
-`composer install` が `Install of ... failed` と `Failed to open directory` を出して失敗したことがある (macOS)。その場合は同じコマンドをもう一度実行する。
-
-## 日常の操作
-
-```sh
-docker compose up -d                        # 起動
-docker compose exec app php artisan test    # テスト
-docker compose exec app composer analyse    # 静的解析
-docker compose logs -f app                  # ログ
-docker compose down                         # 停止 (DB のデータは残る)
-docker compose down -v                      # 停止して DB のデータも消す
-```
+## テストと静的解析
 
 テストはメモリ上の SQLite で実行し、`api/.env` の DB には接続しない。接続先は `api/phpunit.xml` で指定している。「テストはインメモリの SQLite でのみ実行する」と表示されて止まる場合は、設定キャッシュが残っているので `docker compose exec app php artisan config:clear` を実行する。
 
@@ -59,7 +34,7 @@ docker compose down -v                      # 停止して DB のデータも消
 実行には `api/.env` の `OPENAI_API_KEY` が必要で、呼び出すと料金がかかる。モデルは `OPENAI_MODEL` で変えられる (既定は `gpt-3.5-turbo`。このモデルが現在も提供されているかは未確認)。`db:seed` 後の DB には未翻訳の行が含まれるため、キーを設定して実行するとシードのデータが送られる。
 
 ```sh
-docker compose exec app php artisan batch:translate --limit=1
+make translate LIMIT=1
 docker compose exec app php artisan schedule:list
 ```
 
@@ -69,49 +44,26 @@ docker compose exec app php artisan schedule:list
 * * * * * cd /path/to/global-job/api && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-開発環境のコンテナは cron を動かさない。定期実行を手元で確かめるときは `docker compose exec app php artisan schedule:work` を使う。
+開発環境のコンテナは cron を動かさない。定期実行を手元で確かめるときは `make schedule` を使う。
 
 翻訳できなかった行 (応答が JSON でない、本文が空 (`content` が null)、題名、本文、会社名がない、新しい会社の国がない、400 のエラーコードが `context_length_exceeded`、`content_policy_violation`、`content_filter`、`invalid_prompt`) は `html_tags.translation_failed_at` に日時が入り、対象から外れる。もう一度試すときは値を NULL に戻す。API の呼び出し自体に失敗した場合 (上に挙げた以外のエラーを含む) は記録せずに中断し、次の実行でやり直す。同じ行が原因で失敗し続けると、後続は進まない。原因はログ (`api/storage/logs/laravel.log`) に残る。
 
-## ポートが使用中の場合
-
-手元の 8000 番や 3306 番が使われているときは、環境変数で差し替える。
-
-```sh
-APP_PORT=8001 DB_FORWARD_PORT=3307 docker compose up -d
-```
-
-環境変数を付けずに `up -d` し直すと、ポートは既定の 8000 と 3306 に戻る。
-
 ## 複数の clone や worktree で使う場合
 
-プロジェクト名は `global-job` に固定しているため、別の場所で `up -d` すると同じコンテナと DB ボリュームを取り合う。分けるには `COMPOSE_PROJECT_NAME` を指定し、ポートも差し替える。以後の `docker compose` コマンドにも同じ指定が要るので、シェルで export しておく。
+プロジェクト名は `global-job` に固定しているため、別の場所で `make up` すると同じコンテナと DB ボリュームを取り合う。分けるには `COMPOSE_PROJECT_NAME` を指定し、ポートも差し替える。以後のコマンドにも同じ指定が要るので、シェルで export しておく。
 
 ```sh
-export COMPOSE_PROJECT_NAME=global-job-2 APP_PORT=8001 DB_FORWARD_PORT=3307
-docker compose up -d
+export COMPOSE_PROJECT_NAME=global-job-2 APP_PORT=8001 DB_FORWARD_PORT=3307 WEB_PORT=3001
+make up
 ```
 
 ## web (フロントエンド)
 
-`web/` は Next.js の画面である。Docker は使わず、手元の Node.js 24 (`web/.nvmrc`) で動かす。まだ API には接続せず、`web/src/lib/mock/` のデータを表示するため、`api/` の起動は不要である。
+`web/` は Next.js の画面である。`web` サービスで動き、ファイルを保存すると画面に反映される。まだ API には接続せず、`web/src/lib/mock/` のデータを表示する。
 
-```sh
-cd web
-npm ci
-npm run dev                      # http://localhost:3000
-```
+`node_modules` と `.next` は名前付きボリュームに置き、手元と共有しない。依存はコンテナの起動時に `npm ci` で入れるため、`web/package-lock.json` が変わったら `make down` してから `make up` する。
 
-CI (`.github/workflows/web.yml`) と同じ検査は、次の順で実行する。整形し直すときは `npm run format -- --write` を使う。
-
-```sh
-npm ci
-npm run format -- --check
-npm run lint
-npm run typecheck
-npm run build
-npm test                         # 非会員に報酬と URL が届かないこと (build の後に、npm run dev を止めて実行する)
-```
+CI は `Makefile` の `check-api` と `check-web` を `DOCKER=0` で呼ぶ。手元の `make check` は同じコマンドをコンテナ内で実行する。違いは、手元では `api/.env` と `APP_KEY` があれば作り直さないことである。
 
 ### 構成の選定
 
