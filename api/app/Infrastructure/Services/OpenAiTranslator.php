@@ -18,6 +18,17 @@ class OpenAiTranslator implements TranslatorInterface
      */
     private const MAX_TOKENS = 2000;
 
+    /**
+     * 原文が原因で、送り直しても失敗する 400 のエラーコード。
+     * モデル名やパラメータの誤りも 400 になるため、400 全体は対象にしない。
+     */
+    private const CONTENT_ERROR_CODES = [
+        'context_length_exceeded',
+        'content_policy_violation',
+        'content_filter',
+        'invalid_prompt',
+    ];
+
     private const INSTRUCTION = <<<'PROMPT'
         Extract the job posting information from the user message and translate it into Japanese.
         Reply with a single JSON object that has exactly the following keys. Use null when the information is not found.
@@ -42,10 +53,7 @@ class OpenAiTranslator implements TranslatorInterface
      */
     public function translate(string $content): ?array
     {
-        $key = config('services.openai.key');
-        if (!$key) {
-            throw new TranslatorUnavailableException('OpenAI の API キーが設定されていません（OPENAI_API_KEY）。');
-        }
+        $key = $this->apiKey();
 
         try {
             $response = Http::withToken($key)
@@ -63,8 +71,8 @@ class OpenAiTranslator implements TranslatorInterface
             throw new TranslatorUnavailableException('OpenAI API に接続できませんでした。', 0, $e);
         }
 
-        /** 長すぎる原文は何度送っても失敗するため、後続を止めないようにこの求人だけを失敗にする */
-        if ($response->status() === 400 && $response->json('error.code') === 'context_length_exceeded') {
+        /** 後続を止めず、同じ原文を送り直さないように、この求人だけを失敗にする */
+        if ($response->status() === 400 && in_array($response->json('error.code'), self::CONTENT_ERROR_CODES, true)) {
             return null;
         }
 
@@ -72,12 +80,35 @@ class OpenAiTranslator implements TranslatorInterface
             throw new TranslatorUnavailableException("OpenAI API がエラーを返しました（HTTP {$response->status()}）。");
         }
 
-        $message = $response->json('choices.0.message.content');
-        if (!is_string($message)) {
+        if (!is_array($response->json('choices.0.message'))) {
             throw new TranslatorUnavailableException('OpenAI API の応答に翻訳結果がありません。');
         }
 
-        return $this->decode($message);
+        /** 出力が遮られた場合などは content が null になる。料金がかかり得るため送り直さない */
+        $message = $response->json('choices.0.message.content');
+
+        return is_string($message) ? $this->decode($message) : null;
+    }
+
+    /**
+     * ヘッダに使えない文字があると、HTTP クライアントがキーの全文を含む例外を投げるため、送る前に確かめる。
+     * 例外のメッセージに値は含めない。
+     *
+     * @return string
+     * @throws TranslatorUnavailableException キーが未設定か、形式が不正な場合
+     */
+    private function apiKey(): string
+    {
+        $key = trim((string) config('services.openai.key'));
+        if ($key === '') {
+            throw new TranslatorUnavailableException('OpenAI の API キーが設定されていません（OPENAI_API_KEY）。');
+        }
+
+        if (!preg_match('/\A[\x21-\x7E]+\z/', $key)) {
+            throw new TranslatorUnavailableException('OpenAI の API キーに、空白や改行など使えない文字が含まれています（OPENAI_API_KEY）。');
+        }
+
+        return $key;
     }
 
     /**

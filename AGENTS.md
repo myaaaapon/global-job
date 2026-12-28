@@ -69,7 +69,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 | 層 | 置くもの | 依存してよい先 |
 |---|---|---|
-| `Console` | Artisan コマンド | `Application/Contracts` |
+| `Console` | Artisan コマンド | `Application/Contracts`、`Domain` の例外の型 |
 | `Http` | ルートから呼ばれるコントローラ、FormRequest、ミドルウェア | `Application/Contracts`、定数を持つ `Domain/Entities` |
 | `Application` | ユースケース（`UseCases`）とそのインターフェース（`Contracts`） | `Domain`、ページネータと `ModelNotFoundException` の型 |
 | `Domain` | エンティティ（`Entities`）、リポジトリと外部サービスのインターフェース（`Repositories`、`Services`） | どの層にも依存しない |

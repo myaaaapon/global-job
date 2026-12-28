@@ -61,7 +61,7 @@ docker compose exec app php artisan schedule:list
 
 開発環境のコンテナは cron を動かさない。定期実行を手元で確かめるときは `docker compose exec app php artisan schedule:work` を使う。
 
-翻訳できなかった行 (応答が JSON でない、題名、本文、会社名がない、新しい会社の国がない、原文が長すぎる) は `html_tags.translation_failed_at` に日時が入り、対象から外れる。もう一度試すときは値を NULL に戻す。API の呼び出し自体に失敗した場合は記録せずに中断し、次の実行でやり直す。原因はログ (`api/storage/logs/laravel.log`) に残る。
+翻訳できなかった行 (応答が JSON でない、本文が空 (`content` が null)、題名、本文、会社名がない、新しい会社の国がない、400 のエラーコードが `context_length_exceeded`、`content_policy_violation`、`content_filter`、`invalid_prompt`) は `html_tags.translation_failed_at` に日時が入り、対象から外れる。もう一度試すときは値を NULL に戻す。API の呼び出し自体に失敗した場合 (上に挙げた以外のエラーを含む) は記録せずに中断し、次の実行でやり直す。同じ行が原因で失敗し続けると、後続は進まない。原因はログ (`api/storage/logs/laravel.log`) に残る。
 
 ## ポートが使用中の場合
 
