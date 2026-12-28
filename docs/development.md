@@ -40,7 +40,7 @@ docker compose down                         # 停止 (DB のデータは残る)
 docker compose down -v                      # 停止して DB のデータも消す
 ```
 
-テストは `api/.env` の DB に接続する。`RefreshDatabase` を使うテストを実行すると、開発用のデータは消える。
+テストはメモリ上の SQLite で実行し、`api/.env` の DB には接続しない。接続先は `api/phpunit.xml` で指定している。「テストはインメモリの SQLite でのみ実行する」と表示されて止まる場合は、設定キャッシュが残っているので `docker compose exec app php artisan config:clear` を実行する。
 
 ## ポートが使用中の場合
 
