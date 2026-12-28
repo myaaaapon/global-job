@@ -38,19 +38,22 @@ class UserControllerTest extends TestCase
 
         $this->assertResponse(401, 'User unauthorized', $this->send('POST', '/api/users/login', [], ['password' => 'wrong'] + $credentials), '誤ったパスワードは401');
         $this->assertSame(0, DB::table('personal_access_tokens')->count(), 'ログインに失敗したらトークンを発行しない');
+        /** ログインで発行したもの以外のトークンも失効することを確かめるために、先に作る */
+        $issued = $this->bearer($user);
 
         $response = $this->send('POST', '/api/users/login', [], $credentials);
-        $this->assertSame(200, $response->status(), '非会員はログインできる');
+        $this->assertStatusCode(200, $response, '非会員はログインできる');
         $this->assertNotEmpty($response->json('token'), 'ログインでトークンを返す');
         $previous = ['Authorization' => 'Bearer ' . $response->json('token')];
 
         $response = $this->send('GET', '/api/users', $previous);
-        $this->assertSame(200, $response->status(), '発行したトークンで認証できる');
+        $this->assertStatusCode(200, $response, '発行したトークンで認証できる');
         $this->assertSame($user->id, $response->json('data.id'), '発行したトークンは本人のもの');
 
-        $this->assertSame(200, $this->send('POST', '/api/users/login', $previous, $credentials)->status(), 'ログイン済みでも再ログインできる');
+        $this->assertStatusCode(200, $this->send('POST', '/api/users/login', $previous, $credentials), 'ログイン済みでも再ログインできる');
         $this->assertSame(1, DB::table('personal_access_tokens')->count(), '再ログインでトークンは1件のまま');
-        $this->assertSame(401, $this->send('GET', '/api/users', $previous)->status(), '再ログインで以前のトークンは失効する');
+        $this->assertStatusCode(401, $this->send('GET', '/api/users', $previous), '再ログインで以前のトークンは失効する');
+        $this->assertStatusCode(401, $this->send('GET', '/api/users', $issued), '再ログインでログイン以外で発行したトークンも失効する');
     }
 
     /** @test */
@@ -65,7 +68,7 @@ class UserControllerTest extends TestCase
 
         $this->assertResponse(200, ['message' => 'Logout successfully'], $this->send('POST', '/api/users/logout', $headers), '会員はログアウトできる');
         $this->assertSame(1, DB::table('personal_access_tokens')->count(), '本人のトークンをすべて消し、他人の分は残す');
-        $this->assertSame(401, $this->send('GET', '/api/users', $headers)->status(), 'ログアウト後のトークンは使えない');
+        $this->assertStatusCode(401, $this->send('GET', '/api/users', $headers), 'ログアウト後のトークンは使えない');
     }
 
     /** @test */
@@ -94,8 +97,12 @@ class UserControllerTest extends TestCase
         $this->assertValidationErrors(['name', 'email'], $this->send('POST', '/api/users', [], $duplicated), '使用中の名前とメールアドレスで登録できない');
         $this->assertSame(2, DB::table('users')->count(), '重複した入力では登録しない');
 
+        $untagged = $this->userInput(['name' => 'untagged', 'email' => 'untagged@example.com', 'status_id' => UserStatus::ADMIN]);
+        $this->assertStatusCode(200, $this->send('POST', '/api/users', [], $untagged), '非会員はタグなしで登録できる');
+        $this->assertSame(UserStatus::FREE_USER, (int) User::where('email', 'untagged@example.com')->value('status_id'), 'タグなしでも指定した区分を使わない');
+
         $another = $this->userInput(['name' => 'another', 'email' => 'another@example.com']);
-        $this->assertSame(200, $this->send('POST', '/api/users', $this->bearer($member), $another)->status(), '会員も登録を呼べる');
+        $this->assertStatusCode(200, $this->send('POST', '/api/users', $this->bearer($member), $another), '会員も登録を呼べる');
         $this->assertTrue(User::where('email', 'another@example.com')->exists(), '会員が登録した利用者が保存される');
     }
 
@@ -124,7 +131,7 @@ class UserControllerTest extends TestCase
         }
 
         $response = $this->send('GET', '/api/users', $headers);
-        $this->assertSame(200, $response->status(), '一致する求人が5件ある情報を取得できる');
+        $this->assertStatusCode(200, $response, '一致する求人が5件ある情報を取得できる');
         $this->assertCount(4, $response->json('data.match'), '一致する求人は4件まで');
 
         /**
@@ -132,7 +139,7 @@ class UserControllerTest extends TestCase
          * ルートはコントローラを使い回すため、捨ててからユースケースを差し替える。
          */
         foreach (Route::getRoutes() as $route) {
-            $route->controller = null;
+            $route->flushController();
         }
         $this->mock(UserUseCaseInterface::class)
             ->shouldReceive('getUserWithMatchingItems')
@@ -140,7 +147,7 @@ class UserControllerTest extends TestCase
             ->andReturn(['match' => [$match + ['score' => 1]]] + $profile);
 
         $response = $this->send('GET', '/api/users', $headers);
-        $this->assertSame(200, $response->status(), '差し替えた内容を取得できる');
+        $this->assertStatusCode(200, $response, '差し替えた内容を取得できる');
         $this->assertSameJson([$match], $response->json('data.match'), '一致する求人は JobResource で組み立てる');
     }
 
@@ -180,7 +187,7 @@ class UserControllerTest extends TestCase
         $this->assertSame(UserStatus::FREE_USER, (int) $user->status_id, '指定した区分に変更しない');
         $this->assertEqualsCanonicalizing([$this->master['go']->id, $react['id']], $this->tagIds($user), 'タグを指定した内容に置き換える');
 
-        $this->assertSame(200, $this->send('PUT', '/api/users', $headers, $this->userInput())->status(), 'タグを指定せず、自分の名前とメールアドレスのまま更新できる');
+        $this->assertStatusCode(200, $this->send('PUT', '/api/users', $headers, $this->userInput()), 'タグを指定せず、自分の名前とメールアドレスのまま更新できる');
         $this->assertSame([], $this->tagIds($user), 'タグを指定しなければすべて外す');
     }
 
@@ -196,7 +203,7 @@ class UserControllerTest extends TestCase
         $this->assertNotNull($row, '利用者の行は残す');
         $this->assertNotNull($row->deleted_at, '利用者は論理削除する');
         $this->assertSame([], $this->tagIds($user), '退会でタグを消す');
-        $this->assertSame(401, $this->send('GET', '/api/users', $headers)->status(), '退会後のトークンは使えない');
+        $this->assertStatusCode(401, $this->send('GET', '/api/users', $headers), '退会後のトークンは使えない');
     }
 
     /**

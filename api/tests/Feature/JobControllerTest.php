@@ -28,15 +28,15 @@ class JobControllerTest extends TestCase
     public function index(): void
     {
         $response = $this->send('GET', '/api/jobs');
-        $this->assertSame(200, $response->status(), '求人が0件でも404にしない');
+        $this->assertStatusCode(200, $response, '求人が0件でも404にしない');
         $this->assertSame([], $response->json('data'), '求人が0件なら一覧は空');
         $this->assertSame(0, $response->json('meta.total'), '求人が0件なら総件数は0');
 
         $base = $this->createItem(['php']);
 
         $response = $this->send('GET', '/api/jobs');
-        $this->assertSame(200, $response->status(), '非会員も一覧を取得できる');
-        $this->assertSameJson([Arr::except($this->expectedItem($base, ['php']), 'price')], $response->json('data'), '非会員の一覧に報酬を返さない');
+        $this->assertStatusCode(200, $response, '非会員も一覧を取得できる');
+        $this->assertSameJson([Arr::except($this->expectedItem($base, ['php']), 'price')], $response->json('data'), '非会員の一覧の内容（全項目を比べる。報酬は含まない）');
         $this->assertSame(1, $response->json('meta.total'), '非会員の一覧の総件数');
         $this->assertEqualsCanonicalizing(['data', 'links', 'meta'], array_keys($response->json()), '一覧の応答の構成');
         $this->assertEqualsCanonicalizing(['first', 'last', 'prev', 'next'], array_keys($response->json('links')), 'ページ送りの links の項目');
@@ -47,8 +47,8 @@ class JobControllerTest extends TestCase
         );
 
         $response = $this->send('GET', '/api/jobs', $this->bearer($this->createMember()));
-        $this->assertSame(200, $response->status(), '会員は一覧を取得できる');
-        $this->assertSameJson([$this->expectedItem($base, ['php'])], $response->json('data'), '会員の一覧は報酬を含む');
+        $this->assertStatusCode(200, $response, '会員は一覧を取得できる');
+        $this->assertSameJson([$this->expectedItem($base, ['php'])], $response->json('data'), '会員の一覧の内容（全項目を比べる。報酬を含む）');
         $this->assertSame(1, $response->json('meta.current_page'), '指定がなければ1ページ目');
         $this->assertSame(10, $response->json('meta.per_page'), '指定がなければ10件ずつ');
         $this->assertSame(1, $response->json('meta.total'), '会員の一覧の総件数');
@@ -68,7 +68,7 @@ class JobControllerTest extends TestCase
 
         foreach ($filters as [$condition, $query, $expected]) {
             $response = $this->send('GET', "/api/jobs?{$query}");
-            $this->assertSame(200, $response->status(), "{$condition}（ステータス）");
+            $this->assertStatusCode(200, $response, "{$condition}（ステータス）");
             $this->assertEqualsCanonicalizing($expected, array_column($response->json('data'), 'id'), $condition);
         }
 
@@ -77,11 +77,11 @@ class JobControllerTest extends TestCase
         }
 
         $response = $this->send('GET', '/api/jobs');
-        $this->assertSame(200, $response->status(), '11件ある一覧を取得できる');
+        $this->assertStatusCode(200, $response, '11件ある一覧を取得できる');
         $this->assertCount(10, $response->json('data'), '指定がなければ10件で区切る');
 
         $response = $this->send('GET', '/api/jobs?limit=30');
-        $this->assertSame(200, $response->status(), 'limit=30 を受け付ける');
+        $this->assertStatusCode(200, $response, 'limit=30 を受け付ける');
         $this->assertCount(11, $response->json('data'), 'limit=30 なら11件すべて返す');
         $this->assertSame(30, $response->json('meta.per_page'), 'limit が per_page になる');
 
@@ -99,7 +99,7 @@ class JobControllerTest extends TestCase
         $item = $this->createItem(['php']);
         $guestItem = Arr::except($this->expectedItem($item, ['php']), 'price');
 
-        $this->assertResponse(200, ['data' => $guestItem + ['relate' => []]], $this->send('GET', "/api/jobs/{$item->id}"), '非会員の詳細に報酬と URL を返さない');
+        $this->assertResponse(200, ['data' => $guestItem + ['relate' => []]], $this->send('GET', "/api/jobs/{$item->id}"), '非会員の詳細の本文全体（報酬と URL は含まない）');
 
         $related = $this->createItem(['php']);
         $this->createItem(['go']);
@@ -112,15 +112,15 @@ class JobControllerTest extends TestCase
                 'relate' => [$this->expectedItem($related, ['php'])],
             ]],
             $this->send('GET', "/api/jobs/{$item->id}", $this->bearer($this->createMember())),
-            '会員の詳細は報酬、URL、同じタグの関連求人を含む'
+            '会員の詳細の本文全体（報酬、URL、同じタグの関連求人を含む）'
         );
-        $this->assertResponse(200, $guestBody, $this->send('GET', "/api/jobs/{$item->id}"), '非会員の関連求人にも報酬を返さない');
+        $this->assertResponse(200, $guestBody, $this->send('GET', "/api/jobs/{$item->id}"), '非会員の関連求人がある詳細の本文全体（どの求人も報酬を含まない）');
 
         DB::enableQueryLog();
         $response = $this->send('GET', "/api/jobs/{$item->id}", ['Authorization' => 'Bearer invalid']);
         $queries = array_column(DB::getQueryLog(), 'query');
         DB::disableQueryLog();
-        $this->assertResponse(200, $guestBody, $response, '無効なトークンは非会員として扱う');
+        $this->assertResponse(200, $guestBody, $response, '無効なトークンには非会員と同じ本文全体を返す');
         $this->assertCount(
             1,
             array_filter($queries, fn ($query) => str_contains($query, 'personal_access_tokens')),
@@ -132,11 +132,11 @@ class JobControllerTest extends TestCase
         }
 
         $response = $this->send('GET', "/api/jobs/{$item->id}");
-        $this->assertSame(200, $response->status(), '関連求人が5件ある詳細を取得できる');
+        $this->assertStatusCode(200, $response, '関連求人が5件ある詳細を取得できる');
         $this->assertCount(4, $response->json('data.relate'), '関連求人は4件まで');
         $this->assertNotContains($item->id, array_column($response->json('data.relate'), 'id'), '関連求人に自身を含めない');
 
-        $this->assertSame(404, $this->send('GET', '/api/jobs/999')->status(), '非会員に、存在しない求人は404');
-        $this->assertSame(404, $this->send('GET', '/api/jobs/999', $this->bearer($this->createMember([], 'other@example.com')))->status(), '会員に、存在しない求人は404');
+        $this->assertStatusCode(404, $this->send('GET', '/api/jobs/999'), '非会員に、存在しない求人は404');
+        $this->assertStatusCode(404, $this->send('GET', '/api/jobs/999', $this->bearer($this->createMember([], 'other@example.com'))), '会員に、存在しない求人は404');
     }
 }

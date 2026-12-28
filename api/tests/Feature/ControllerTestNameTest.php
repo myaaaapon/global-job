@@ -23,6 +23,14 @@ class ControllerTestNameTest extends TestCase
         $controllers = $this->controllers();
         $this->assertNotEmpty($controllers, 'コントローラーが見つからない。移した場合は controllers() のパスを直す');
 
+        $expected = array_map(fn ($controller) => $controller->getShortName() . 'Test.php', $controllers);
+        sort($expected);
+        $this->assertSame(
+            $expected,
+            $this->testFiles(),
+            'XxxController と tests/Feature/XxxControllerTest.php は1対1にする。別の名前空間でも同じ名前のコントローラーは作らない（左がコントローラーから期待する一覧、右が実際のファイル）'
+        );
+
         foreach ($controllers as $controller) {
             $test = 'Tests\\Feature\\' . $controller->getShortName() . 'Test';
             $this->assertTrue(class_exists($test), "{$test} がない");
@@ -44,8 +52,8 @@ class ControllerTestNameTest extends TestCase
     {
         $root = app_path('Http/Controllers');
         $controllers = [];
-        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, RecursiveDirectoryIterator::SKIP_DOTS)) as $file) {
-            $class = 'App\\Http\\Controllers\\' . str_replace('/', '\\', substr($file->getPathname(), strlen($root) + 1, -4));
+        foreach ($this->phpFiles($root) as $file) {
+            $class = 'App\\Http\\Controllers\\' . str_replace('/', '\\', substr($file, 0, -4));
             $reflection = new ReflectionClass($class);
             if ($class !== Controller::class && !$reflection->isAbstract()) {
                 $controllers[] = $reflection;
@@ -53,6 +61,36 @@ class ControllerTestNameTest extends TestCase
         }
 
         return $controllers;
+    }
+
+    /**
+     * コントローラーが消えて残ったテストにも気づけるように、テストの側からも一覧を作る。
+     *
+     * @return string[]
+     */
+    private function testFiles(): array
+    {
+        $files = array_values(array_filter($this->phpFiles(__DIR__), fn ($file) => str_ends_with($file, 'ControllerTest.php')));
+        sort($files);
+
+        return $files;
+    }
+
+    /**
+     * .gitkeep などをクラスとして読まないように、PHP のファイルに限る。
+     *
+     * @return string[] ディレクトリからの相対パス
+     */
+    private function phpFiles(string $root): array
+    {
+        $files = [];
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, RecursiveDirectoryIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() === 'php') {
+                $files[] = substr($file->getPathname(), strlen($root) + 1);
+            }
+        }
+
+        return $files;
     }
 
     /**

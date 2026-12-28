@@ -19,6 +19,7 @@ use App\Domain\Entities\UserStatus;
 use App\Domain\Entities\UserTag;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 
 /**
@@ -184,11 +185,23 @@ trait CreatesTestData
     }
 
     /**
+     * 失敗したときに原因が分かるように、例外のメッセージか本文を説明に足す。
+     */
+    private function assertStatusCode(int $status, TestResponse $response, string $message): void
+    {
+        $cause = $response->exception
+            ? get_class($response->exception) . ': ' . $response->exception->getMessage()
+            : $response->getContent();
+
+        $this->assertSame($status, $response->status(), "{$message}（応答: " . Str::limit($cause, 500) . '）');
+    }
+
+    /**
      * ステータスと本文全体を比べる。
      */
     private function assertResponse(int $status, $body, TestResponse $response, string $message): void
     {
-        $this->assertSame($status, $response->status(), "{$message}（ステータス）");
+        $this->assertStatusCode($status, $response, "{$message}（ステータス）");
         $this->assertSameJson($body, $response->json(), "{$message}（本文）");
     }
 
@@ -197,7 +210,7 @@ trait CreatesTestData
      */
     private function assertValidationErrors(array $keys, TestResponse $response, string $message): void
     {
-        $this->assertSame(422, $response->status(), "{$message}（ステータス）");
+        $this->assertStatusCode(422, $response, "{$message}（ステータス）");
         $this->assertEqualsCanonicalizing($keys, array_keys($response->json('errors') ?? []), "{$message}（エラーの項目）");
     }
 }
