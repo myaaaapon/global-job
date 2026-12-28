@@ -59,9 +59,10 @@ class TranslateJobsUseCase implements TranslateJobsUseCaseInterface
 
     /**
      * 1行の項目に含まれてはいけない、スキーム、www、// で始まる形の URL。全角は半角にしてから調べる。
+     * ブラウザはスラッシュが欠けたり逆向きだったりしても URL と解釈し得るため、その形も含める。
      * ドメインだけの形は、Monday.com のようなサービス名や技術名と区別できないため対象にしない。
      */
-    private const URL_PATTERN = '#://|www\.|//[a-z0-9-]+\.[a-z]{2,}|\b(?:javascript|vbscript):[!-~]*[(=]|\bdata:[a-z]+/[a-z0-9.+-]+[;,]#i';
+    private const URL_PATTERN = '#://|www\.|[/\\\\]{2}[a-z0-9-]+\.[a-z]{2,}|\b(?:https?|ftp):[/\\\\]*(?=[a-z0-9])|\b(?:javascript|vbscript):[!-~]*[(=]|\bdata:[a-z]+/[a-z0-9.+-]+[;,]#i';
 
     /**
      * モデルへの指示を上書きしようとする言い回し。網羅はできないため、入力の囲いと出力の検証を併用する。
