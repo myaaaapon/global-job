@@ -30,6 +30,18 @@ class PHPStanRulesTest extends TestCase
 
         $expected = [
             'Property $noDoc has no PHPDoc.',
+            'Method iterableType() has no PHPDoc.',
+            'Method objectType() has no PHPDoc.',
+            'Method mixedType() has no PHPDoc.',
+            'Method nullableType() has no PHPDoc.',
+            'Method unionType() has no PHPDoc.',
+            'Method paginatorType() has no PHPDoc.',
+            'Method collectionType() has no PHPDoc.',
+            'Method throwExpression() has no PHPDoc.',
+            'Property $emptyProperty has no PHPDoc.',
+            'Property $arrayProperty has no PHPDoc.',
+            'Import the class with use instead of a fully qualified name in PHPDoc: int | \ArrayObject',
+            'Import the class with use instead of a fully qualified name in PHPDoc: Closure(int $value, \ArrayObject $other): void',
             'Method untyped() has no PHPDoc.',
             'Method emptyDoc() has no PHPDoc.',
             'Method missingTags() has no @param for $values in PHPDoc.',

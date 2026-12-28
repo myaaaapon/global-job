@@ -15,6 +15,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * シグネチャから読み取れないことがあるのに、PHPDoc に書かれていないメソッドとプロパティを報告します。
  * PHPStan の標準の検査は PHPDoc がないことを検出しないため、追加しています。
  *
+ * プロパティは、型宣言がないか、型だけでは中身が分からない場合に求めます。
  * メソッドでは、型宣言がないか、型だけでは中身が分からない引数と戻り値に @param と @return を、
  * 本体で例外を投げる場合に @throws を求めます。理由や制約の書き漏れは検出できません。
  *
@@ -38,6 +39,9 @@ class RequirePhpDocRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if ($node instanceof Property) {
+            if ($node->type !== null && !$this->isVague($node->type)) {
+                return [];
+            }
             $doc = $node->getDocComment();
 
             return $doc === null || $this->isEmpty($doc->getText())
@@ -81,9 +85,15 @@ class RequirePhpDocRule implements Rule
             return [];
         }
 
+        /** 複数行の array{} などを挟んでも引数名と対応が取れるように、括弧の中を取り除いてから探す */
+        $text = $doc->getText();
+        do {
+            $text = (string) preg_replace('/<[^<>]*>|\{[^{}]*\}|\([^()]*\)/', '', $text, -1, $count);
+        } while ($count > 0);
+
         $errors = [];
         foreach ($required as $pattern => $tag) {
-            if (!preg_match($pattern, $doc->getText())) {
+            if (!preg_match($pattern, $text)) {
                 $errors[] = $this->error($method . ' has no ' . $tag . ' in PHPDoc.');
             }
         }

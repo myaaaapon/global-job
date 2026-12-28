@@ -2,6 +2,10 @@
 
 namespace Tests\Unit\fixtures;
 
+use Closure;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
+
 /**
  * PHPStanRulesTest が解析する、規約に反する例と反しない例です。違反は意図したものです。
  */
@@ -11,6 +15,19 @@ class PhpDocViolations
 
     /** @var int */
     private $documented;
+
+    /** */
+    private $emptyProperty;
+
+    private int $typedProperty = 0;
+
+    private array $arrayProperty = [];
+
+    /** @var int | \ArrayObject */
+    private $spacedUnion;
+
+    /** @var Closure(int $value, \ArrayObject $other): void */
+    private $insideBrackets;
 
     public function __construct(private int $promoted)
     {
@@ -39,6 +56,55 @@ class PhpDocViolations
         throw new \RuntimeException();
     }
 
+    public function iterableType(iterable $values): void
+    {
+    }
+
+    public function objectType(object $value): void
+    {
+    }
+
+    public function mixedType(mixed $value): void
+    {
+    }
+
+    public function nullableType(?array $values): void
+    {
+    }
+
+    public function unionType(int|array $value): void
+    {
+    }
+
+    public function paginatorType(LengthAwarePaginator $page): void
+    {
+    }
+
+    public function collectionType(Collection $items): void
+    {
+    }
+
+    public function throwExpression(?int $value): int
+    {
+        return $value ?? throw new \RuntimeException();
+    }
+
+    /** @inheritDoc */
+    public function inherited(array $values): array
+    {
+        return $values;
+    }
+
+    /**
+     * @param array{
+     *     id: int,
+     * } $row
+     * @return void
+     */
+    public function multiLineShape(array $row): void
+    {
+    }
+
     // slash
     /* block */
     /** ===== 見出し ===== */
@@ -49,6 +115,7 @@ class PhpDocViolations
     /**
      * 違反ではない例です。a === b と、\n を含む説明と、表の区切りを書きます。
      * |---|---|
+     * | --- | --- |
      *
      * @return string
      */

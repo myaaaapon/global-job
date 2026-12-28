@@ -46,7 +46,7 @@ class CommentStyleRule implements Rule
                 $messages[] = 'Use a /** */ comment instead of: ' . trim($text);
             }
             /** 文中の === や表の区切りは対象にせず、行頭の装飾だけを見る */
-            if (preg_match('/^[ \t\/*#]*\|?[ \t]*[=\-]{3,}+(?!\|)/m', $text)) {
+            if (preg_match('/^[ \t\/*#]*\|?[ \t]*[=\-]{3,}+(?![ \t]*\|)/m', $text)) {
                 $messages[] = 'Comment contains a decorative separator.';
             }
             if (preg_match('/@(?:param|return|var|throws|property(?:-read|-write)?)\s+\{/', $text)) {
@@ -68,7 +68,7 @@ class CommentStyleRule implements Rule
 
     /**
      * PHPDoc のタグから型の部分だけを取り出します。説明文の中の \ を対象にしないためです。
-     * 型は、括弧の外で空白が現れるまでです。ただし : | & , の直後の空白は型の続きとみなします。
+     * 型は、括弧の外で空白が現れるまでです。ただし : | & , の直後の空白と、| & の直前の空白は型の続きとみなします。
      *
      * @param string $docComment
      * @return string[]
@@ -92,7 +92,9 @@ class CommentStyleRule implements Rule
                 /** method タグは戻り値の型のあとに引数の型が続くため、行末まで見る */
                 $ends = strpos($tag, '@method') === 0
                     ? $char === "\n"
-                    : ctype_space($char) && !preg_match('/[:|&,]$/', rtrim($type));
+                    : ctype_space($char)
+                        && !preg_match('/[:|&,]$/', rtrim($type))
+                        && !preg_match('/\G\s*[|&]/', $body, $unused, 0, $i);
                 if ($depth === 0 && $ends) {
                     break;
                 }
