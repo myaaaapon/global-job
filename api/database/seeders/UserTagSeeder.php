@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\User;
-use App\Domain\Entities\Tag;
-use App\Domain\Entities\UserTag;
+use App\Models\User;
+use App\Models\Tag;
+use App\Models\UserTag;
 
 class UserTagSeeder extends Seeder
 {

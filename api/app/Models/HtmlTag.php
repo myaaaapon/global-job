@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * HTMLタグのEloquentモデル
@@ -24,6 +25,8 @@ use Carbon\Carbon;
  */
 class HtmlTag extends Model
 {
+    use HasFactory;
+
     /**
      * フィルアブル属性
      *

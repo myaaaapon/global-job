@@ -63,7 +63,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | `web/` | 求人の検索と詳細を表示する Next.js の画面。API には未接続 |
 | `docs/` | 開発の進め方に関する文書 |
 
-未翻訳の求人を翻訳して保存するバッチは、`api/` の Artisan コマンド `batch:translate` である。エンティティやマイグレーションを変えるときは、バッチへの影響も確認する。
+未翻訳の求人を翻訳して保存するバッチは、`api/` の Artisan コマンド `batch:translate` である。モデルやマイグレーションを変えるときは、バッチへの影響も確認する。
 
 - 文書を増やさない。新しいファイルを作る前に、既存の文書に追記できないかを考える。
 - 置き場所は次の表に限る。`README.md` は対象外である。
@@ -94,7 +94,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 - アクションは HTTP のリクエストとレスポンスを知らない。
 - `Actions` には、変換や整形だけのクラスを置かない。応答の形は `Http/Resources` で決める。
 - インターフェースは、実装が2つ以上ありうるものにだけ置く。対応は `AppServiceProvider` に登録する。
-- テストでユーザーを作るときは `UserFactory::new()` を使う（`User` は `HasFactory` を使っていないため、`User::factory()` は呼べない）。
+- モデルには `HasFactory` を付ける。テストでユーザーを作るときは `User::factory()` を使う。
 
 ## 命名
 
@@ -123,8 +123,8 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 | 種類 | 置き場所 | 対象 |
 |---|---|---|
-| Unit | `api/tests/Unit` | ユースケースなど。リポジトリはモックする |
-| Feature | `api/tests/Feature` | API のリクエストとレスポンス。認証ありと認証なしの両方を確認する |
+| Unit | `api/tests/Unit` | DB を使わないもの |
+| Feature | `api/tests/Feature` | API のリクエストとレスポンス、DB を使うアクション。API は認証ありと認証なしの両方を確認する |
 
 - ファイル名は `XxxTest.php` にする。
 - 外部 API はモックする。テストから実際に呼ばない。

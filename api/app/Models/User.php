@@ -12,6 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Carbon\Carbon;
 use Laravel\Sanctum\PersonalAccessToken;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * ユーザーのEloquentモデル
@@ -32,6 +33,7 @@ use Laravel\Sanctum\PersonalAccessToken;
  */
 class User extends Authenticatable
 {
+    use HasFactory;
     use HasApiTokens;
     use Notifiable;
     use SoftDeletes;

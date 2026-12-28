@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * ユーザータグのEloquentモデル
@@ -20,6 +21,8 @@ use Carbon\Carbon;
  */
 class UserTag extends Model
 {
+    use HasFactory;
+
     /**
      * フィルアブル属性
      *

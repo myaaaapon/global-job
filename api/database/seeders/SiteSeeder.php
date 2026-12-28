@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Site;
+use App\Models\Site;
 
 class SiteSeeder extends Seeder
 {

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * 企業のEloquentモデル
@@ -22,6 +23,8 @@ use Carbon\Carbon;
  */
 class Company extends Model
 {
+    use HasFactory;
+
     /**
      * フィルアブル属性
      *

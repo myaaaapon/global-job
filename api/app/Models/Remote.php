@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * リモートのEloquentモデル
@@ -18,6 +19,8 @@ use Carbon\Carbon;
  */
 class Remote extends Model
 {
+    use HasFactory;
+
     /**
      * フィルアブル属性
      *

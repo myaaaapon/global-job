@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * アイテムのEloquentモデル
@@ -35,6 +36,8 @@ use Illuminate\Database\Eloquent\Collection;
  */
 class Item extends Model
 {
+    use HasFactory;
+
     /**
      * フィルアブル属性
      *

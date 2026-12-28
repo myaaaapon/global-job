@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Item;
-use App\Domain\Entities\Tag;
-use App\Domain\Entities\ItemTag;
+use App\Models\Item;
+use App\Models\Tag;
+use App\Models\ItemTag;
 
 class ItemTagSeeder extends Seeder
 {

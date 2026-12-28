@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Domain\Entities\Company;
-use App\Domain\Entities\Country;
+use App\Models\Company;
+use App\Models\Country;
 
 class CompanySeeder extends Seeder
 {

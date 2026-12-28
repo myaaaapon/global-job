@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * サイトのEloquentモデル
@@ -19,6 +20,8 @@ use Carbon\Carbon;
  */
 class Site extends Model
 {
+    use HasFactory;
+
     /**
      * フィルアブル属性
      *

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * ユーザーステータスのEloquentモデル
@@ -18,6 +19,8 @@ use Carbon\Carbon;
  */
 class UserStatus extends Model
 {
+    use HasFactory;
+
     public const ADMIN = 1;
     public const FREE_USER = 2;
     public const PAID_USER = 3;

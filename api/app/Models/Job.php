@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * 求人情報のEloquentモデル
@@ -22,6 +23,8 @@ use Carbon\Carbon;
  */
 class Job extends Model
 {
+    use HasFactory;
+
     /**
      * フィルアブル属性
      *
