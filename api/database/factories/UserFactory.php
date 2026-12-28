@@ -2,11 +2,19 @@
 
 namespace Database\Factories;
 
+use App\Domain\Entities\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 class UserFactory extends Factory
 {
+    /**
+     * 生成するモデル。指定しないと命名規約で App\Models\User に解決される。
+     *
+     * @var string
+     */
+    protected $model = User::class;
+
     /**
      * Define the model's default state.
      *
