@@ -81,14 +81,16 @@ class UserControllerTest extends TestCase
         $this->assertValidationErrors(['tag.0.id', 'tag.1.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [$php, $php]])), '重複したタグで登録できない');
         $this->assertSame(0, DB::table('users')->count(), '入力エラーでは登録しない');
 
-        $input = $this->userInput(['status_id' => UserStatus::ADMIN, 'tag' => [$php]]);
+        $go = ['id' => $this->master['go']->id];
+        $input = $this->userInput(['status_id' => UserStatus::ADMIN, 'tag' => [$php, $go]]);
         $this->assertResponse(200, ['message' => 'Create successfully'], $this->send('POST', '/api/users', [], $input), '非会員は登録できる');
         $user = User::where('email', 'new@example.com')->first();
         $this->assertNotNull($user, '登録した利用者が保存される');
+        $this->assertSame('new-user', $user->name, '指定した名前を保存する');
         $this->assertTrue(Hash::check('new-password', $user->password), 'パスワードはハッシュにして保存する');
         /** status_id は必須だが保存には使われない（#13） */
         $this->assertSame(UserStatus::FREE_USER, (int) $user->status_id, '指定した区分を使わず無料ユーザーで登録する');
-        $this->assertSame([$this->master['php']->id], $this->tagIds($user), '指定したタグを保存する');
+        $this->assertSame([$php['id'], $go['id']], $this->tagIds($user), '指定したタグをすべて保存する');
 
         $member = $this->createMember();
         $duplicated = $this->userInput(['name' => 'member@example.com', 'email' => 'member@example.com']);
