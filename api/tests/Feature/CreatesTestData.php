@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
+use Illuminate\Validation\ValidationException;
 
 /**
  * シーダーは値が乱数で期待値を書けないため、テストで使うデータはここで作る。
@@ -189,9 +190,12 @@ trait CreatesTestData
      */
     private function assertStatusCode(int $status, TestResponse $response, string $message): void
     {
-        $cause = $response->exception
-            ? get_class($response->exception) . ': ' . $response->exception->getMessage()
-            : $response->getContent();
+        $exception = $response->exception;
+        if ($exception instanceof ValidationException) {
+            $cause = 'ValidationException: ' . implode(', ', array_keys($exception->errors()));
+        } else {
+            $cause = $exception ? get_class($exception) . ': ' . $exception->getMessage() : $response->getContent();
+        }
 
         $this->assertSame($status, $response->status(), "{$message}（応答: " . Str::limit($cause, 500) . '）');
     }
