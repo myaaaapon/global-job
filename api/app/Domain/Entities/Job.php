@@ -14,6 +14,9 @@ use Carbon\Carbon;
  * @property int $site_id サイトID
  * @property string $url URL
  * @property string $content コンテンツ
+ * @property string|null $external_id 取得元が付けた求人の ID
+ * @property string|null $raw_payload 取得した求人1件分の JSON
+ * @property Carbon|null $last_seen_at 取得元で最後に確認した日時
  * @property Carbon|null $created_at 作成日時
  * @property Carbon|null $updated_at 更新日時
  *
@@ -27,7 +30,12 @@ class Job extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['site_id', 'url', 'content'];
+    protected $fillable = ['site_id', 'url', 'content', 'external_id', 'raw_payload', 'last_seen_at'];
+
+    /**
+     * @var array<string, string>
+     */
+    protected $casts = ['last_seen_at' => 'datetime'];
 
     /**
      * ページネーションの1ページあたりの件数を定義
