@@ -3,13 +3,14 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
  * GET /api/jobs と GET /api/jobs/{id}。どちらも認証なしで呼べる。
  *
- * 項目の全体は認証ありで確認する。非会員に返す項目を固定するのは
- * current-behavior-12 グループのテストだけにして、#12 で直すとそこだけが失敗するようにする。
+ * 非会員には報酬と求人元 URL を返さない。
  */
 class JobApiTest extends TestCase
 {
@@ -142,44 +143,64 @@ class JobApiTest extends TestCase
         $this->getJson('/api/jobs/999', $this->bearer($this->createMember()))->assertNotFound();
     }
 
-    /**
-     * 現状の挙動を固定した。仕様と違う（非会員は報酬を見られない）。#12 で直す。
-     *
-     * @group current-behavior-12
-     */
-    public function test_current_behavior_guest_receives_price_in_job_list(): void
+    public function test_guest_does_not_receive_price_in_job_list(): void
     {
-        $this->createItem(['php']);
+        $item = $this->createItem(['php']);
 
-        $this->getJson('/api/jobs')->assertOk()->assertJsonPath('data.0.price', '50万円/月');
+        $this->getJson('/api/jobs')
+            ->assertOk()
+            ->assertJsonPath('data', [Arr::except($this->expectedItem($item, ['php']), 'price')]);
     }
 
-    /**
-     * 現状の挙動を固定した。仕様と違う（非会員は報酬と求人元 URL を見られない）。#12 で直す。
-     *
-     * @group current-behavior-12
-     */
-    public function test_current_behavior_guest_receives_price_and_url_in_job_detail(): void
+    public function test_guest_does_not_receive_price_and_url_in_job_detail(): void
     {
         $item = $this->createItem(['php']);
 
         $this->getJson("/api/jobs/{$item->id}")
             ->assertOk()
-            ->assertJsonPath('price', '50万円/月')
-            ->assertJsonPath('url', 'https://example.com/jobs/1');
+            ->assertExactJson(array_merge(Arr::except($this->expectedItem($item, ['php']), 'price'), [
+                'relate' => [],
+            ]));
     }
 
-    /**
-     * 現状の挙動を固定した。仕様と違う（非会員は報酬を見られない）。#12 で直す。
-     *
-     * @group current-behavior-12
-     */
-    public function test_current_behavior_guest_receives_price_in_related_jobs(): void
+    public function test_guest_does_not_receive_price_in_related_jobs(): void
+    {
+        $item = $this->createItem(['php']);
+        $related = $this->createItem(['php']);
+
+        $this->getJson("/api/jobs/{$item->id}")
+            ->assertOk()
+            ->assertJsonPath('relate', [Arr::except($this->expectedItem($related, ['php']), 'price')]);
+    }
+
+    public function test_invalid_token_is_treated_as_guest_and_looked_up_once(): void
     {
         $item = $this->createItem(['php']);
         $this->createItem(['php']);
+        DB::enableQueryLog();
 
-        $this->getJson("/api/jobs/{$item->id}")->assertOk()->assertJsonPath('relate.0.price', '50万円/月');
+        $response = $this->getJson("/api/jobs/{$item->id}", ['Authorization' => 'Bearer invalid'])
+            ->assertOk()
+            ->assertJsonMissing(['price' => '50万円/月'])
+            ->assertJsonMissing(['url' => 'https://example.com/jobs/1']);
+
+        $this->assertCount(1, $response->json('relate'));
+        $this->assertCount(1, array_filter(
+            array_column(DB::getQueryLog(), 'query'),
+            fn ($query) => str_contains($query, 'personal_access_tokens')
+        ));
+    }
+
+    public function test_job_list_keeps_pagination_keys_at_top_level(): void
+    {
+        $this->createItem();
+
+        $response = $this->getJson('/api/jobs')->assertOk();
+
+        $this->assertEqualsCanonicalizing([
+            'current_page', 'data', 'first_page_url', 'from', 'last_page', 'last_page_url',
+            'links', 'next_page_url', 'path', 'per_page', 'prev_page_url', 'to', 'total',
+        ], array_keys($response->json()));
     }
 
     private function assertJobIds(array $expected, string $query): void

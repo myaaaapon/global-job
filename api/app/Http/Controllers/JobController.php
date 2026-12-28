@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Application\Contracts\JobUseCaseInterface as JobUseCase;
-use Illuminate\Http\JsonResponse;
 use App\Http\Requests\GetJobRequest;
+use App\Http\Resources\JobCollection;
+use App\Http\Resources\JobDetailResource;
 
 class JobController extends Controller
 {
@@ -14,9 +15,9 @@ class JobController extends Controller
      * 検索条件に基づいて求人情報を取得する。
      *
      * @param GetJobRequest $request リクエストオブジェクト
-     * @return JsonResponse JSONレスポンス
+     * @return JobCollection 求人一覧のリソース
      */
-    public function index(GetJobRequest $request): JsonResponse
+    public function index(GetJobRequest $request): JobCollection
     {
         $jobs = $this->jobUseCase->getAllJobsBySearch(
             $request->category_id,
@@ -25,18 +26,18 @@ class JobController extends Controller
             $request->input('tag.*.id'),
             $request->limit
         );
-        return response()->json($jobs);
+        return new JobCollection($jobs);
     }
 
     /**
      * 指定されたIDの求人情報を取得する。
      *
      * @param  int  $id
-     * @return JsonResponse JSONレスポンス
+     * @return JobDetailResource 求人詳細のリソース
      */
-    public function show(int $id): JsonResponse
+    public function show(int $id): JobDetailResource
     {
         $job = $this->jobUseCase->getJobById($id);
-        return response()->json($job);
+        return new JobDetailResource($job);
     }
 }
