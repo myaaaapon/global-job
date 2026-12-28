@@ -67,6 +67,20 @@ class UserApiTest extends TestCase
         $this->assertDatabaseCount('users', 1);
     }
 
+    public function test_register_rejects_unknown_or_duplicate_tags(): void
+    {
+        $this->postJson('/api/user', $this->userInput(['tag' => [['id' => 999]]]))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['tag.0.id']);
+
+        $php = ['id' => $this->master['php']->id];
+        $this->postJson('/api/user', $this->userInput(['tag' => [$php, $php]]))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['tag.0.id', 'tag.1.id']);
+
+        $this->assertDatabaseCount('users', 0);
+    }
+
     public function test_guest_can_login_and_use_the_token(): void
     {
         $user = $this->createMember();
@@ -206,6 +220,36 @@ class UserApiTest extends TestCase
             ->assertJsonValidationErrors(['name', 'email']);
 
         $this->assertDatabaseHas('users', ['id' => $user->id, 'email' => 'member@example.com']);
+    }
+
+    public function test_update_requires_password_and_status(): void
+    {
+        $user = $this->createMember();
+
+        $this->putJson('/api/user', ['name' => 'new-user', 'email' => 'new@example.com'], $this->bearer($user))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['password', 'status_id']);
+
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'email' => 'member@example.com']);
+    }
+
+    public function test_update_rejects_unknown_or_duplicate_tags(): void
+    {
+        $user = $this->createMember(['php']);
+        $headers = $this->bearer($user);
+
+        $this->putJson('/api/user', $this->userInput(['tag' => [['id' => 999]]]), $headers)
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['tag.0.id']);
+
+        $go = ['id' => $this->master['go']->id];
+        $this->putJson('/api/user', $this->userInput(['tag' => [$go, $go]]), $headers)
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['tag.0.id', 'tag.1.id']);
+
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'email' => 'member@example.com']);
+        $this->assertDatabaseHas('user_tags', ['user_id' => $user->id, 'tag_id' => $this->master['php']->id]);
+        $this->assertDatabaseCount('user_tags', 1);
     }
 
     public function test_member_can_delete_own_account(): void

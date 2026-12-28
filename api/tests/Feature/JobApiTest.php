@@ -90,6 +90,15 @@ class JobApiTest extends TestCase
             ->assertJsonValidationErrors(['limit', 'category_id', 'country_id', 'remote_id', 'tag.0.id']);
     }
 
+    public function test_job_list_rejects_duplicate_tags(): void
+    {
+        $id = $this->master['php']->id;
+
+        $this->getJson("/api/job?tag[0][id]={$id}&tag[1][id]={$id}")
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['tag.0.id', 'tag.1.id']);
+    }
+
     public function test_member_gets_job_detail(): void
     {
         $item = $this->createItem(['php']);
