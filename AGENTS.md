@@ -6,7 +6,7 @@ AI コーディングエージェントがこのリポジトリで作業する�
 
 1. 着手前に対象の issue を読む。issue がなければ起票してから始める。
 2. 仕様に曖昧な点や矛盾があれば、推測で進めずに質問する。
-3. 1つの Pull Request では1つの issue を扱う。指示されていないリファクタリングはしない。
+3. 1つの Pull Request では原則1つの issue を扱う。指示されていないリファクタリングはしない。
 4. 変更後は [docs/review.md](docs/review.md) の「確認する観点」で自己点検する。
 5. Pull Request は「Pull Request の本文」に従って書く。
 6. レビューの指摘と返答は [docs/review.md](docs/review.md) の「書き方」に従う。
@@ -17,10 +17,14 @@ AI コーディングエージェントがこのリポジトリで作業する�
 ### ブランチ名と Pull Request のタイトル
 
 - ブランチ名は `feature/<issue番号>-<内容>` にする。内容は英小文字とハイフンで書く（例: `feature/8-ai-dev-rules`）。
+- 接頭辞は、迷う余地をなくすため `feature/` に統一する。不具合の修正も、文書だけの変更も同じである。
+- ブランチ名の issue 番号は、代表の1つだけにする。
 - Pull Request のタイトルは `[#<issue番号>] <内容>` にする（例: `[#8] AI を使った開発の規約とレビュー観点を文書化する`）。GitHub はタイトルの `#8` をリンクにしないため、角括弧で番号だと分かる形にする。
-- 複数の issue を閉じる場合は `[#7][#23]` のように並べる。
+- 例外として複数の issue を閉じる場合は、まとめた理由を本文に書き、タイトルは `[#7][#23]` のように並べる。
 - タイトルの番号は `Closes` の代わりにならない。本文にも `Closes #<番号>` を書く。
 - issue のない作業はしない。
+- この命名規則は、新しく作るブランチと Pull Request に適用する。開いている #19、#20、#21 のブランチは改名せず、過去の Pull Request には遡って適用しない。
+- GitHub でブランチを改名すると、そのブランチを base にする Pull Request は追従するが、head にする Pull Request は閉じる。Pull Request を開いているブランチは改名しない。
 
 ## Pull Request の本文
 
@@ -48,7 +52,17 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 `batch/` は単体では動かない。`TranslateJobs.php` は `App\Console\Commands` 名前空間の Artisan コマンドで、`api/` の `App\Domain\Entities` に依存する。現状は実行できない（#14）。エンティティやマイグレーションを変えるときは、`batch/` への影響も確認する。
 
 - 文書を増やさない。新しいファイルを作る前に、既存の文書に追記できないかを考える。
-- 文書の置き場所は、`AGENTS.md`（規約の正本）、`CLAUDE.md`（Claude Code 固有の事項のみ）、`docs/`（それ以外の文書）、`.github/`（GitHub が読むもの）に限る。`README.md` は除く。
+- 置き場所は次の表に限る。`README.md` は対象外である。
+
+| 場所 | 用途 |
+|---|---|
+| `AGENTS.md`（ルート） | 規約の正本。Codex は直接、Claude Code は `CLAUDE.md` 経由で読む |
+| `CLAUDE.md`（ルート） | Claude Code 固有の事項のみ。`AGENTS.md` を読み込む |
+| `docs/` | 詳細な文書。`AGENTS.md` から参照して読ませる |
+| `.github/` | GitHub が読むもの |
+| `.claude/`、`.codex/` | ツール固有の設定のみ。規約や文書は置かない |
+
+`.claude/` と `.codex/` に規約や文書を置かないのは、同じ内容が2か所になり、必ずずれるためである。設定はツールごとに内容が異なるため、重複しない。
 
 ## レイヤーの責務
 
