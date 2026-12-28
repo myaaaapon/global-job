@@ -1,0 +1,251 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Domain\Entities\User;
+use App\Domain\Entities\UserStatus;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Tests\TestCase;
+
+/**
+ * /api/user 配下。登録とログインは認証なしで呼べる。ほかは auth:sanctum が必要である。
+ */
+class UserApiTest extends TestCase
+{
+    use CreatesTestData;
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createMasters();
+    }
+
+    public function test_guest_can_register_as_free_user_with_tags(): void
+    {
+        $this->postJson('/api/user', $this->userInput(['tag' => [['id' => $this->master['php']->id]]]))
+            ->assertOk()
+            ->assertExactJson(['message' => 'Create successfully']);
+
+        $user = User::where('email', 'new@example.com')->firstOrFail();
+        $this->assertTrue(Hash::check('new-password', $user->password));
+        $this->assertDatabaseHas('user_tags', ['user_id' => $user->id, 'tag_id' => $this->master['php']->id]);
+    }
+
+    public function test_member_can_also_call_register(): void
+    {
+        $this->postJson('/api/user', $this->userInput(), $this->bearer($this->createMember()))->assertOk();
+
+        $this->assertDatabaseHas('users', ['email' => 'new@example.com']);
+    }
+
+    /**
+     * status_id は必須だが保存には使われない（#13）。現状の挙動を固定する。
+     */
+    public function test_register_ignores_requested_status(): void
+    {
+        $this->postJson('/api/user', $this->userInput(['status_id' => UserStatus::ADMIN]))->assertOk();
+
+        $this->assertDatabaseHas('users', ['email' => 'new@example.com', 'status_id' => UserStatus::FREE_USER]);
+    }
+
+    public function test_register_validates_input(): void
+    {
+        $this->postJson('/api/user', [])
+            ->assertStatus(422)
+            ->assertJsonPath('message', '入力エラーが発生しました。')
+            ->assertJsonValidationErrors(['name', 'email', 'password', 'status_id']);
+
+        $this->createMember();
+
+        $this->postJson('/api/user', $this->userInput(['name' => 'member@example.com', 'email' => 'member@example.com']))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['name', 'email']);
+
+        $this->assertDatabaseCount('users', 1);
+    }
+
+    public function test_guest_can_login_and_use_the_token(): void
+    {
+        $user = $this->createMember();
+
+        $token = $this->postJson('/api/user/login', ['email' => 'member@example.com', 'password' => 'password'])
+            ->assertOk()
+            ->assertJsonStructure(['token'])
+            ->json('token');
+
+        $this->forgetAuthentication();
+        $this->getJson('/api/user', ['Authorization' => "Bearer {$token}"])
+            ->assertOk()
+            ->assertJsonPath('id', $user->id);
+    }
+
+    public function test_login_revokes_previous_tokens(): void
+    {
+        $user = $this->createMember();
+        $previous = $this->bearer($user);
+
+        $this->postJson('/api/user/login', ['email' => 'member@example.com', 'password' => 'password'], $previous)
+            ->assertOk();
+
+        $this->assertDatabaseCount('personal_access_tokens', 1);
+        $this->forgetAuthentication();
+        $this->getJson('/api/user', $previous)->assertUnauthorized();
+    }
+
+    public function test_login_with_wrong_password_returns_401(): void
+    {
+        $this->createMember();
+
+        $this->postJson('/api/user/login', ['email' => 'member@example.com', 'password' => 'wrong'])
+            ->assertUnauthorized()
+            ->assertExactJson(['User unauthorized']);
+
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
+
+    public function test_login_validates_input(): void
+    {
+        $this->postJson('/api/user/login', [])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['email', 'password']);
+    }
+
+    public function test_guest_cannot_call_protected_endpoints(): void
+    {
+        $user = $this->createMember(['php']);
+        $requests = [
+            ['GET', '/api/user'],
+            ['PUT', '/api/user'],
+            ['DELETE', '/api/user'],
+            ['POST', '/api/user/logout'],
+        ];
+
+        foreach ($requests as [$method, $uri]) {
+            foreach ([[], ['Authorization' => 'Bearer invalid']] as $headers) {
+                $this->json($method, $uri, $this->userInput(), $headers)
+                    ->assertUnauthorized()
+                    ->assertExactJson(['message' => 'Unauthenticated.']);
+            }
+        }
+
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'email' => 'member@example.com', 'deleted_at' => null]);
+        $this->assertDatabaseCount('user_tags', 1);
+    }
+
+    public function test_member_gets_own_profile_with_matching_jobs(): void
+    {
+        $user = $this->createMember(['php']);
+        $match = $this->createItem(['php']);
+        $this->createItem(['go']);
+
+        $this->getJson('/api/user', $this->bearer($user))
+            ->assertOk()
+            ->assertExactJson([
+                'id' => $user->id,
+                'name' => 'member@example.com',
+                'email' => 'member@example.com',
+                'status' => ['id' => UserStatus::FREE_USER, 'name' => '無料ユーザー'],
+                'tag' => [['id' => $this->master['php']->id, 'name' => 'PHP']],
+                'match' => [$this->expectedItem($match, ['php'])],
+            ]);
+    }
+
+    public function test_matching_jobs_are_limited_to_4(): void
+    {
+        $user = $this->createMember(['php']);
+        for ($i = 0; $i < 5; $i++) {
+            $this->createItem(['php']);
+        }
+
+        $this->getJson('/api/user', $this->bearer($user))->assertOk()->assertJsonCount(4, 'match');
+    }
+
+    public function test_member_can_update_profile_and_tags(): void
+    {
+        $user = $this->createMember(['php', 'go']);
+        $input = $this->userInput([
+            'status_id' => UserStatus::ADMIN,
+            'tag' => [['id' => $this->master['go']->id], ['id' => $this->master['react']->id]],
+        ]);
+
+        $this->putJson('/api/user', $input, $this->bearer($user))
+            ->assertOk()
+            ->assertExactJson(['message' => 'Update successfully']);
+
+        $user->refresh();
+        $this->assertSame('new-user', $user->name);
+        $this->assertSame('new@example.com', $user->email);
+        $this->assertTrue(Hash::check('new-password', $user->password));
+        /** status_id は必須だが更新には使われない（#13） */
+        $this->assertSame(UserStatus::FREE_USER, (int) $user->status_id);
+        $this->assertEqualsCanonicalizing(
+            [$this->master['go']->id, $this->master['react']->id],
+            $user->userTags->pluck('tag_id')->map(fn ($id) => (int) $id)->all()
+        );
+    }
+
+    public function test_update_without_tags_removes_all_tags(): void
+    {
+        $user = $this->createMember(['php']);
+
+        $this->putJson('/api/user', $this->userInput(), $this->bearer($user))->assertOk();
+
+        $this->assertDatabaseCount('user_tags', 0);
+    }
+
+    public function test_update_validates_input(): void
+    {
+        $user = $this->createMember();
+        $this->createMember([], 'other@example.com');
+
+        $this->putJson('/api/user', $this->userInput(['name' => 'other@example.com', 'email' => 'other@example.com']), $this->bearer($user))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['name', 'email']);
+
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'email' => 'member@example.com']);
+    }
+
+    public function test_member_can_delete_own_account(): void
+    {
+        $user = $this->createMember(['php']);
+        $headers = $this->bearer($user);
+
+        $this->deleteJson('/api/user', [], $headers)
+            ->assertOk()
+            ->assertExactJson(['message' => 'Delete successfully']);
+
+        $this->assertSoftDeleted('users', ['id' => $user->id]);
+        $this->assertDatabaseCount('user_tags', 0);
+        $this->forgetAuthentication();
+        $this->getJson('/api/user', $headers)->assertUnauthorized();
+    }
+
+    public function test_logout_revokes_all_tokens_of_the_member(): void
+    {
+        $user = $this->createMember();
+        $headers = $this->bearer($user);
+        $this->bearer($user);
+        $this->bearer($this->createMember([], 'other@example.com'));
+
+        $this->postJson('/api/user/logout', [], $headers)
+            ->assertOk()
+            ->assertExactJson(['message' => 'Logout successfully']);
+
+        $this->assertDatabaseCount('personal_access_tokens', 1);
+        $this->forgetAuthentication();
+        $this->getJson('/api/user', $headers)->assertUnauthorized();
+    }
+
+    private function userInput(array $overrides = []): array
+    {
+        return array_merge([
+            'name' => 'new-user',
+            'email' => 'new@example.com',
+            'password' => 'new-password',
+            'status_id' => UserStatus::FREE_USER,
+        ], $overrides);
+    }
+}
