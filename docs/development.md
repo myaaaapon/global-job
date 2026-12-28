@@ -60,3 +60,35 @@ APP_PORT=8001 DB_FORWARD_PORT=3307 docker compose up -d
 export COMPOSE_PROJECT_NAME=global-job-2 APP_PORT=8001 DB_FORWARD_PORT=3307
 docker compose up -d
 ```
+
+## web (フロントエンド)
+
+`web/` は Next.js の画面である。Docker は使わず、手元の Node.js 24 (`web/.nvmrc`) で動かす。まだ API には接続せず、`web/src/lib/mock/` のデータを表示するため、`api/` の起動は不要である。
+
+```sh
+cd web
+npm ci
+npm run dev                      # http://localhost:3000
+```
+
+CI (`.github/workflows/web.yml`) と同じ検査は、次の順で実行する。整形し直すときは `npm run format -- --write` を使う。
+
+```sh
+npm ci
+npm run format -- --check
+npm run lint
+npm run typecheck
+npm run build
+```
+
+### 構成の選定
+
+| 項目 | 選んだもの | 理由と、選ばなかったもの |
+|---|---|---|
+| パッケージマネージャ | npm | Node.js に同梱され、手元と CI に追加の導入が要らない。パッケージが1つなので pnpm や yarn の利点が小さい |
+| ビルド | Next.js 内蔵 (Turbopack) | 単独の Vite 構成にする理由がない |
+| 型 | TypeScript `strict` と `noUncheckedIndexedAccess` | 7 系は typescript-eslint が未対応のため 5.9 を使う |
+| 検査と整形 | ESLint、Stylelint、Prettier | Next.js の推奨ルールをそのまま使える。CSS の色と px の制限は Stylelint の標準ルールで書ける。Biome では Next.js 固有のルールと CSS の制限がそろわない |
+| CSS | CSS Modules とカスタムプロパティ | 画面モックのトークンをそのまま使える。Tailwind はトークンの移し替えが要り、SCSS はカスタムプロパティで足りるため入れない |
+
+ESLint は 9 系に固定している。`eslint-config-next` が含むプラグインが 10 系に対応していないためである。色を書けるのは `web/src/styles/tokens.css` だけで、px は境界線とフォーカス枠にだけ使える。

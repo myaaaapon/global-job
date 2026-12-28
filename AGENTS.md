@@ -47,6 +47,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 |---|---|
 | `api/` | 求人情報を提供する Laravel 8 の API |
 | `batch/` | 未翻訳の求人を翻訳して保存するバッチ |
+| `web/` | 求人の検索と詳細を表示する Next.js の画面。API には未接続 |
 | `docs/` | 開発の進め方に関する文書 |
 
 `batch/` は単体では動かない。`TranslateJobs.php` は `App\Console\Commands` 名前空間の Artisan コマンドで、`api/` の `App\Domain\Entities` に依存する。現状は実行できない（#14）。エンティティやマイグレーションを変えるときは、`batch/` への影響も確認する。

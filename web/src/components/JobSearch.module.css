@@ -1,0 +1,153 @@
+/** 検索バー。パンくずとの間は、他ページの本文上端と同じだけ空ける */
+.searchBar {
+  background: var(--base-surface);
+  border: 1px solid var(--base-line);
+  border-radius: var(--radius-lg);
+  padding: var(--pad);
+  margin-top: var(--sp-6);
+}
+
+.searchRow {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.searchRow > button {
+  flex: 0 0 7rem;
+  padding-block: var(--sp-2);
+}
+
+/** 絞り込み */
+.facet {
+  border-bottom: 1px solid var(--base-line-2);
+  padding: var(--sp-3) var(--pad);
+}
+
+.facet:last-child {
+  border-bottom: 0;
+}
+
+.facet h3 {
+  font-size: var(--fs-sm);
+  margin: 0 0 var(--sp-2);
+  font-weight: 700;
+}
+
+.facet label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-md);
+  color: var(--ink-2);
+  padding-block: var(--sp-1);
+  cursor: pointer;
+}
+
+.facet label:hover {
+  color: var(--main-link);
+}
+
+.facet input {
+  margin: 0;
+  accent-color: var(--main);
+}
+
+.facetCount {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/** 一覧のツールバー */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.count {
+  font-size: var(--fs-md);
+  color: var(--ink-2);
+}
+
+.count b {
+  font-size: var(--fs-2xl);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sort {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.sort select {
+  width: auto;
+  font-size: var(--fs-md);
+  padding: var(--sp-1) var(--sp-8) var(--sp-1) var(--sp-3);
+  background-position:
+    calc(100% - 0.8125rem) 0.8125rem,
+    calc(100% - 0.5rem) 0.8125rem;
+}
+
+/** ページャ */
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-5);
+}
+
+.pager a,
+.pager span {
+  min-width: var(--sp-8);
+  height: var(--sp-8);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-md);
+  border: 1px solid var(--base-line);
+  background: var(--base-surface);
+  border-radius: var(--radius);
+  color: var(--main-link);
+}
+
+.pager a:hover {
+  background: var(--main-tint);
+}
+
+.pager .current {
+  background: var(--main);
+  border-color: var(--main);
+  color: var(--on-dark);
+  font-weight: 700;
+}
+
+.pager .gap {
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+}
+
+/** 狭い画面では入力と検索ボタンを縦に積む */
+@media (width <= 47.5rem) {
+  .searchRow {
+    flex-wrap: wrap;
+  }
+
+  .field,
+  .searchRow > button {
+    flex: 1 1 100%;
+  }
+}

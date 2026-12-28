@@ -1,0 +1,88 @@
+/**
+ * デザイントークン。
+ * 配色はベース : メイン : アクセント ＝ 70 : 25 : 5 を目安にし、
+ * アクセントは押させたいもの（CTA、新着バッジ、保存済み）にだけ使う。
+ * 色を書いてよいのはこのファイルだけで、Stylelint で検査する。
+ */
+:root {
+  /** ベースカラー（面と地） */
+  --base-surface: #ffffff; /** パネルの面 */
+  --base-bg: #f2f4f7; /** ページの地 */
+  --base-sunken: #fafbfc; /** 表の見出しなど一段沈んだ面 */
+  --base-line: #d7dde4; /** 境界線 */
+  --base-line-2: #e9edf1; /** 内側の区切り線 */
+
+  /** メインカラー（紺） */
+  --main: #15345e;
+  --main-dark: #0f2544;
+  --main-deep: #0d1f38; /** ヒーローの下地 */
+  --main-link: #1b4b8f;
+  --main-tint: #eef3f9; /** 紺のごく薄い面 */
+  --main-light: #2f6aa8; /** グラデーションの明るい端。白地で 4.55:1 */
+  --main-on-dark: #c3cfdf; /** 紺の面に置く文字 */
+
+  /** アクセントカラー（翡翠） */
+  --accent: #1f8268; /** 翡翠。白文字で 4.72:1。WCAG AA */
+  --accent-dark: #196b55; /** ホバー。白文字で 6.60:1 */
+  --accent-tint: #eff6f4;
+  --accent-line: #b7d7cf;
+  --accent-text: #1e7d64; /** 淡色の面に乗る文字。4.59:1 */
+  --accent-deep: #0f5a46; /** グラデーションの濃い端。白文字で 8.17:1 */
+
+  /** 文字 */
+  --ink: #1c2126;
+  --ink-2: #4a545f;
+  --ink-3: #68727d; /** 白の上で 4.89:1 */
+
+  /** 余白（4px 刻み） */
+  --sp-1: 0.25rem; /**  4px */
+  --sp-2: 0.5rem; /**  8px */
+  --sp-3: 0.75rem; /** 12px */
+  --sp-4: 1rem; /** 16px */
+  --sp-5: 1.25rem; /** 20px */
+  --sp-6: 1.5rem; /** 24px */
+  --sp-8: 2rem; /** 32px */
+  --sp-10: 2.5rem; /** 40px */
+  --sp-14: 3.5rem; /** 56px */
+
+  /** 文字サイズ */
+  --fs-xs: 0.6875rem; /** 11px */
+  --fs-sm: 0.75rem; /** 12px */
+  --fs-md: 0.8125rem; /** 13px */
+  --fs-lg: 0.875rem; /** 14px 本文 */
+  --fs-xl: 1rem; /** 16px */
+  --fs-2xl: 1.125rem; /** 18px */
+  --fs-3xl: 1.4375rem; /** 23px */
+  --fs-4xl: 1.9375rem; /** 31px */
+
+  /** そのほか */
+  --radius-sm: 0.125rem; /** 2px */
+  --radius: 0.1875rem; /** 3px */
+  --radius-lg: 0.25rem; /** 4px */
+  --gutter: var(--sp-5);
+  --maxw: 73.75rem; /** 1180px */
+  --pad: var(--sp-4); /** パネル内側の余白。全パネル共通 */
+
+  /** モックで直接書かれていた色。値は変えずにトークンにした */
+  --on-dark: #ffffff; /** 濃い面に置く強調の文字 */
+  --main-on-dark-line: #335079; /** 紺の面の境界線 */
+  --line-strong: #a9b7c7; /** 線ボタンの枠 */
+  --line-input: #b9c3cd; /** 入力欄の枠 */
+  --arrow: #6b7682; /** select の矢印 */
+  --focus-ring: #bcd3f0;
+  --photo-bg: #22354f; /** 写真を読み込むまでの地 */
+  --tag-bg: #f1f4f7;
+  --footer-bg: #16263c;
+  --footer-ink: #9fb0c6;
+  --footer-line: #22364f;
+  --footer-ink-2: #7d8fa6;
+  --footer-credit: #8295ad;
+
+  /** 会社ロゴの代わりの頭文字の地。メインカラーの濃淡だけで作る */
+  --logo-1: var(--main);
+  --logo-2: #1f4472;
+  --logo-3: #2b5486;
+  --logo-4: var(--main-dark);
+  --logo-5: #335079;
+  --logo-6: #3b5f82;
+}
