@@ -28,6 +28,8 @@ docker compose exec app php artisan db:seed
 
 `db:seed` は空の DB に一度だけ実行する。入れ直すときは `php artisan migrate:fresh --seed` を使う。
 
+`composer install` が `Install of ... failed` と `Failed to open directory` を出して失敗したことがある (macOS)。その場合は同じコマンドをもう一度実行する。
+
 ## 日常の操作
 
 ```sh
