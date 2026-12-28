@@ -15,7 +15,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        /** 件数の上限（--limit）とあわせて API の利用料を抑える。前の実行が残っていれば飛ばし、異常終了で残ったロックは30分で切れる */
+        $schedule->command('batch:translate')->hourly()->withoutOverlapping(30);
     }
 
     /**
