@@ -12,9 +12,8 @@ jobs:
   api:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: api
+    env:
+      DOCKER: '0'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -26,13 +25,8 @@ jobs:
           tools: composer:2.11.4
           coverage: none
 
-      - run: composer validate
-      - run: composer install --no-interaction --prefer-dist --no-progress
-      - run: cp .env.example .env
-      - run: php artisan key:generate
-      - run: composer analyse
-      - run: php artisan test
+      - run: make check-api
 
-      # 既知の advisory は #24 で扱うため、報告だけにして失敗させない
-      - run: composer audit --locked
+      # 既知の advisory は #63 で扱うため、失敗を表示して続ける
+      - run: make audit
         continue-on-error: true

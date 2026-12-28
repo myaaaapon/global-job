@@ -13,6 +13,43 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 8000) ? 0 : 1);"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    # CI が使う web/.nvmrc と同じ 24 系。package.json の engines (22 以上) を満たす
+    image: node:24-trixie-slim
+    working_dir: /app
+    volumes:
+      - ./web:/app
+      # OS が違うとネイティブの依存が壊れるため、手元と共有しない
+      - web-node-modules:/app/node_modules
+      - web-next:/app/.next
+      - web-npm-cache:/root/.npm
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    command: sh -c "npm ci && exec npm run dev"
+    init: true
+    healthcheck:
+      # 初回は npm ci に時間がかかる
+      test: ["CMD", "node", "-e", "require('net').connect(3000, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 120
+
+  # make check 用。起動中の開発サーバーの node_modules と .next を壊さないように分ける
+  web-check:
+    extends:
+      service: web
+    profiles: [check]
+    volumes:
+      - web-check-node-modules:/app/node_modules
+      - web-check-next:/app/.next
 
   db:
     image: mysql:8.4
@@ -38,3 +75,8 @@ services:
 
 volumes:
   db-data:
+  web-node-modules:
+  web-next:
+  web-npm-cache:
+  web-check-node-modules:
+  web-check-next:
