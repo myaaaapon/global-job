@@ -1,25 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Application\Controllers;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Application\Contracts\JobUseCaseInterface as JobUseCase;
 use Illuminate\Http\JsonResponse;
 use App\Http\Requests\GetJobRequest;
 
 class JobController extends Controller
 {
-    private $jobUseCase;
-
-    /**
-     * JobControllerのコンストラクタ
-     *
-     * @param  JobUseCase  $jobUseCase
-     */
-    public function __construct(JobUseCase $jobUseCase)
-    {
-        $this->jobUseCase = $jobUseCase;
-    }
+    public function __construct(private JobUseCase $jobUseCase) {}
 
     /**
      * 検索条件に基づいて求人情報を取得する。
@@ -27,7 +16,7 @@ class JobController extends Controller
      * @param GetJobRequest $request リクエストオブジェクト
      * @return JsonResponse JSONレスポンス
      */
-    public function getAllJobsBySearch(GetJobRequest $request): JsonResponse
+    public function index(GetJobRequest $request): JsonResponse
     {
         $jobs = $this->jobUseCase->getAllJobsBySearch(
             $request->category_id,
@@ -45,7 +34,7 @@ class JobController extends Controller
      * @param  int  $id
      * @return JsonResponse JSONレスポンス
      */
-    public function getJobById(int $id): JsonResponse
+    public function show(int $id): JsonResponse
     {
         $job = $this->jobUseCase->getJobById($id);
         return response()->json($job);

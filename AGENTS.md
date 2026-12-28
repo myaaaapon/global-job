@@ -75,7 +75,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | `Domain` | エンティティ（`Entities`）とリポジトリのインターフェース（`Repositories`） | どの層にも依存しない |
 | `Infrastructure` | リポジトリの実装（`Repositories`） | `Domain` |
 
-- コントローラは `api/app/Http/Controllers/Application/Controllers/` に置く。
+- コントローラは `api/app/Http/Controllers/` に置く。
 - コントローラはユースケースのインターフェースを呼ぶ。クエリを書かず、リポジトリを直接呼ばない。
 - ユースケースはリポジトリのインターフェースを呼ぶ。HTTP のリクエストとレスポンスを知らない。
 - クエリと永続化は `Infrastructure` に書く。

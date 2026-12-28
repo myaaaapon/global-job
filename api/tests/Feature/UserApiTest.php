@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /**
- * /api/user 配下。登録とログインは認証なしで呼べる。ほかは auth:sanctum が必要である。
+ * /api/users 配下。登録とログインは認証なしで呼べる。ほかは auth:sanctum が必要である。
  */
 class UserApiTest extends TestCase
 {
@@ -25,7 +25,7 @@ class UserApiTest extends TestCase
 
     public function test_guest_can_register_as_free_user_with_tags(): void
     {
-        $this->postJson('/api/user', $this->userInput(['tag' => [['id' => $this->master['php']->id]]]))
+        $this->postJson('/api/users', $this->userInput(['tag' => [['id' => $this->master['php']->id]]]))
             ->assertOk()
             ->assertExactJson(['message' => 'Create successfully']);
 
@@ -36,7 +36,7 @@ class UserApiTest extends TestCase
 
     public function test_member_can_also_call_register(): void
     {
-        $this->postJson('/api/user', $this->userInput(), $this->bearer($this->createMember()))->assertOk();
+        $this->postJson('/api/users', $this->userInput(), $this->bearer($this->createMember()))->assertOk();
 
         $this->assertDatabaseHas('users', ['email' => 'new@example.com']);
     }
@@ -46,21 +46,21 @@ class UserApiTest extends TestCase
      */
     public function test_register_ignores_requested_status(): void
     {
-        $this->postJson('/api/user', $this->userInput(['status_id' => UserStatus::ADMIN]))->assertOk();
+        $this->postJson('/api/users', $this->userInput(['status_id' => UserStatus::ADMIN]))->assertOk();
 
         $this->assertDatabaseHas('users', ['email' => 'new@example.com', 'status_id' => UserStatus::FREE_USER]);
     }
 
     public function test_register_validates_input(): void
     {
-        $this->postJson('/api/user', [])
+        $this->postJson('/api/users', [])
             ->assertStatus(422)
             ->assertJsonPath('message', '入力エラーが発生しました。')
             ->assertJsonValidationErrors(['name', 'email', 'password', 'status_id']);
 
         $this->createMember();
 
-        $this->postJson('/api/user', $this->userInput(['name' => 'member@example.com', 'email' => 'member@example.com']))
+        $this->postJson('/api/users', $this->userInput(['name' => 'member@example.com', 'email' => 'member@example.com']))
             ->assertStatus(422)
             ->assertJsonValidationErrors(['name', 'email']);
 
@@ -69,12 +69,12 @@ class UserApiTest extends TestCase
 
     public function test_register_rejects_unknown_or_duplicate_tags(): void
     {
-        $this->postJson('/api/user', $this->userInput(['tag' => [['id' => 999]]]))
+        $this->postJson('/api/users', $this->userInput(['tag' => [['id' => 999]]]))
             ->assertStatus(422)
             ->assertJsonValidationErrors(['tag.0.id']);
 
         $php = ['id' => $this->master['php']->id];
-        $this->postJson('/api/user', $this->userInput(['tag' => [$php, $php]]))
+        $this->postJson('/api/users', $this->userInput(['tag' => [$php, $php]]))
             ->assertStatus(422)
             ->assertJsonValidationErrors(['tag.0.id', 'tag.1.id']);
 
@@ -85,13 +85,13 @@ class UserApiTest extends TestCase
     {
         $user = $this->createMember();
 
-        $token = $this->postJson('/api/user/login', ['email' => 'member@example.com', 'password' => 'password'])
+        $token = $this->postJson('/api/users/login', ['email' => 'member@example.com', 'password' => 'password'])
             ->assertOk()
             ->assertJsonStructure(['token'])
             ->json('token');
 
         $this->forgetAuthentication();
-        $this->getJson('/api/user', ['Authorization' => "Bearer {$token}"])
+        $this->getJson('/api/users', ['Authorization' => "Bearer {$token}"])
             ->assertOk()
             ->assertJsonPath('id', $user->id);
     }
@@ -101,19 +101,19 @@ class UserApiTest extends TestCase
         $user = $this->createMember();
         $previous = $this->bearer($user);
 
-        $this->postJson('/api/user/login', ['email' => 'member@example.com', 'password' => 'password'], $previous)
+        $this->postJson('/api/users/login', ['email' => 'member@example.com', 'password' => 'password'], $previous)
             ->assertOk();
 
         $this->assertDatabaseCount('personal_access_tokens', 1);
         $this->forgetAuthentication();
-        $this->getJson('/api/user', $previous)->assertUnauthorized();
+        $this->getJson('/api/users', $previous)->assertUnauthorized();
     }
 
     public function test_login_with_wrong_password_returns_401(): void
     {
         $this->createMember();
 
-        $this->postJson('/api/user/login', ['email' => 'member@example.com', 'password' => 'wrong'])
+        $this->postJson('/api/users/login', ['email' => 'member@example.com', 'password' => 'wrong'])
             ->assertUnauthorized()
             ->assertExactJson(['User unauthorized']);
 
@@ -122,7 +122,7 @@ class UserApiTest extends TestCase
 
     public function test_login_validates_input(): void
     {
-        $this->postJson('/api/user/login', [])
+        $this->postJson('/api/users/login', [])
             ->assertStatus(422)
             ->assertJsonValidationErrors(['email', 'password']);
     }
@@ -131,10 +131,10 @@ class UserApiTest extends TestCase
     {
         $user = $this->createMember(['php']);
         $requests = [
-            ['GET', '/api/user'],
-            ['PUT', '/api/user'],
-            ['DELETE', '/api/user'],
-            ['POST', '/api/user/logout'],
+            ['GET', '/api/users'],
+            ['PUT', '/api/users'],
+            ['DELETE', '/api/users'],
+            ['POST', '/api/users/logout'],
         ];
 
         foreach ($requests as [$method, $uri]) {
@@ -155,7 +155,7 @@ class UserApiTest extends TestCase
         $match = $this->createItem(['php']);
         $this->createItem(['go']);
 
-        $this->getJson('/api/user', $this->bearer($user))
+        $this->getJson('/api/users', $this->bearer($user))
             ->assertOk()
             ->assertExactJson([
                 'id' => $user->id,
@@ -174,7 +174,7 @@ class UserApiTest extends TestCase
             $this->createItem(['php']);
         }
 
-        $this->getJson('/api/user', $this->bearer($user))->assertOk()->assertJsonCount(4, 'match');
+        $this->getJson('/api/users', $this->bearer($user))->assertOk()->assertJsonCount(4, 'match');
     }
 
     public function test_member_can_update_profile_and_tags(): void
@@ -185,7 +185,7 @@ class UserApiTest extends TestCase
             'tag' => [['id' => $this->master['go']->id], ['id' => $this->master['react']->id]],
         ]);
 
-        $this->putJson('/api/user', $input, $this->bearer($user))
+        $this->putJson('/api/users', $input, $this->bearer($user))
             ->assertOk()
             ->assertExactJson(['message' => 'Update successfully']);
 
@@ -205,7 +205,7 @@ class UserApiTest extends TestCase
     {
         $user = $this->createMember(['php']);
 
-        $this->putJson('/api/user', $this->userInput(), $this->bearer($user))->assertOk();
+        $this->putJson('/api/users', $this->userInput(), $this->bearer($user))->assertOk();
 
         $this->assertDatabaseCount('user_tags', 0);
     }
@@ -215,7 +215,7 @@ class UserApiTest extends TestCase
         $user = $this->createMember();
         $this->createMember([], 'other@example.com');
 
-        $this->putJson('/api/user', $this->userInput(['name' => 'other@example.com', 'email' => 'other@example.com']), $this->bearer($user))
+        $this->putJson('/api/users', $this->userInput(['name' => 'other@example.com', 'email' => 'other@example.com']), $this->bearer($user))
             ->assertStatus(422)
             ->assertJsonValidationErrors(['name', 'email']);
 
@@ -226,7 +226,7 @@ class UserApiTest extends TestCase
     {
         $user = $this->createMember();
 
-        $this->putJson('/api/user', ['name' => 'new-user', 'email' => 'new@example.com'], $this->bearer($user))
+        $this->putJson('/api/users', ['name' => 'new-user', 'email' => 'new@example.com'], $this->bearer($user))
             ->assertStatus(422)
             ->assertJsonValidationErrors(['password', 'status_id']);
 
@@ -238,12 +238,12 @@ class UserApiTest extends TestCase
         $user = $this->createMember(['php']);
         $headers = $this->bearer($user);
 
-        $this->putJson('/api/user', $this->userInput(['tag' => [['id' => 999]]]), $headers)
+        $this->putJson('/api/users', $this->userInput(['tag' => [['id' => 999]]]), $headers)
             ->assertStatus(422)
             ->assertJsonValidationErrors(['tag.0.id']);
 
         $go = ['id' => $this->master['go']->id];
-        $this->putJson('/api/user', $this->userInput(['tag' => [$go, $go]]), $headers)
+        $this->putJson('/api/users', $this->userInput(['tag' => [$go, $go]]), $headers)
             ->assertStatus(422)
             ->assertJsonValidationErrors(['tag.0.id', 'tag.1.id']);
 
@@ -257,14 +257,14 @@ class UserApiTest extends TestCase
         $user = $this->createMember(['php']);
         $headers = $this->bearer($user);
 
-        $this->deleteJson('/api/user', [], $headers)
+        $this->deleteJson('/api/users', [], $headers)
             ->assertOk()
             ->assertExactJson(['message' => 'Delete successfully']);
 
         $this->assertSoftDeleted('users', ['id' => $user->id]);
         $this->assertDatabaseCount('user_tags', 0);
         $this->forgetAuthentication();
-        $this->getJson('/api/user', $headers)->assertUnauthorized();
+        $this->getJson('/api/users', $headers)->assertUnauthorized();
     }
 
     public function test_logout_revokes_all_tokens_of_the_member(): void
@@ -274,13 +274,13 @@ class UserApiTest extends TestCase
         $this->bearer($user);
         $this->bearer($this->createMember([], 'other@example.com'));
 
-        $this->postJson('/api/user/logout', [], $headers)
+        $this->postJson('/api/users/logout', [], $headers)
             ->assertOk()
             ->assertExactJson(['message' => 'Logout successfully']);
 
         $this->assertDatabaseCount('personal_access_tokens', 1);
         $this->forgetAuthentication();
-        $this->getJson('/api/user', $headers)->assertUnauthorized();
+        $this->getJson('/api/users', $headers)->assertUnauthorized();
     }
 
     private function userInput(array $overrides = []): array
