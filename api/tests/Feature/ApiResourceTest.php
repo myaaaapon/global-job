@@ -28,7 +28,7 @@ class ApiResourceTest extends TestCase
     {
         $checked = 0;
 
-        foreach (Route::getRoutes() as $route) {
+        foreach (Route::getRoutes()->getRoutes() as $route) {
             $action = $route->getActionName();
             if (!str_starts_with($route->uri(), 'api/') || in_array($action, self::WITHOUT_RESOURCE, true)) {
                 continue;

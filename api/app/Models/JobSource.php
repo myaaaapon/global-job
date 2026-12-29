@@ -26,7 +26,7 @@ class JobSource extends Model
     use HasFactory;
 
     /**
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = ['name', 'base_url'];
 

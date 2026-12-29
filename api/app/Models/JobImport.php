@@ -36,7 +36,7 @@ class JobImport extends Model
     /**
      * 翻訳の状態は翻訳バッチだけが書くため、含めない。
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = ['job_source_id', 'external_id', 'url', 'payload', 'language'];
 

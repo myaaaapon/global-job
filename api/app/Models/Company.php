@@ -28,7 +28,7 @@ class Company extends Model
     use HasFactory;
 
     /**
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = ['name', 'country_id'];
 

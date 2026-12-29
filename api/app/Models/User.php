@@ -40,7 +40,7 @@ class User extends Authenticatable
     /**
      * シリアライズ時に非表示にする属性
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $hidden = [
         'password',
@@ -61,7 +61,7 @@ class User extends Authenticatable
     /**
      * フィルアブル属性
      *
-     * @var array<string>
+     * @var list<string>
      */
     protected $fillable = ['name', 'email', 'password', 'status'];
 

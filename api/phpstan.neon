@@ -13,7 +13,7 @@ parameters:
     # 独自ルールのテストが読む、わざと違反を書いたファイル
     excludePaths:
         - tests/Unit/fixtures
-    level: 2
+    level: 3
 
 rules:
     - Tools\PHPStan\RequirePhpDocRule

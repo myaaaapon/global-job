@@ -52,7 +52,7 @@ class JobPosting extends Model
     public const RELATE_DISPLAY_LIMIT = 4;
 
     /**
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = [
         'job_import_id',
