@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Country;
+use Illuminate\Database\Seeder;
 
 class CountrySeeder extends Seeder
 {
@@ -15,26 +15,20 @@ class CountrySeeder extends Seeder
     public function run(): void
     {
         $countries = [
-            '日本',
-            'アメリカ合衆国',
-            'カナダ',
-            'イギリス',
-            'ドイツ',
-            'フランス',
-            '中国',
-            'オーストラリア',
-            'ブラジル',
-            'インド',
+            'JP' => '日本',
+            'US' => 'アメリカ合衆国',
+            'CA' => 'カナダ',
+            'GB' => 'イギリス',
+            'DE' => 'ドイツ',
+            'FR' => 'フランス',
+            'CN' => '中国',
+            'AU' => 'オーストラリア',
+            'BR' => 'ブラジル',
+            'IN' => 'インド',
         ];
 
-        $data = [];
-        foreach ($countries as $country) {
-            $data[] = [
-                'name' => $country,
-            ];
+        foreach ($countries as $code => $name) {
+            Country::factory()->create(['code' => $code, 'name' => $name]);
         }
-
-        // データを一括で挿入
-        Country::insert($data);
     }
 }

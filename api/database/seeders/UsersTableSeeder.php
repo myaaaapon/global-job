@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
+use App\Enums\UserStatus;
 use App\Models\User;
-use App\Models\UserStatus;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Seeder;
 
 class UsersTableSeeder extends Seeder
 {
@@ -17,26 +16,13 @@ class UsersTableSeeder extends Seeder
     public function run(): void
     {
         $users = [
-            [
-                'name' => '山田 太郎',
-                'email' => 'taro@example.com',
-                'password' => Hash::make('password'),
-                'status_id' => UserStatus::FREE_USER,
-            ],
-            [
-                'name' => '佐藤 花子',
-                'email' => 'hanako@example.com',
-                'password' => Hash::make('password'),
-                'status_id' => UserStatus::PAID_USER,
-            ],
-            [
-                'name' => '鈴木 次郎',
-                'email' => 'jiro@example.com',
-                'password' => Hash::make('password'),
-                'status_id' => UserStatus::FREE_USER,
-            ],
+            ['name' => '山田 太郎', 'email' => 'taro@example.com', 'status' => UserStatus::Free],
+            ['name' => '佐藤 花子', 'email' => 'hanako@example.com', 'status' => UserStatus::Paid],
+            ['name' => '鈴木 次郎', 'email' => 'jiro@example.com', 'status' => UserStatus::Free],
         ];
 
-        User::insert($users);
+        foreach ($users as $user) {
+            User::factory()->create($user);
+        }
     }
 }
