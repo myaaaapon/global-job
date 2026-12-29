@@ -28,7 +28,7 @@ Laravel 8 と PHP 8.1 から上げたときの主な変更は次のとおりで�
 
 | 版 | 対応 |
 |---|---|
-| 9 | CORS を framework のミドルウェアにする。ルールのない配列のキーを検証済みの値に残す (`AppServiceProvider`) |
+| 9 | CORS を framework のミドルウェアにする。ルールのない配列のキーが検証済みの値から落ちるため、`tag` の要素は `id` だけを受け付け、ほかのキーは 422 にする |
 | 10 | `personal_access_tokens` に `expires_at` を足す。発行済みのトークンはそのまま使える |
 | 11 | 骨組みを `bootstrap/app.php` の構成にする。`Kernel` と `Handler` はない。テストの SQLite に `utf8mb4_bin` を登録する。テストの指定を docblock から属性 (`#[Test]`、`#[DataProvider]`) にする |
 | 12 | 独自の検査を PHPStan 2 に合わせる |

@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use App\Services\OpenAiTranslator;
 use App\Services\TranslatorInterface;
-use Illuminate\Support\Facades\Validator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,12 +32,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
-
-        /**
-         * 検証済みの値から、ルールのない配列のキーを落とさない。
-         * 落とすと tag の要素に id がない検索で tag の条件ごと消え、0件ではなく全件が返る。
-         */
-        Validator::includeUnvalidatedArrayKeys();
 
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
