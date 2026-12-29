@@ -3,7 +3,6 @@
 namespace App\Actions\User;
 
 use App\Models\User;
-use App\Models\UserTag;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,27 +12,20 @@ use Illuminate\Support\Facades\Hash;
 class UpdateAction
 {
     /**
-     * @param int[] $tagIds
+     * 区分は入力で変更させないため、更新する項目を1つずつ指定する。
+     *
+     * @param array<string, mixed> $input User\UpdateRequest の検証済みの値
      */
-    public function __invoke(string $name, string $email, string $password, array $tagIds): void
+    public function __invoke(array $input): void
     {
         $userId = Auth::id();
         $user = User::findOrFail($userId);
 
-        $user->name = $name;
-        $user->email = $email;
-        $user->password = Hash::make($password);
+        $user->name = $input['name'];
+        $user->email = $input['email'];
+        $user->password = Hash::make($input['password']);
         $user->save();
 
-        $userTagIds = UserTag::where('user_id', $userId)->pluck('tag_id')->toArray();
-        $tagsToAttach = array_diff($tagIds, $userTagIds);
-        $tagsToDetach = array_diff($userTagIds, $tagIds);
-        foreach ($tagsToAttach as $tagId) {
-            UserTag::create([
-                'user_id' => $userId,
-                'tag_id' => $tagId,
-            ]);
-        }
-        UserTag::where('user_id', $userId)->whereIn('tag_id', $tagsToDetach)->delete();
+        $user->tags()->sync(array_column($input['tag'] ?? [], 'id'));
     }
 }

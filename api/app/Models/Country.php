@@ -2,40 +2,37 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
- * 国のEloquentモデル
+ * 国
  *
- * @property int $id 国ID
+ * @property int $id
+ * @property string $code ISO 3166-1 alpha-2
  * @property string $name 国名
- * @property Carbon|null $created_at 作成日時
- * @property Carbon|null $updated_at 更新日時
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  *
- * @property-read HasMany|Company[] $companies 国に関連する会社を含むHasManyリレーション
+ * @property-read Collection|Company[] $companies
  */
 class Country extends Model
 {
     use HasFactory;
 
     /**
-     * フィルアブル属性
-     *
      * @var array<int, string>
      */
-    protected $fillable = ['name'];
+    protected $fillable = ['code', 'name'];
 
     /**
-     * 国に関連する会社を取得します。
-     *
      * @return HasMany
-     * 国に関連する会社を含むHasManyリレーションを返します。
      */
     public function companies(): HasMany
     {
-        return $this->hasMany(Company::class, 'country_id', 'id');
+        return $this->hasMany(Company::class);
     }
 }

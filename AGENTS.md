@@ -101,7 +101,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | 対象 | 形式 | 例 |
 |---|---|---|
 | アクション | `<操作>Action`（モデルごとのディレクトリに置く） | `Job/IndexAction` |
-| FormRequest | 操作と対象と `Request` | `CreateUserRequest` |
+| FormRequest | モデル名のフォルダに置き、コントローラーのメソッド名と `Request` | `User/StoreRequest` |
 | メソッド、変数 | camelCase | `markFailed` |
 | 定数 | 大文字とアンダースコア | `RELATE_DISPLAY_LIMIT` |
 | テーブル、カラム、JSON のキー | snake_case（テーブルは複数形） | `item_tags`、`contract_type` |

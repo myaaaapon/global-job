@@ -3,9 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use App\Enums\UserStatus;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -18,17 +17,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * ユーザーのEloquentモデル
  *
  * @property int $id ユーザーID
- * @property string $name ユーザー名
+ * @property string $name 表示名
  * @property string $email ユーザーのメールアドレス
  * @property string $password ユーザーのパスワード
- * @property int $status_id ユーザーステータスID
+ * @property UserStatus $status 利用者の区分
  * @property Carbon|null $created_at 作成日時
  * @property Carbon|null $updated_at 更新日時
  * @property Carbon|null $deleted_at 削除日時
  *
  * @property-read Collection|PersonalAccessToken[] $tokens ユーザートークンのコレクション
- * @property-read UserStatus $status ユーザーステータス
- * @property-read Collection|UserTag[] $userTags ユーザータグのコレクション
  * @property-read Collection|Tag[] $tags ユーザーに関連するタグのコレクション
  */
 class User extends Authenticatable
@@ -55,49 +52,22 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'deleted_at' => 'datetime',
+        'status' => UserStatus::class,
     ];
-
-    /**
-     * ソフトデリートの対象とするカラム
-     *
-     * @var array
-     */
-    protected $dates = ['deleted_at'];
 
     /**
      * フィルアブル属性
      *
      * @var array<string>
      */
-    protected $fillable = ['name', 'email', 'password', 'status_id'];
+    protected $fillable = ['name', 'email', 'password', 'status'];
 
     /**
-     * ユーザーステータスのリレーション
-     *
-     * @return BelongsTo
+     * @return BelongsToMany
      */
-    public function status(): BelongsTo
+    public function tags(): BelongsToMany
     {
-        return $this->belongsTo(UserStatus::class, 'status_id');
-    }
-
-    /**
-     * ユーザータグのリレーション
-     *
-     * @return HasMany
-     */
-    public function userTags(): HasMany
-    {
-        return $this->hasMany(UserTag::class);
-    }
-
-    /**
-     * ユーザーに関連するタグのリレーション
-     *
-     * @return HasManyThrough
-     */
-    public function tags(): HasManyThrough
-    {
-        return $this->hasManyThrough(Tag::class, UserTag::class, 'user_id', 'id', 'id', 'tag_id');
+        return $this->belongsToMany(Tag::class)->withTimestamps();
     }
 }

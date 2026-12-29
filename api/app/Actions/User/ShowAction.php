@@ -6,8 +6,7 @@ use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use App\Models\Item;
-use App\Models\Job;
+use App\Models\JobPosting;
 
 /**
  * ログイン中のユーザーを、タグが一致する求人とともに返す。
@@ -30,12 +29,10 @@ class ShowAction
         }
 
         /** ユーザーが持つタグのIDの配列を取得 */
-        $userTagIds = $user->userTags->pluck('tag_id')->toArray();
+        $userTagIds = $user->tags->modelKeys();
 
-        /** ユーザーが持つタグIDと一致するItemを取得 */
-        $items = Item::whereHas('itemTags', function ($query) use ($userTagIds) {
-            $query->whereIn('tag_id', $userTagIds);
-        })->take(Job::RELATE_DISPLAY_LIMIT)->get();
+        /** ユーザーが持つタグIDと一致する求人を取得 */
+        $items = JobPosting::whereAnyTag($userTagIds)->take(JobPosting::RELATE_DISPLAY_LIMIT)->get();
 
         return $user->setRelation('match', $items);
     }

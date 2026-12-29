@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Enums\UserStatus;
 use App\Models\User;
-use App\Models\UserStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -16,14 +16,14 @@ use Tests\TestCase;
  */
 class UserControllerTest extends TestCase
 {
-    use CreatesTestData;
+    use InteractsWithApi;
     use RefreshDatabase;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->createMasters();
+        $this->createFixtures();
     }
 
     /** @test */
@@ -73,33 +73,36 @@ class UserControllerTest extends TestCase
     public function store(): void
     {
         $response = $this->send('POST', '/api/users');
-        $this->assertValidationErrors(['name', 'email', 'password', 'status_id'], $response, '登録の必須項目');
+        $this->assertValidationErrors(['name', 'email', 'password', 'status'], $response, '登録の必須項目');
         $this->assertSame('入力エラーが発生しました。', $response->json('message'), '入力エラーのメッセージ');
 
-        $php = ['id' => $this->master['php']->id];
+        $php = ['id' => $this->fixtures['php']->id];
         $this->assertValidationErrors(['tag.0.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [['id' => 999]]])), '存在しないタグで登録できない');
         $this->assertValidationErrors(['tag.0.id', 'tag.1.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [$php, $php]])), '重複したタグで登録できない');
         $this->assertSame(0, DB::table('users')->count(), '入力エラーでは登録しない');
 
-        $go = ['id' => $this->master['go']->id];
-        $input = $this->userInput(['status_id' => UserStatus::ADMIN, 'tag' => [$php, $go]]);
+        $go = ['id' => $this->fixtures['go']->id];
+        $input = $this->userInput(['status' => UserStatus::Admin->value, 'tag' => [$php, $go]]);
         $this->assertResponse(200, ['message' => 'Create successfully'], $this->send('POST', '/api/users', [], $input), '非会員は登録できる');
         $user = User::where('email', 'new@example.com')->first();
         $this->assertNotNull($user, '登録した利用者が保存される');
         $this->assertSame('new-user', $user->name, '指定した名前を保存する');
         $this->assertTrue(Hash::check('new-password', $user->password), 'パスワードはハッシュにして保存する');
-        /** status_id は必須だが保存には使われない（#13） */
-        $this->assertSame(UserStatus::FREE_USER, (int) $user->status_id, '指定した区分を使わず無料ユーザーで登録する');
+        /** status は必須だが保存には使われない（#13） */
+        $this->assertSame(UserStatus::Free, $user->status, '指定した区分を使わず無料ユーザーで登録する');
         $this->assertSame([$php['id'], $go['id']], $this->tagIds($user), '指定したタグをすべて保存する');
 
         $member = $this->createMember();
         $duplicated = $this->userInput(['name' => 'member@example.com', 'email' => 'member@example.com']);
-        $this->assertValidationErrors(['name', 'email'], $this->send('POST', '/api/users', [], $duplicated), '使用中の名前とメールアドレスで登録できない');
+        $this->assertValidationErrors(['email'], $this->send('POST', '/api/users', [], $duplicated), '使用中のメールアドレスで登録できない');
         $this->assertSame(2, DB::table('users')->count(), '重複した入力では登録しない');
 
-        $untagged = $this->userInput(['name' => 'untagged', 'email' => 'untagged@example.com', 'status_id' => UserStatus::ADMIN]);
+        $namesake = $this->userInput(['name' => 'member@example.com', 'email' => 'namesake@example.com']);
+        $this->assertStatusCode(200, $this->send('POST', '/api/users', [], $namesake), '同じ表示名の利用者を登録できる');
+
+        $untagged = $this->userInput(['name' => 'untagged', 'email' => 'untagged@example.com', 'status' => UserStatus::Admin->value]);
         $this->assertStatusCode(200, $this->send('POST', '/api/users', [], $untagged), '非会員はタグなしで登録できる');
-        $this->assertSame(UserStatus::FREE_USER, (int) User::where('email', 'untagged@example.com')->value('status_id'), 'タグなしでも指定した区分を使わない');
+        $this->assertSame(UserStatus::Free, User::where('email', 'untagged@example.com')->first()->status, 'タグなしでも指定した区分を使わない');
 
         $another = $this->userInput(['name' => 'another', 'email' => 'another@example.com']);
         $this->assertStatusCode(200, $this->send('POST', '/api/users', $this->bearer($member), $another), '会員も登録を呼べる');
@@ -115,23 +118,23 @@ class UserControllerTest extends TestCase
         $headers = $this->bearer($user);
         /**
          * 認証が必須のため非会員の応答では確かめられず、JobResource にない項目が落ちることで確かめる。
-         * score は Item の列だが、JobResource は返さない。
+         * job_import_id は JobPosting の列だが、JobResource は返さない。
          */
-        $match = $this->expectedItem($this->createItem(['php'], ['score' => 1]), ['php']);
-        $this->createItem(['go']);
+        $match = $this->expectedPosting($this->createPosting(['php']), ['php']);
+        $this->createPosting(['go']);
         $profile = [
             'id' => $user->id,
             'name' => 'member@example.com',
             'email' => 'member@example.com',
-            'status' => ['id' => UserStatus::FREE_USER, 'name' => '無料ユーザー'],
-            'tag' => [['id' => $this->master['php']->id, 'name' => 'PHP']],
+            'status' => ['id' => UserStatus::Free->value, 'name' => '無料ユーザー'],
+            'tag' => [['id' => $this->fixtures['php']->id, 'name' => 'PHP']],
             'match' => [$match],
         ];
 
         $this->assertResponse(200, ['data' => $profile], $this->send('GET', '/api/users', $headers), '本人の情報と、タグが一致する求人を返す');
 
         for ($i = 0; $i < 4; $i++) {
-            $this->createItem(['php']);
+            $this->createPosting(['php']);
         }
 
         $response = $this->send('GET', '/api/users', $headers);
@@ -147,10 +150,10 @@ class UserControllerTest extends TestCase
         $this->assertGuestIsRejected('PUT', '/api/users', $user);
 
         $headers = $this->bearer($user);
-        $react = ['id' => $this->master['react']->id];
+        $react = ['id' => $this->fixtures['react']->id];
         $invalid = [
-            ['使用中の名前とメールアドレスに変更できない', $this->userInput(['name' => 'other@example.com', 'email' => 'other@example.com']), ['name', 'email']],
-            ['更新にはパスワードと区分が必須', ['name' => 'new-user', 'email' => 'new@example.com'], ['password', 'status_id']],
+            ['使用中のメールアドレスに変更できない', $this->userInput(['name' => 'other@example.com', 'email' => 'other@example.com']), ['email']],
+            ['更新にはパスワードと区分が必須', ['name' => 'new-user', 'email' => 'new@example.com'], ['password', 'status']],
             ['存在しないタグに更新できない', $this->userInput(['tag' => [['id' => 999]]]), ['tag.0.id']],
             ['重複したタグに更新できない', $this->userInput(['tag' => [$react, $react]]), ['tag.0.id', 'tag.1.id']],
         ];
@@ -160,20 +163,20 @@ class UserControllerTest extends TestCase
         }
 
         $this->assertSame('member@example.com', $user->fresh()->email, '入力エラーでは利用者を更新しない');
-        $this->assertEqualsCanonicalizing([$this->master['php']->id, $this->master['go']->id], $this->tagIds($user), '入力エラーではタグを変えない');
+        $this->assertEqualsCanonicalizing([$this->fixtures['php']->id, $this->fixtures['go']->id], $this->tagIds($user), '入力エラーではタグを変えない');
 
         $input = $this->userInput([
-            'status_id' => UserStatus::ADMIN,
-            'tag' => [['id' => $this->master['go']->id], $react],
+            'status' => UserStatus::Admin->value,
+            'tag' => [['id' => $this->fixtures['go']->id], $react],
         ]);
         $this->assertResponse(200, ['message' => 'Update successfully'], $this->send('PUT', '/api/users', $headers, $input), '会員は更新できる');
         $user->refresh();
         $this->assertSame('new-user', $user->name, '名前を更新する');
         $this->assertSame('new@example.com', $user->email, 'メールアドレスを更新する');
         $this->assertTrue(Hash::check('new-password', $user->password), '更新したパスワードはハッシュにして保存する');
-        /** status_id は必須だが更新には使われない（#13） */
-        $this->assertSame(UserStatus::FREE_USER, (int) $user->status_id, '指定した区分に変更しない');
-        $this->assertEqualsCanonicalizing([$this->master['go']->id, $react['id']], $this->tagIds($user), 'タグを指定した内容に置き換える');
+        /** status は必須だが更新には使われない（#13） */
+        $this->assertSame(UserStatus::Free, $user->status, '指定した区分に変更しない');
+        $this->assertEqualsCanonicalizing([$this->fixtures['go']->id, $react['id']], $this->tagIds($user), 'タグを指定した内容に置き換える');
 
         $this->assertStatusCode(200, $this->send('PUT', '/api/users', $headers, $this->userInput()), 'タグを指定せず、自分の名前とメールアドレスのまま更新できる');
         $this->assertSame([], $this->tagIds($user), 'タグを指定しなければすべて外す');
@@ -213,7 +216,7 @@ class UserControllerTest extends TestCase
 
     private function tagIds(User $user): array
     {
-        return DB::table('user_tags')->where('user_id', $user->id)->orderBy('tag_id')->pluck('tag_id')->map(fn ($id) => (int) $id)->all();
+        return DB::table('tag_user')->where('user_id', $user->id)->orderBy('tag_id')->pluck('tag_id')->map(fn ($id) => (int) $id)->all();
     }
 
     private function userInput(array $overrides = []): array
@@ -222,7 +225,7 @@ class UserControllerTest extends TestCase
             'name' => 'new-user',
             'email' => 'new@example.com',
             'password' => 'new-password',
-            'status_id' => UserStatus::FREE_USER,
+            'status' => UserStatus::Free->value,
         ], $overrides);
     }
 }

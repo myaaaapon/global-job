@@ -2,9 +2,8 @@
 
 namespace App\Actions\User;
 
+use App\Enums\UserStatus;
 use App\Models\User;
-use App\Models\UserStatus;
-use App\Models\UserTag;
 use Illuminate\Support\Facades\Hash;
 
 /**
@@ -13,23 +12,19 @@ use Illuminate\Support\Facades\Hash;
 class StoreAction
 {
     /**
-     * @param int[] $tagIds
+     * 区分は入力を使わない。入力の値を使うと、誰でも管理者として登録できる。
+     *
+     * @param array<string, mixed> $input User\StoreRequest の検証済みの値
      */
-    public function __invoke(string $name, string $email, string $password, array $tagIds): void
+    public function __invoke(array $input): void
     {
         $user = User::create([
-            'name' => $name,
-            'email' => $email,
-            'status_id' => UserStatus::FREE_USER,
-            'password' => Hash::make($password),
+            'name' => $input['name'],
+            'email' => $input['email'],
+            'status' => UserStatus::Free,
+            'password' => Hash::make($input['password']),
         ]);
 
-        foreach ($tagIds as $tagId) {
-            $userTag = new UserTag([
-                'user_id' => $user->id,
-                'tag_id' => $tagId,
-            ]);
-            $userTag->save();
-        }
+        $user->tags()->attach(array_column($input['tag'] ?? [], 'id'));
     }
 }

@@ -24,7 +24,7 @@ class DestroyAction
             throw new Exception('User not found', 404);
         }
 
-        $user->userTags()->delete();
+        $user->tags()->detach();
         $user->delete();
     }
 }

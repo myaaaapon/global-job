@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Tag;
+use Illuminate\Database\Seeder;
 
 class TagSeeder extends Seeder
 {
@@ -14,19 +14,8 @@ class TagSeeder extends Seeder
      */
     public function run(): void
     {
-        $tags = [
-            ['name' => 'Nuxt.js'],
-            ['name' => 'js'],
-            ['name' => 'Go'],
-            ['name' => 'React'],
-            ['name' => 'Python'],
-            ['name' => 'Java'],
-            ['name' => 'PHP'],
-            ['name' => 'Ruby'],
-            ['name' => 'C#'],
-            ['name' => 'Swift'],
-        ];
-
-        Tag::insert($tags);
+        foreach (['Nuxt.js', 'js', 'Go', 'React', 'Python', 'Java', 'PHP', 'Ruby', 'C#', 'Swift'] as $name) {
+            Tag::factory()->create(['name' => $name]);
+        }
     }
 }
