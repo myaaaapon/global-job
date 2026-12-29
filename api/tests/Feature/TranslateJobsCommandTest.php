@@ -15,6 +15,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -206,9 +207,7 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(0, Company::count());
     }
 
-    /**
-     * @dataProvider contentErrors
-     */
+    #[DataProvider('contentErrors')]
     public function test_response_caused_by_content_does_not_block_following_rows(int $status, array $body): void
     {
         $rejected = $this->createJobImport('rejected');
@@ -243,9 +242,7 @@ class TranslateJobsCommandTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider serviceErrors
-     */
+    #[DataProvider('serviceErrors')]
     public function test_service_error_fails_without_marking_or_leaking(int $status, array $body): void
     {
         $jobImport = $this->createJobImport();
@@ -281,9 +278,7 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
-    /**
-     * @dataProvider malformedKeys
-     */
+    #[DataProvider('malformedKeys')]
     public function test_malformed_key_fails_without_calling_api_or_leaking(string $key): void
     {
         config(['services.openai.key' => $key]);
@@ -317,9 +312,7 @@ class TranslateJobsCommandTest extends TestCase
         Http::assertSent(fn ($request) => $request->hasHeader('Authorization', 'Bearer dummy-key-for-test'));
     }
 
-    /**
-     * @dataProvider overrideAttempts
-     */
+    #[DataProvider('overrideAttempts')]
     public function test_override_attempt_is_not_sent_and_is_counted(string $content): void
     {
         $attack = $this->createJobImport($content);
@@ -419,9 +412,7 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(['PHP'], $posting->tags->pluck('name')->all());
     }
 
-    /**
-     * @dataProvider unexpectedOutputs
-     */
+    #[DataProvider('unexpectedOutputs')]
     public function test_unexpected_output_is_failed_and_following_rows_continue(array $overrides, string $reason): void
     {
         $hijacked = $this->createJobImport('hijacked');
@@ -474,9 +465,8 @@ class TranslateJobsCommandTest extends TestCase
 
     /**
      * 指示の上書きに似た言い回しや、ドメインに似た技術名を含む正当な内容。
-     *
-     * @dataProvider legitimatePostings
      */
+    #[DataProvider('legitimatePostings')]
     public function test_legitimate_posting_is_translated(string $content): void
     {
         $jobImport = $this->createJobImport($content);
@@ -570,9 +560,8 @@ class TranslateJobsCommandTest extends TestCase
 
     /**
      * 決まった値にない職種とタグは、失敗にせず既定値にして、件数をログに残す。
-     *
-     * @dataProvider unacceptedClassifications
      */
+    #[DataProvider('unacceptedClassifications')]
     public function test_unaccepted_classification_falls_back(array $overrides, array $expectedTags, ?string $warning): void
     {
         foreach (['Go', 'React', 'Python', 'Java', 'Ruby'] as $name) {

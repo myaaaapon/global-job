@@ -11,6 +11,7 @@ use App\Http\Requests\Job\IndexRequest;
 use App\Http\Requests\User\LoginRequest;
 use App\Http\Requests\User\UpdateRequest;
 use App\Models\User;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 use Tests\TestCase;
 
@@ -22,8 +23,8 @@ class ActionInputKeysTest extends TestCase
 {
     /**
      * @param string[] $unused 検証するが、アクションが使わないキー
-     * @dataProvider actions
      */
+    #[DataProvider('actions')]
     public function test_action_reads_the_keys_of_its_request(string $action, string $request, array $unused): void
     {
         $form = new $request();

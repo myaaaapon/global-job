@@ -12,6 +12,7 @@ use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -71,9 +72,7 @@ class SchemaTest extends TestCase
         $this->assertCount(12, $posting->locations);
     }
 
-    /**
-     * @dataProvider indexedColumns
-     */
+    #[DataProvider('indexedColumns')]
     public function test_columns_used_for_lookup_are_indexed(string $table, string $column): void
     {
         $this->assertContains($column, $this->leadingIndexColumns($table));

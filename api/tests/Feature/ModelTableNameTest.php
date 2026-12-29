@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -23,9 +24,7 @@ class ModelTableNameTest extends TestCase
         $this->assertNotEmpty($this->models(), 'モデルが見つからない。移した場合は models() のパスを直す');
     }
 
-    /**
-     * @dataProvider models
-     */
+    #[DataProvider('models')]
     public function test_table_name_follows_convention_and_table_exists(string $model): void
     {
         $table = (new $model())->getTable();

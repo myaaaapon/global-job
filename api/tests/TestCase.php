@@ -29,6 +29,12 @@ abstract class TestCase extends BaseTestCase
             );
         }
 
+        /**
+         * Laravel 11 からは、SQLite でもマイグレーションの照合順序がそのまま SQL に書かれる。
+         * MySQL の utf8mb4_bin はバイト列の比較なので、同じ比較をする照合順序を登録する。
+         */
+        DB::connection()->getPdo()->sqliteCreateCollation('utf8mb4_bin', 'strcmp');
+
         return parent::setUpTraits();
     }
 }

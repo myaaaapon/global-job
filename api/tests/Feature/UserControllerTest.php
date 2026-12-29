@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -26,7 +27,7 @@ class UserControllerTest extends TestCase
         $this->createFixtures();
     }
 
-    /** @test */
+    #[Test]
     public function login(): void
     {
         $this->assertValidationErrors(['email', 'password'], $this->send('POST', '/api/users/login'), 'ログインの必須項目');
@@ -54,7 +55,7 @@ class UserControllerTest extends TestCase
         $this->assertStatusCode(401, $this->send('GET', '/api/users', $issued), '再ログインでログイン以外で発行したトークンも失効する');
     }
 
-    /** @test */
+    #[Test]
     public function logout(): void
     {
         $user = $this->createMember(['php']);
@@ -69,7 +70,7 @@ class UserControllerTest extends TestCase
         $this->assertStatusCode(401, $this->send('GET', '/api/users', $headers), 'ログアウト後のトークンは使えない');
     }
 
-    /** @test */
+    #[Test]
     public function store(): void
     {
         $response = $this->send('POST', '/api/users');
@@ -109,7 +110,7 @@ class UserControllerTest extends TestCase
         $this->assertTrue(User::where('email', 'another@example.com')->exists(), '会員が登録した利用者が保存される');
     }
 
-    /** @test */
+    #[Test]
     public function show(): void
     {
         $user = $this->createMember(['php']);
@@ -142,7 +143,7 @@ class UserControllerTest extends TestCase
         $this->assertCount(4, $response->json('data.match'), '一致する求人は4件まで');
     }
 
-    /** @test */
+    #[Test]
     public function update(): void
     {
         $user = $this->createMember(['php', 'go']);
@@ -182,7 +183,7 @@ class UserControllerTest extends TestCase
         $this->assertSame([], $this->tagIds($user), 'タグを指定しなければすべて外す');
     }
 
-    /** @test */
+    #[Test]
     public function destroy(): void
     {
         $user = $this->createMember(['php']);

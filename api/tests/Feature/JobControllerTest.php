@@ -7,6 +7,7 @@ use App\Enums\RemoteType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -26,7 +27,7 @@ class JobControllerTest extends TestCase
         $this->createFixtures();
     }
 
-    /** @test */
+    #[Test]
     public function index(): void
     {
         $response = $this->send('GET', '/api/jobs');
@@ -95,7 +96,7 @@ class JobControllerTest extends TestCase
         $this->assertValidationErrors(['tag.0.id', 'tag.1.id'], $this->send('GET', "/api/jobs?tag[0][id]={$id}&tag[1][id]={$id}"), '重複したタグを拒否する');
     }
 
-    /** @test */
+    #[Test]
     public function show(): void
     {
         $posting = $this->createPosting(['php']);
