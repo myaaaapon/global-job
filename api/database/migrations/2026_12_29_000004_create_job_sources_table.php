@@ -4,29 +4,26 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateTagsTable extends Migration
+class CreateJobSourcesTable extends Migration
 {
     /**
-     * マイグレーションを実行します。
-     *
      * @return void
      */
     public function up(): void
     {
-        Schema::create('tags', function (Blueprint $table) {
+        Schema::create('job_sources', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->comment('タグ名');
+            $table->string('name')->unique()->comment('取得元の名前');
+            $table->string('base_url')->comment('取得元サイトの起点の URL');
             $table->timestamps();
         });
     }
 
     /**
-     * マイグレーションをロールバックします。
-     *
      * @return void
      */
     public function down(): void
     {
-        Schema::dropIfExists('tags');
+        Schema::dropIfExists('job_sources');
     }
 }

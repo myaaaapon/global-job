@@ -2,38 +2,45 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * 技術などのタグ
+ *
+ * @property int $id
+ * @property string $name タグ名
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ *
+ * @property-read Collection|User[] $users
+ * @property-read Collection|JobPosting[] $jobPostings
+ */
 class Tag extends Model
 {
     use HasFactory;
 
     /**
-     * フィルアブル属性
-     *
      * @var array<int, string>
      */
     protected $fillable = ['name'];
 
     /**
-     * ユーザータグへのリレーション
-     *
-     * @return HasMany
+     * @return BelongsToMany
      */
-    public function userTags(): HasMany
+    public function users(): BelongsToMany
     {
-        return $this->hasMany(UserTag::class);
+        return $this->belongsToMany(User::class)->withTimestamps();
     }
 
     /**
-     * アイテムタグへのリレーション
-     *
-     * @return HasMany
+     * @return BelongsToMany
      */
-    public function itemTags(): HasMany
+    public function jobPostings(): BelongsToMany
     {
-        return $this->hasMany(ItemTag::class);
+        return $this->belongsToMany(JobPosting::class)->withTimestamps();
     }
 }

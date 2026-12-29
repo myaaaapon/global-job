@@ -7,26 +7,20 @@ use Illuminate\Support\Facades\Schema;
 class CreateCompaniesTable extends Migration
 {
     /**
-     * マイグレーションを実行します。
-     *
      * @return void
      */
     public function up(): void
     {
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->comment('会社名');
-            $table->string('address')->comment('住所');
-            $table->unsignedBigInteger('country_id')->comment('国ID');
+            $table->string('name')->unique()->comment('会社名');
+            /** 本社の国が分からない取得元があるため NULL を許す。勤務地は求人が持つ */
+            $table->foreignId('country_id')->nullable()->index()->constrained()->comment('本社の国');
             $table->timestamps();
-
-            $table->foreign('country_id')->references('id')->on('countries');
         });
     }
 
     /**
-     * マイグレーションをロールバックします。
-     *
      * @return void
      */
     public function down(): void

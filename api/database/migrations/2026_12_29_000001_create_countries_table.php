@@ -7,22 +7,19 @@ use Illuminate\Support\Facades\Schema;
 class CreateCountriesTable extends Migration
 {
     /**
-     * マイグレーションを実行します。
-     *
      * @return void
      */
     public function up(): void
     {
         Schema::create('countries', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->comment('国名');
+            $table->char('code', 2)->collation('utf8mb4_bin')->unique()->comment('ISO 3166-1 alpha-2');
+            $table->string('name')->unique()->comment('国名');
             $table->timestamps();
         });
     }
 
     /**
-     * マイグレーションをロールバックします。
-     *
      * @return void
      */
     public function down(): void
