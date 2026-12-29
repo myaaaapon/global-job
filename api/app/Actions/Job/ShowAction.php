@@ -19,10 +19,6 @@ class ShowAction
     public function __invoke(int $id): JobPosting
     {
         $item = JobPosting::with(['company.country', 'tags', 'locations'])->findOrFail($id);
-        if (!$item) {
-            throw new ModelNotFoundException('Job not found');
-        }
-
         $item->setAttribute('url', $item->jobImport->url);
 
         $relatedItems = JobPosting::whereAnyTag($item->tags->modelKeys())

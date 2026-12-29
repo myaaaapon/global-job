@@ -13,7 +13,9 @@ parameters:
     # 独自ルールのテストが読む、わざと違反を書いたファイル
     excludePaths:
         - tests/Unit/fixtures
-    level: 3
+    level: 4
+    # artisan() のように呼ぶたびに結果が変わるメソッドを、前の呼び出しと同じ値とみなさせない
+    rememberPossiblyImpureFunctionValues: false
 
 rules:
     - Tools\PHPStan\RequirePhpDocRule

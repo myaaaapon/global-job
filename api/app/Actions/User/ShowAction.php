@@ -2,7 +2,6 @@
 
 namespace App\Actions\User;
 
-use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
@@ -18,15 +17,11 @@ class ShowAction
      *
      * @return User
      * @throws ModelNotFoundException ユーザーが見つからない場合
-     * @throws Exception
      */
     public function __invoke(): User
     {
         $userId = Auth::id();
         $user = User::findOrFail($userId);
-        if (!$user) {
-            throw new Exception('User not found', 404);
-        }
 
         /** ユーザーが持つタグのIDの配列を取得 */
         $userTagIds = $user->tags->modelKeys();
