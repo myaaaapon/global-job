@@ -51,7 +51,7 @@ class ActionInputKeysTest extends TestCase
         );
     }
 
-    public function actions(): array
+    public static function actions(): array
     {
         return [
             'job index' => [IndexAction::class, IndexRequest::class, []],

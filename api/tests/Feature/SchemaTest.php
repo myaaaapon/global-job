@@ -79,7 +79,7 @@ class SchemaTest extends TestCase
         $this->assertContains($column, $this->leadingIndexColumns($table));
     }
 
-    public function indexedColumns(): array
+    public static function indexedColumns(): array
     {
         $columns = [
             'companies' => ['country_id'],

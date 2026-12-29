@@ -44,7 +44,7 @@ class ModelTableNameTest extends TestCase
      *
      * @return array
      */
-    public function models(): array
+    public static function models(): array
     {
         $models = [];
         foreach (glob(__DIR__ . '/../../app/Models/*.php') as $file) {

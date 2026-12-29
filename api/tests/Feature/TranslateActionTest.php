@@ -126,7 +126,7 @@ class TranslateActionTest extends TestCase
         $this->assertNull($posting->locations->sole()->longitude);
     }
 
-    public function amountsOutOfRange(): array
+    public static function amountsOutOfRange(): array
     {
         return [
             'negative' => ['-1'],
@@ -150,7 +150,7 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
-    public function unreadablePayloads(): array
+    public static function unreadablePayloads(): array
     {
         return [
             'html' => ['<html><body>Job</body></html>'],
@@ -175,7 +175,7 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
-    public function unusableResponses(): array
+    public static function unusableResponses(): array
     {
         return [
             'not json' => [null, 'no_result'],
@@ -261,7 +261,7 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
-    public function unsavableValues(): array
+    public static function unsavableValues(): array
     {
         $url = 'https://example.com/';
         $long = str_repeat('a', 256);
