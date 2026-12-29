@@ -3,7 +3,6 @@
 namespace App\Actions\Job;
 
 use App\Models\JobPosting;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
@@ -19,23 +18,25 @@ class IndexAction
      */
     public function __invoke(array $filters): LengthAwarePaginator
     {
-        return JobPosting::with(['company.country', 'tags', 'locations'])
-            ->when(
-                $filters['category'] ?? null,
-                fn (Builder $query, string $category) => $query->where('category', $category)
-            )
-            ->when(
-                $filters['company_country_code'] ?? null,
-                fn (Builder $query, string $code) => $query->whereCompanyCountry($code)
-            )
-            ->when(
-                $filters['remote_type'] ?? null,
-                fn (Builder $query, string $remoteType) => $query->where('remote_type', $remoteType)
-            )
-            ->when(
-                $filters['tag'] ?? null,
-                fn (Builder $query, array $tags) => $query->whereAnyTag(array_column($tags, 'id'))
-            )
-            ->paginate((int) ($filters['limit'] ?? JobPosting::PAGINATION_LIMIT_10));
+        $query = JobPosting::with(['company.country', 'tags', 'locations']);
+
+        if (!empty($filters['category'])) {
+            $query->where('category', $filters['category']);
+        }
+
+        if (!empty($filters['company_country_code'])) {
+            $query->whereCompanyCountry($filters['company_country_code']);
+        }
+
+        if (!empty($filters['remote_type'])) {
+            $query->where('remote_type', $filters['remote_type']);
+        }
+
+        /** 空の配列は条件なしとする。whereAnyTag に渡すと何も一致しなくなる */
+        if (!empty($filters['tag'])) {
+            $query->whereAnyTag(array_column($filters['tag'], 'id'));
+        }
+
+        return $query->paginate((int) ($filters['limit'] ?? JobPosting::PAGINATION_LIMIT_10));
     }
 }
