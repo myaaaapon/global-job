@@ -64,8 +64,9 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]'>)
         <div className={ui.colsRail}>
           <div>
             <article className={ui.panel}>
-              <div className={styles.cover}>
-                {photo && (
+              {/** 写真があるのは一部の国だけで、ないときに空の帯を出さない */}
+              {photo && (
+                <div className={styles.cover}>
                   <Image
                     src={photo}
                     alt=""
@@ -73,8 +74,8 @@ export default async function JobDetailPage({ params }: PageProps<'/jobs/[id]'>)
                     sizes="(max-width: 57.5rem) 100vw, 52.5rem"
                     preload
                   />
-                )}
-              </div>
+                </div>
+              )}
               <div className={styles.head}>
                 <h1>{job.title}</h1>
                 <div className={styles.org}>
