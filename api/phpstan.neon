@@ -6,9 +6,40 @@ parameters:
     paths:
         - app
         - phpstan
+        # テーブルとカラムの命名の検査は、ここにあるマイグレーションを実行して行う
+        - database/migrations
     # 3 以上はコードを直さないと通らないため、2 にしている
     level: 2
+    # 意図して命名の規約と違う形にするテーブル名か「テーブル名.カラム名」を書く。いまある違反は baseline に入れる
+    namingExcludes: []
+    ignoreErrors:
+        # #71 が追加する unique(site_id, external_id) で解消する。どちらの状態でも通すため、#71 の取り込み後に消す
+        -
+            message: '#^Foreign key jobs\.site_id has no explicit index or unique\.$#'
+            count: 1
+            path: database/migrations/2023_07_24_193159_create_jobs_table.php
+            reportUnmatched: false
+
+parametersSchema:
+    namingExcludes: listOf(string())
 
 rules:
     - Tools\PHPStan\RequirePhpDocRule
     - Tools\PHPStan\CommentStyleRule
+    - Tools\PHPStan\RedundantRelationArgumentRule
+
+services:
+    -
+        class: Tools\PHPStan\SchemaNamingRule
+        arguments:
+            excludes: %namingExcludes%
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Tools\PHPStan\RedundantRelationArgumentCollector
+        tags:
+            - phpstan.collector
+    -
+        class: Tools\PHPStan\NamingTargetCollector
+        tags:
+            - phpstan.collector

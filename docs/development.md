@@ -24,8 +24,36 @@ DB のデータは名前付きボリューム `global-job_db-data` に残る。`
 
 - PHPDoc: 型宣言がないか `array`、`iterable`、`object`、`mixed`、ページネータ、コレクションのプロパティ。同じ条件の引数と戻り値には `@param` と `@return`、本体で `throw` するメソッドには `@throws`
 - コメント: `/** */` 以外の形式、行頭の区切り装飾、PHPDoc の型の波括弧と `\` で始まる名前
+- テーブル: snake_case の複数形。中間テーブルは単数形をアルファベット順に並べた名前
+- カラム: 外部キーは単数形の名詞に `_id` を付け、`index()` か `unique()` を明示する。真偽値は `is_` か `has_`、日時は `_at`。金額に文字列の型を使わない
+- モデル: 日付と小数のカラムの `$casts`。既定値と同じで省略できるリレーションの引数
 
-対象は `api/app` と `api/phpstan` だけである。`tests`、`database`、`routes`、`config` は、導入前からの違反 (Laravel の雛形を含む) が多いため外している。広げる対応は #63 で扱う。
+テーブルとカラムは、`api/database/migrations` をメモリ上の SQLite で実行し、適用後の状態を検査する。開発用の DB には接続しない。直すときは新しいマイグレーションを追加し、`api/phpstan-baseline.neon` から該当の行を消す。消し忘れると `make analyse` が失敗する。意図して規約と違う形にする場合は、`api/phpstan.neon` の `namingExcludes` にテーブル名か `テーブル名.カラム名` を書く。
+
+外部キーとみなすのは、制約があるカラムと、整数型の `_id` で名前に対応する別のテーブルがあるカラム (`users.status_id` は `user_statuses` に対応する)である。MySQL が制約に索引を自動で作る場合でも、明示を求める。中間テーブルとみなすのは、外部キー2つと `id`・日時だけを持ち、名前がその2つに由来するテーブルである。
+
+SQLite で実行できないマイグレーションがあると、そのファイル名を示して失敗し、命名の検査は行われない。MySQL 固有の SQL、`fullText()`、`dropForeign()`、定義していない接続名が該当する。`dropColumn`、`renameColumn`、`renameIndex`、`change` は `doctrine/dbal` がないため実行できない。テストも SQLite でマイグレーションするため、同じ制約がある。
+
+次の形は意図したものでも指摘するため、`namingExcludes` に書く。
+
+- 金額の名前の JSON カラム (SQLite では文字列と区別できない)
+- 外部キー2つだけを持ち、名前がその2つに由来する独立したテーブル (`quantity` などのカラムがない `order_items` など)
+
+次は検出できない。
+
+- テーブル名の末尾以外の単語の複数形と、`user_datas` のような不可算語の誤った複数形
+- 外部キー以外のカラムを持つ中間テーブル、名前が2つの外部キーに由来しない中間テーブル、同じテーブルを2回参照する中間テーブル
+- 制約がなく、整数型でないか、対応するテーブルがない `_id` カラム (uuid、`author_id`、`parent_id` など)
+- 複合索引の2番目以降にしかないカラムの索引不足
+- s で終わらない複数形や3文字以下の語の `_id` (`people_id` など)
+- 金額の名前は、末尾が金額の語 (`price`、`salary`、`fee` など) か、その後に `min`、`max`、`from`、`to` が続く形だけを見る。`price_per_unit`、`cost_per_period`、`monthly_pay`、`price1` は対象外
+- binary 型の金額
+- 後から追加した外部キー制約 (SQLite が保持しない) で、`_id` で終わらないカラム
+- `if (DB::getDriverName() === 'mysql')` のように、SQLite で実行されない分岐の中の変更
+- モデルがないテーブルと、アクセサを持つカラムの `$casts`
+- リレーションの引数は、morph 系、名前付き引数、値が定数でない引数、trait、無名関数、抽象クラス、継承先があるモデル、`$this` 以外の変数での呼び出し、大文字と小文字が違うメソッド名
+
+対象は `api/app`、`api/phpstan`、`api/database/migrations` だけである。`tests`、`database` の残り、`routes`、`config` は、導入前からの違反 (Laravel の雛形を含む) が多いため外している。広げる対応は #63 で扱う。
 
 ## 翻訳バッチ
 
