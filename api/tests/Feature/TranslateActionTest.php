@@ -3,15 +3,15 @@
 namespace Tests\Feature;
 
 use App\Actions\Job\TranslateAction;
+use App\Enums\ContractType;
+use App\Enums\RemoteType;
 use App\Models\Company;
 use App\Models\Country;
-use App\Models\HtmlTag;
-use App\Models\Item;
-use App\Models\Job;
-use App\Models\Language;
-use App\Models\Site;
+use App\Models\FetchedJob;
+use App\Models\JobPosting;
 use App\Services\TranslatorInterface;
 use App\Services\TranslatorUnavailableException;
+use Database\Factories\FetchedJobFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -32,15 +32,6 @@ class TranslateActionTest extends TestCase
         $this->translator = $this->mock(TranslatorInterface::class);
     }
 
-    private function htmlTag(int $number): HtmlTag
-    {
-        $site = Site::firstOrCreate(['name' => 'Example'], ['home_url' => 'https://example.com/']);
-        $job = Job::create(['site_id' => $site->id, 'url' => "https://example.com/{$number}", 'content' => "content{$number}"]);
-        $language = Language::firstOrCreate(['name' => '日本語']);
-
-        return HtmlTag::create(['job_id' => $job->id, 'title' => 'title', 'body' => 'body', 'language_id' => $language->id]);
-    }
-
     private function translate(int $limit): array
     {
         return $this->app->make(TranslateAction::class)($limit);
@@ -48,42 +39,93 @@ class TranslateActionTest extends TestCase
 
     private function response(array $overrides = []): array
     {
-        return array_merge([
-            'title' => '題名',
-            'body' => '本文',
-            'company_name' => 'ABC',
-            'company_country_name' => '日本',
-        ], $overrides);
+        return array_merge(['title' => '題名', 'description' => '本文'], $overrides);
     }
 
-    public function test_values_are_normalized_before_saving(): void
+    public function test_only_title_and_description_are_sent_to_translator(): void
     {
-        $htmlTag = $this->htmlTag(1);
-        $this->translator->shouldReceive('translate')->with('content1')->andReturn($this->response([
-            'title' => str_repeat('あ', 255),
-            'body' => '<script>x</script><p>本文</p>',
-            'price' => 500000,
-            'published_at' => '2023-02-30',
-            'image_url' => 'javascript:alert(1)',
-            'tag' => ['PHP', 'PHP', '', null, 'Go'],
-        ]));
+        FetchedJob::factory()->create();
+        $this->translator->shouldReceive('translate')->once()
+            ->with("Software Engineer\n\nDevelop and maintain web applications.", [])
+            ->andReturn($this->response());
 
-        $this->assertSame(['translated' => 1, 'failed' => 0], $this->translate(5));
+        $this->assertSame(['translated' => 1, 'failed' => 0, 'rejected_categories' => 0, 'rejected_tags' => 0], $this->translate(5));
+    }
 
-        $item = Item::sole();
-        $this->assertSame($htmlTag->id, (int) $item->html_tag_id);
-        $this->assertSame(str_repeat('あ', 255), $item->title);
-        $this->assertSame('x本文', $item->body);
-        $this->assertSame('ABC', $item->company->name);
-        $this->assertSame('日本', $item->company->country->name);
-        $this->assertSame('記載なし', $item->company->address);
-        $this->assertSame('500000', $item->price);
-        $this->assertSame('その他', $item->category->name);
-        $this->assertSame('その他', $item->contractType->name);
-        $this->assertSame('その他', $item->remote->name);
-        $this->assertNull($item->published_at);
-        $this->assertNull($item->image_url);
-        $this->assertSame(['PHP', 'Go'], $item->itemTags->map->tag->pluck('name')->all());
+    public function test_structured_values_are_taken_from_payload(): void
+    {
+        FetchedJob::factory()->create();
+        $this->translator->shouldReceive('translate')->andReturn($this->response());
+
+        $this->translate(5);
+
+        $posting = JobPosting::sole();
+        $this->assertSame('Sample Bureau', $posting->company->name);
+        $this->assertSame('US', $posting->company->country->code);
+        $this->assertSame(ContractType::FullTime, $posting->contract_type);
+        $this->assertSame(RemoteType::Other, $posting->remote_type);
+        $this->assertSame('2023-07-01', $posting->published_on->format('Y-m-d'));
+        $this->assertSame('89508.00', $posting->salary_min);
+        $this->assertSame('116362.00', $posting->salary_max);
+        $this->assertSame('USD', $posting->salary_currency);
+        $this->assertSame('year', $posting->salary_interval);
+        $this->assertSame('USD 89508.0-116362.0 PA', $posting->salary_text);
+
+        $location = $posting->locations->sole();
+        $this->assertSame(['US', 'US-MO', 'Kansas City'], [$location->country_code, $location->subdivision_code, $location->city_name]);
+        $this->assertSame('39.0997000', $location->latitude);
+        $this->assertSame('Kansas City, Missouri', $location->raw_name);
+    }
+
+    public function test_values_that_cannot_be_converted_keep_original_text(): void
+    {
+        FetchedJob::factory()->create(['payload' => FetchedJobFactory::payload([
+            'PositionLocation' => [
+                ['LocationName' => 'Atlantis', 'CountryCode' => 'Atlantis', 'CountrySubDivisionCode' => 'Missouri', 'Latitude' => 0.0, 'Longitude' => 0.0],
+                ['LocationName' => 'Bavaria, Germany', 'CountryCode' => 'Germany', 'CountrySubDivisionCode' => 'Bavaria'],
+            ],
+            'PositionRemuneration' => [['MinimumRange' => '100', 'MaximumRange' => '200', 'RateIntervalCode' => 'PD']],
+            'PublicationStartDate' => '2023-02-30',
+        ])]);
+        $this->translator->shouldReceive('translate')->andReturn($this->response());
+
+        $this->translate(5);
+
+        $posting = JobPosting::sole();
+        $this->assertNull($posting->salary_min);
+        $this->assertNull($posting->salary_max);
+        $this->assertNull($posting->salary_currency);
+        $this->assertNull($posting->salary_interval);
+        $this->assertSame('USD 100-200 PD', $posting->salary_text);
+        $this->assertNull($posting->published_on);
+        $this->assertSame(
+            [[null, null, null, 'Atlantis'], ['DE', null, null, 'Bavaria, Germany']],
+            $posting->locations->map(fn ($l) => [$l->country_code, $l->subdivision_code, $l->latitude, $l->raw_name])->all()
+        );
+    }
+
+    /**
+     * @dataProvider unreadablePayloads
+     */
+    public function test_unreadable_payload_is_marked_without_calling_translator(string $payload): void
+    {
+        $fetchedJob = FetchedJob::factory()->create(['payload' => $payload]);
+        $this->translator->shouldNotReceive('translate');
+
+        $this->assertSame(1, $this->translate(10)['failed']);
+
+        $this->assertNotNull($fetchedJob->fresh()->translation_failed_at);
+        $this->assertSame('unreadable_payload', $fetchedJob->fresh()->translation_failure_reason);
+        $this->assertSame(0, JobPosting::count());
+    }
+
+    public function unreadablePayloads(): array
+    {
+        return [
+            'html' => ['<html><body>Job</body></html>'],
+            'other format' => ['{"title": "Job"}'],
+            'no organization' => [FetchedJobFactory::payload(['OrganizationName' => ''])],
+        ];
     }
 
     /**
@@ -91,45 +133,42 @@ class TranslateActionTest extends TestCase
      */
     public function test_unusable_response_is_marked_as_failed(?array $response, string $reason): void
     {
-        $htmlTag = $this->htmlTag(1);
+        $fetchedJob = FetchedJob::factory()->create();
         $this->translator->shouldReceive('translate')->andReturn($response);
 
-        $this->assertSame(['translated' => 0, 'failed' => 1], $this->translate(10));
+        $this->assertSame(1, $this->translate(10)['failed']);
 
-        $this->assertNotNull($htmlTag->fresh()->translation_failed_at);
-        $this->assertSame($reason, $htmlTag->fresh()->translation_failed_reason);
-        $this->assertSame(0, Item::count());
+        $this->assertSame($reason, $fetchedJob->fresh()->translation_failure_reason);
+        $this->assertSame(0, JobPosting::count());
     }
 
     public function unusableResponses(): array
     {
-        $base = ['title' => '題名', 'body' => '本文', 'company_name' => 'ABC', 'company_country_name' => '日本'];
-
         return [
             'not json' => [null, 'no_result'],
-            'no title' => [array_merge($base, ['title' => null]), 'missing_required'],
-            'no body' => [array_merge($base, ['body' => '']), 'missing_required'],
-            'no company' => [array_merge($base, ['company_name' => ['ABC']]), 'unexpected_shape'],
-            'no country for new company' => [array_merge($base, ['company_country_name' => null]), 'no_country'],
+            'empty' => [[], 'missing_required'],
+            'no title' => [['title' => null, 'description' => '本文'], 'missing_required'],
+            'no description' => [['title' => '題名', 'description' => ''], 'missing_required'],
+            'unknown key' => [['title' => '題名', 'description' => '本文', 'company_name' => 'ABC'], 'unexpected_shape'],
         ];
     }
 
-    public function test_country_is_not_required_for_existing_company(): void
+    public function test_existing_company_is_not_overwritten(): void
     {
-        $this->htmlTag(1);
-        $country = Country::create(['name' => '日本']);
-        Company::create(['name' => 'ABC', 'address' => 'Tokyo', 'country_id' => $country->id]);
-        $this->translator->shouldReceive('translate')->andReturn($this->response(['company_country_name' => null]));
+        $country = Country::factory()->create(['code' => 'JP']);
+        Company::factory()->for($country)->create(['name' => 'Sample Bureau']);
+        FetchedJob::factory()->create();
+        $this->translator->shouldReceive('translate')->andReturn($this->response());
 
-        $this->assertSame(['translated' => 1, 'failed' => 0], $this->translate(10));
+        $this->translate(10);
 
-        $this->assertSame(1, Item::count());
+        $this->assertSame('JP', Company::sole()->country->code);
+        $this->assertSame(1, JobPosting::count());
     }
 
     public function test_service_error_stops_without_marking(): void
     {
-        $this->htmlTag(1);
-        $this->htmlTag(2);
+        FetchedJob::factory()->count(2)->create();
         $this->translator->shouldReceive('translate')->once()->andThrow(new TranslatorUnavailableException('error'));
 
         try {
@@ -139,7 +178,7 @@ class TranslateActionTest extends TestCase
             $this->assertSame('error', $e->getMessage());
         }
 
-        $this->assertSame(0, HtmlTag::whereNotNull('translation_failed_at')->count());
-        $this->assertSame(0, Item::count());
+        $this->assertSame(0, FetchedJob::whereNotNull('translation_failed_at')->count());
+        $this->assertSame(0, JobPosting::count());
     }
 }
