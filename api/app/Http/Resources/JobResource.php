@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * 求人1件分の応答。返す形と、非会員に返さない項目はここで決める。
  *
- * リソースの中身は JobPosting である。url 属性と relate リレーションは詳細にだけ付く。
+ * リソースの中身は JobPosting である。url 属性と relatedJobs（関連求人）は詳細にだけ付く。どちらも列や定義済みのリレーションではなく、ShowAction が計算して付けた値である。
  *
  * @property JobPosting $resource
  */
@@ -17,7 +17,7 @@ class JobResource extends JsonResource
 {
     /**
      * @param Request $request
-     * @return array
+     * @return array<string, mixed>
      */
     public function toArray($request): array
     {
@@ -29,7 +29,7 @@ class JobResource extends JsonResource
             'id' => $item->id,
             'title' => $item->title,
             'description' => $item->description,
-            'published_on' => optional($item->published_on)->format('Y-m-d'),
+            'published_on' => optional($item->published_on)->toIso8601String(),
             'image_url' => $item->image_url,
             'salary' => $this->when($this->isMember($request), fn () => [
                 'min' => $item->salary_min,
@@ -64,7 +64,7 @@ class JobResource extends JsonResource
                 'id' => $item->contract_type->value,
                 'name' => $item->contract_type->label(),
             ],
-            'tag' => $item->tags->map(function ($tag) {
+            'tags' => $item->tags->map(function ($tag) {
                 return [
                     'id' => $tag->id,
                     'name' => $tag->name,
@@ -78,9 +78,9 @@ class JobResource extends JsonResource
                 $item->getAttribute('url') !== null && $this->isMember($request),
                 fn () => $item->getAttribute('url')
             ),
-            'relate' => $this->when(
-                $item->relationLoaded('relate'),
-                fn () => self::collection($item->getRelation('relate'))
+            'related_jobs' => $this->when(
+                $item->relationLoaded('relatedJobs'),
+                fn () => self::collection($item->getRelation('relatedJobs'))
             ),
         ];
     }

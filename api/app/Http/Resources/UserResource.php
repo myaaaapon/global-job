@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * ログイン中のユーザー情報の応答。
  *
- * リソースの中身は User で、match リレーションに一致する求人が入っている。
+ * リソースの中身は User で、matchedJobs はタグが一致する求人である。列や定義済みのリレーションではなく、ShowAction が計算して付けた値である。
  *
  * @property User $resource
  */
@@ -31,13 +31,13 @@ class UserResource extends JsonResource
                 'id' => $user->status->value,
                 'name' => $user->status->label(),
             ],
-            'tag' => $user->tags->map(function ($tag) {
+            'tags' => $user->tags->map(function ($tag) {
                 return [
                     'id' => $tag->id,
                     'name' => $tag->name,
                 ];
             })->all(),
-            'match' => JobResource::collection($user->getRelation('match')),
+            'matched_jobs' => JobResource::collection($user->getRelation('matchedJobs')),
         ];
     }
 }

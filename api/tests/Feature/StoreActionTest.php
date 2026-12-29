@@ -27,7 +27,7 @@ class StoreActionTest extends TestCase
             'email' => 'a@example.com',
             'password' => 'secret',
             'status' => UserStatus::Admin->value,
-            'tag' => array_map(fn (int $id) => ['id' => $id], $tagIds),
+            'tags' => array_map(fn (int $id) => ['id' => $id], $tagIds),
         ]);
 
         $user = User::sole();

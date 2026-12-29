@@ -1,0 +1,22 @@
+.panel {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.form {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.form label {
+  display: grid;
+  gap: var(--sp-1);
+  font-size: var(--fs-md);
+  color: var(--ink-2);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--accent-text);
+}

@@ -28,7 +28,7 @@ Laravel 8 と PHP 8.1 から上げたときの主な変更は次のとおりで�
 
 | 版 | 対応 |
 |---|---|
-| 9 | CORS を framework のミドルウェアにする。ルールのない配列のキーが検証済みの値から落ちるため、`tag` の要素は `id` だけを受け付け、ほかのキーは 422 にする |
+| 9 | CORS を framework のミドルウェアにする。ルールのない配列のキーが検証済みの値から落ちるため、`tags` の要素は `id` だけを受け付け、ほかのキーは 422 にする |
 | 10 | `personal_access_tokens` に `expires_at` を足す。発行済みのトークンはそのまま使える |
 | 11 | 骨組みを `bootstrap/app.php` の構成にする。`Kernel` と `Handler` はない。テストの SQLite に `utf8mb4_bin` を登録する。テストの指定を docblock から属性 (`#[Test]`、`#[DataProvider]`) にする |
 | 12 | 独自の検査を PHPStan 2 に合わせる |
@@ -87,7 +87,9 @@ make up
 
 ## web (フロントエンド)
 
-`web/` は Next.js の画面である。`web` サービスで動き、ファイルを保存すると画面に反映される。まだ API には接続せず、`web/src/lib/mock/` のデータを表示する。
+`web/` は Next.js の画面である。`web` サービスで動き、ファイルを保存すると画面に反映される。求人は API から取得して表示する。お知らせと国の写真は、API がないため `web/src/lib/mock/content.ts` のデータを使う。
+
+API の URL は環境変数 `API_URL` で指定する。画面のサーバーだけが読み、ブラウザは API を直接呼ばない。`web` サービスには `compose.yaml` で `http://app:8000` を指定している。指定がなければ `http://localhost:8000` を使う。コンテナを使わずに動かして URL を変えるときは、`web/.env.example` を `web/.env.local` にコピーして書き換える。
 
 `node_modules` と `.next` は名前付きボリュームに置き、手元と共有しない。依存はコンテナの起動時に `npm ci` で入れるため、`web/package-lock.json` が変わったら `make down` してから `make up` する。
 
@@ -108,4 +110,4 @@ ESLint は 9 系に固定している。`eslint-config-next` が含むプラグ�
 - rem や em の直書き。寸法はトークンにない値 (列の幅など) がある
 - TSX の `style` 属性。Stylelint は CSS だけを読む。いまは使っていない
 
-非会員に返さない値は、`import 'server-only'` を付けたモジュール (`lib/api/jobs.ts`、`lib/mock/jobs.ts`) だけが持つ。クライアント部品と共有する定数と型は `lib/api/filters.ts` に置く。
+非会員に返さない値は、`import 'server-only'` を付けたモジュール (`lib/api/jobs.ts`) だけが取得する。クライアント部品と共有する定数と型は `lib/api/filters.ts` に置く。

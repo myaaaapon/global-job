@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { messages, type Locale, type Messages } from '@/lib/i18n/messages';
-import { CREDITS } from '@/lib/mock/content';
+import { CREDITS } from '@/lib/photos';
 import { PendingLink } from './PendingLink';
 import styles from './SiteFooter.module.css';
 import ui from './ui.module.css';

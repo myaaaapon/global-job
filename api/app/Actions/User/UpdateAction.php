@@ -26,6 +26,6 @@ class UpdateAction
         $user->password = Hash::make($input['password']);
         $user->save();
 
-        $user->tags()->sync(array_column($input['tag'] ?? [], 'id'));
+        $user->tags()->sync(array_column($input['tags'] ?? [], 'id'));
     }
 }

@@ -25,6 +25,6 @@ class StoreAction
             'password' => Hash::make($input['password']),
         ]);
 
-        $user->tags()->attach(array_column($input['tag'] ?? [], 'id'));
+        $user->tags()->attach(array_column($input['tags'] ?? [], 'id'));
     }
 }

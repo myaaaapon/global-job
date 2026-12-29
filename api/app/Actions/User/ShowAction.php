@@ -14,7 +14,8 @@ use App\Models\JobPosting;
 class ShowAction
 {
     /**
-     * match リレーションは応答を組み立てるために付けるもので、保存しない。
+     * matchedJobs は、応答を組み立てるためにここで計算して付ける値で、保存しない。
+     * モデルに定義したリレーションではなく、setRelation で持たせるだけである。
      *
      * @return User
      * @throws ModelNotFoundException ユーザーが見つからない場合
@@ -32,8 +33,8 @@ class ShowAction
         $userTagIds = $user->tags->modelKeys();
 
         /** ユーザーが持つタグIDと一致する求人を取得 */
-        $items = JobPosting::whereAnyTag($userTagIds)->take(JobPosting::RELATE_DISPLAY_LIMIT)->get();
+        $items = JobPosting::whereAnyTag($userTagIds)->take(JobPosting::RELATED_JOBS_DISPLAY_LIMIT)->get();
 
-        return $user->setRelation('match', $items);
+        return $user->setRelation('matchedJobs', $items);
     }
 }
