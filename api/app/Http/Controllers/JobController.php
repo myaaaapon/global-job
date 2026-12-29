@@ -13,9 +13,7 @@ class JobController extends Controller
     /**
      * 検索条件に基づいて求人情報を取得する。
      *
-     * @param IndexRequest $request リクエストオブジェクト
-     * @param IndexAction $action
-     * @return JobCollection 求人一覧のリソース
+     * @return JobCollection 求人の一覧と、求められたときは絞り込みの件数
      */
     public function index(IndexRequest $request, IndexAction $action): JobCollection
     {
@@ -23,11 +21,9 @@ class JobController extends Controller
     }
 
     /**
-     * 指定されたIDの求人情報を取得する。
+     * 指定された ID の求人情報を取得する。
      *
-     * @param  int  $id
-     * @param  ShowAction  $action
-     * @return JobResource 求人詳細のリソース
+     * @return JobResource 求人の詳細と、同じ職種の関連求人
      */
     public function show(int $id, ShowAction $action): JobResource
     {

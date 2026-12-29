@@ -18,7 +18,7 @@ class IndexAction
      * 同じ条件の複数の値はいずれかに一致すればよく、条件どうしはすべてに一致する必要がある。
      * 空の配列は条件なしとする。そのまま絞り込みに渡すと何も一致しなくなる。
      *
-     * @param array<string, mixed> $filters Job\IndexRequest の検証済みの値
+     * @param array<string, mixed> $filters 検証済みの検索条件
      * @return array{jobs: LengthAwarePaginator<int, JobPosting>, facets: array{counts: array<string, array<int|string, int>>, tagNames: array<int, string>}|null} jobs は JobPosting のページ。facets は filters の facets が真でなければ null
      */
     public function __invoke(array $filters): array
@@ -50,7 +50,7 @@ class IndexAction
             $query->whereAnyTag($filters['tags']);
         }
 
-        /** 検証を通らない値は既定の新着順にする。並び順がないまま進むとページ送りが壊れるため */
+        /** 指定がなければ新着順にする。並び順が定まらないと、ページ送りで重複と欠落が起きるため */
         $query->sorted(JobSort::tryFrom($filters['sort'] ?? '') ?? JobSort::New);
 
         return [

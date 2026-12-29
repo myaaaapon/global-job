@@ -23,7 +23,7 @@ class IndexRequest extends FormRequest
     public const KEYWORD_MAX_LENGTH = 100;
 
     /**
-     * ユーザーがこのリクエストを行うことを許可するかどうかを判断します。
+     * 求人の検索は誰でも行える。会員かどうかは並び順の制限にだけ使う。
      *
      * @return bool
      */
@@ -48,7 +48,7 @@ class IndexRequest extends FormRequest
     }
 
     /**
-     * リクエストに適用されるバリデーションルールを取得します。
+     * 指定された条件だけを検証する。未指定の条件は、絞り込みに使わない。
      *
      * @return array<string, list<mixed>>
      */
