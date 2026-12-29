@@ -30,10 +30,10 @@ class StoreRequest extends FormRequest
             'email' => ['required', 'email', 'unique:users'],
             'password' => ['required'],
             'status' => ['required', 'integer', Rule::in(UserStatus::values())],
-            'tag' => ['array'],
-            /** 知らないキーは検証済みの値から黙って落ち、tag の指定がないのと同じになるため、id だけを受け付ける */
-            'tag.*' => ['array:id'],
-            'tag.*.id' => ['required', 'integer', Rule::exists('tags', 'id'), 'distinct'],
+            'tags' => ['array'],
+            /** 知らないキーは検証済みの値から黙って落ち、tags の指定がないのと同じになるため、id だけを受け付ける */
+            'tags.*' => ['array:id'],
+            'tags.*.id' => ['required', 'integer', Rule::exists('tags', 'id'), 'distinct'],
         ];
     }
 
@@ -45,7 +45,7 @@ class StoreRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'tag.*.array' => ':attributeには、id だけを持つ配列を指定してください。',
+            'tags.*.array' => ':attributeには、id だけを持つ配列を指定してください。',
         ];
     }
 }

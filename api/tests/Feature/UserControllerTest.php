@@ -78,14 +78,14 @@ class UserControllerTest extends TestCase
         $this->assertSame('入力エラーが発生しました。', $response->json('message'), '入力エラーのメッセージ');
 
         $php = ['id' => $this->fixtures['php']->id];
-        $this->assertValidationErrors(['tag.0.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [['id' => 999]]])), '存在しないタグで登録できない');
-        $this->assertValidationErrors(['tag.0.id', 'tag.1.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [$php, $php]])), '重複したタグで登録できない');
-        $this->assertValidationErrors(['tag.0', 'tag.0.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [['name' => 'x']]])), 'id 以外のキーのタグで登録できない');
-        $this->assertValidationErrors(['tag.0'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [$php + ['name' => 'x']]])), '知らないキーを含むタグで登録できない');
+        $this->assertValidationErrors(['tags.0.id'], $this->send('POST', '/api/users', [], $this->userInput(['tags' => [['id' => 999]]])), '存在しないタグで登録できない');
+        $this->assertValidationErrors(['tags.0.id', 'tags.1.id'], $this->send('POST', '/api/users', [], $this->userInput(['tags' => [$php, $php]])), '重複したタグで登録できない');
+        $this->assertValidationErrors(['tags.0', 'tags.0.id'], $this->send('POST', '/api/users', [], $this->userInput(['tags' => [['name' => 'x']]])), 'id 以外のキーのタグで登録できない');
+        $this->assertValidationErrors(['tags.0'], $this->send('POST', '/api/users', [], $this->userInput(['tags' => [$php + ['name' => 'x']]])), '知らないキーを含むタグで登録できない');
         $this->assertSame(0, DB::table('users')->count(), '入力エラーでは登録しない');
 
         $go = ['id' => $this->fixtures['go']->id];
-        $input = $this->userInput(['status' => UserStatus::Admin->value, 'tag' => [$php, $go]]);
+        $input = $this->userInput(['status' => UserStatus::Admin->value, 'tags' => [$php, $go]]);
         $this->assertResponse(200, ['message' => 'Create successfully'], $this->send('POST', '/api/users', [], $input), '非会員は登録できる');
         $user = User::where('email', 'new@example.com')->first();
         $this->assertNotNull($user, '登録した利用者が保存される');
@@ -130,8 +130,8 @@ class UserControllerTest extends TestCase
             'name' => 'member@example.com',
             'email' => 'member@example.com',
             'status' => ['id' => UserStatus::Free->value, 'name' => '無料ユーザー'],
-            'tag' => [['id' => $this->fixtures['php']->id, 'name' => 'PHP']],
-            'match' => [$match],
+            'tags' => [['id' => $this->fixtures['php']->id, 'name' => 'PHP']],
+            'matched_jobs' => [$match],
         ];
 
         $this->assertResponse(200, ['data' => $profile], $this->send('GET', '/api/users', $headers), '本人の情報と、タグが一致する求人を返す');
@@ -142,7 +142,7 @@ class UserControllerTest extends TestCase
 
         $response = $this->send('GET', '/api/users', $headers);
         $this->assertStatusCode(200, $response, '一致する求人が5件ある情報を取得できる');
-        $this->assertCount(4, $response->json('data.match'), '一致する求人は4件まで');
+        $this->assertCount(4, $response->json('data.matched_jobs'), '一致する求人は4件まで');
     }
 
     #[Test]
@@ -157,10 +157,10 @@ class UserControllerTest extends TestCase
         $invalid = [
             ['使用中のメールアドレスに変更できない', $this->userInput(['name' => 'other@example.com', 'email' => 'other@example.com']), ['email']],
             ['更新にはパスワードと区分が必須', ['name' => 'new-user', 'email' => 'new@example.com'], ['password', 'status']],
-            ['存在しないタグに更新できない', $this->userInput(['tag' => [['id' => 999]]]), ['tag.0.id']],
-            ['重複したタグに更新できない', $this->userInput(['tag' => [$react, $react]]), ['tag.0.id', 'tag.1.id']],
-            ['id 以外のキーのタグに更新できない', $this->userInput(['tag' => [['name' => 'x']]]), ['tag.0', 'tag.0.id']],
-            ['知らないキーを含むタグに更新できない', $this->userInput(['tag' => [$react + ['name' => 'x']]]), ['tag.0']],
+            ['存在しないタグに更新できない', $this->userInput(['tags' => [['id' => 999]]]), ['tags.0.id']],
+            ['重複したタグに更新できない', $this->userInput(['tags' => [$react, $react]]), ['tags.0.id', 'tags.1.id']],
+            ['id 以外のキーのタグに更新できない', $this->userInput(['tags' => [['name' => 'x']]]), ['tags.0', 'tags.0.id']],
+            ['知らないキーを含むタグに更新できない', $this->userInput(['tags' => [$react + ['name' => 'x']]]), ['tags.0']],
         ];
 
         foreach ($invalid as [$condition, $input, $keys]) {
@@ -172,7 +172,7 @@ class UserControllerTest extends TestCase
 
         $input = $this->userInput([
             'status' => UserStatus::Admin->value,
-            'tag' => [['id' => $this->fixtures['go']->id], $react],
+            'tags' => [['id' => $this->fixtures['go']->id], $react],
         ]);
         $this->assertResponse(200, ['message' => 'Update successfully'], $this->send('PUT', '/api/users', $headers, $input), '会員は更新できる');
         $user->refresh();

@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Actions\Job\IndexAction;
 use App\Actions\Job\ShowAction;
 use App\Http\Requests\Job\IndexRequest;
+use App\Http\Resources\JobCollection;
 use App\Http\Resources\JobResource;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class JobController extends Controller
 {
@@ -15,12 +15,11 @@ class JobController extends Controller
      *
      * @param IndexRequest $request リクエストオブジェクト
      * @param IndexAction $action
-     * @return AnonymousResourceCollection 求人一覧のリソース
+     * @return JobCollection 求人一覧のリソース
      */
-    public function index(IndexRequest $request, IndexAction $action): AnonymousResourceCollection
+    public function index(IndexRequest $request, IndexAction $action): JobCollection
     {
-        $jobs = $action($request->validated());
-        return JobResource::collection($jobs);
+        return new JobCollection($action($request->validated()));
     }
 
     /**

@@ -83,7 +83,7 @@ trait InteractsWithApi
             'id' => $posting->id,
             'title' => $posting->title,
             'description' => $posting->description,
-            'published_on' => '2023-07-01',
+            'published_on' => '2023-07-01T00:00:00+09:00',
             'image_url' => 'https://example.com/image.png',
             'salary' => ['min' => '500000.00', 'max' => '600000.00', 'currency' => 'JPY', 'interval' => 'month', 'raw' => '50万円/月'],
             'company' => [
@@ -101,7 +101,7 @@ trait InteractsWithApi
             ]],
             'category' => ['id' => Category::Backend->value, 'name' => 'バックエンドエンジニア'],
             'contract_type' => ['id' => ContractType::Outsourcing->value, 'name' => '業務委託'],
-            'tag' => array_map(fn ($tag) => [
+            'tags' => array_map(fn ($tag) => [
                 'id' => $this->fixtures[$tag]->id,
                 'name' => $this->fixtures[$tag]->name,
             ], $tags),
