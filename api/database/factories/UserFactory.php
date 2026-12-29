@@ -7,19 +7,22 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
+/**
+ * @extends Factory<User>
+ */
 class UserFactory extends Factory
 {
     /**
      * 生成するモデル。
      *
-     * @var string
+     * @var class-string<User>
      */
     protected $model = User::class;
 
     /**
      * パスワードは password。
      *
-     * @return array
+     * @return array<string, mixed>
      */
     public function definition()
     {
@@ -36,7 +39,7 @@ class UserFactory extends Factory
     /**
      * Indicate that the model's email address should be unverified.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     * @return static
      */
     public function unverified()
     {

@@ -17,12 +17,14 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * API のテストで使う、固定の値を持つデータと、リクエストと応答の検査。
  */
 trait InteractsWithApi
 {
+    /** @var array<string, Company|JobSource|Tag> キーで引く固定のデータ */
     private array $fixtures = [];
 
     private int $sequence = 0;
@@ -46,6 +48,10 @@ trait InteractsWithApi
         ];
     }
 
+    /**
+     * @param list<string> $tags fixtures のキー
+     * @param array<string, mixed> $attributes 上書きする列
+     */
     private function createPosting(array $tags = [], array $attributes = []): JobPosting
     {
         $number = ++$this->sequence;
@@ -76,6 +82,9 @@ trait InteractsWithApi
 
     /**
      * API が返す求人1件分の形。
+     *
+     * @param list<string> $tags fixtures のキー
+     * @return array<string, mixed>
      */
     private function expectedPosting(JobPosting $posting, array $tags): array
     {
@@ -109,6 +118,9 @@ trait InteractsWithApi
         ];
     }
 
+    /**
+     * @param list<string> $tags fixtures のキー
+     */
     private function createMember(array $tags = [], string $email = 'member@example.com'): User
     {
         $user = User::factory()->create(['name' => $email, 'email' => $email]);
@@ -120,6 +132,9 @@ trait InteractsWithApi
         return $user;
     }
 
+    /**
+     * @return array<string, string> 新しく発行したトークンのヘッダー
+     */
     private function bearer(User $user): array
     {
         return ['Authorization' => 'Bearer ' . $user->createToken('test')->plainTextToken];
@@ -139,6 +154,10 @@ trait InteractsWithApi
 
     /**
      * 1つのテストで認証の異なるリクエストを続けて送るため、毎回、前の認証状態を捨ててから送る。
+     *
+     * @param array<string, string> $headers
+     * @param array<string, mixed> $data
+     * @return TestResponse<Response>
      */
     private function send(string $method, string $uri, array $headers = [], array $data = []): TestResponse
     {
@@ -149,6 +168,9 @@ trait InteractsWithApi
 
     /**
      * キーの順序は問わず、型と配列の並びは比べる。
+     *
+     * @param mixed $expected
+     * @param mixed $actual
      */
     private function assertSameJson($expected, $actual, string $message): void
     {
@@ -166,6 +188,8 @@ trait InteractsWithApi
 
     /**
      * 失敗したときに原因が分かるように、例外のメッセージか本文を説明に足す。
+     *
+     * @param TestResponse<Response> $response
      */
     private function assertStatusCode(int $status, TestResponse $response, string $message): void
     {
@@ -181,6 +205,9 @@ trait InteractsWithApi
 
     /**
      * ステータスと本文全体を比べる。
+     *
+     * @param mixed $body 期待する本文の全体
+     * @param TestResponse<Response> $response
      */
     private function assertResponse(int $status, $body, TestResponse $response, string $message): void
     {
@@ -190,6 +217,9 @@ trait InteractsWithApi
 
     /**
      * エラーになる項目は過不足なく比べる。
+     *
+     * @param list<string> $keys
+     * @param TestResponse<Response> $response
      */
     private function assertValidationErrors(array $keys, TestResponse $response, string $message): void
     {

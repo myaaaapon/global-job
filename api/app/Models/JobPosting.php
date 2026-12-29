@@ -6,6 +6,7 @@ use App\Enums\Category;
 use App\Enums\ContractType;
 use App\Enums\RemoteType;
 use Carbon\Carbon;
+use Database\Factories\JobPostingFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -42,6 +43,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class JobPosting extends Model
 {
+    /** @use HasFactory<JobPostingFactory> */
     use HasFactory;
 
     public const PAGINATION_LIMIT_10 = 10;

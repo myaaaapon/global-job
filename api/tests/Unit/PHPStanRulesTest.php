@@ -15,7 +15,7 @@ class PHPStanRulesTest extends TestCase
     public function test_phpstan_reports_violations_of_the_comment_rules(): void
     {
         $process = new Process(
-            [PHP_BINARY, 'vendor/bin/phpstan', 'analyse', '--error-format=json', '--no-progress', '--memory-limit=1G', 'tests/Unit/fixtures/PhpDocViolations.php'],
+            [PHP_BINARY, 'vendor/bin/phpstan', 'analyse', '--error-format=json', '--no-progress', '--memory-limit=1G', '-c', 'tests/Unit/fixtures/phpstan.neon', 'tests/Unit/fixtures/PhpDocViolations.php'],
             dirname(__DIR__, 2)
         );
         $process->run();

@@ -4,12 +4,16 @@ namespace Database\Factories;
 
 use App\Enums\Language;
 use App\Models\JobSource;
+use App\Models\JobImport;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<JobImport>
+ */
 class JobImportFactory extends Factory
 {
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function definition()
     {

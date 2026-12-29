@@ -3,12 +3,16 @@
 namespace Database\Factories;
 
 use App\Models\JobPosting;
+use App\Models\JobPostingLocation;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<JobPostingLocation>
+ */
 class JobPostingLocationFactory extends Factory
 {
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function definition()
     {

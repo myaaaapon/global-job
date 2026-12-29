@@ -2,12 +2,16 @@
 
 namespace Database\Factories;
 
+use App\Models\JobSource;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<JobSource>
+ */
 class JobSourceFactory extends Factory
 {
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function definition()
     {

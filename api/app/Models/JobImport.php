@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Language;
 use Carbon\Carbon;
+use Database\Factories\JobImportFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -29,6 +30,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  */
 class JobImport extends Model
 {
+    /** @use HasFactory<JobImportFactory> */
     use HasFactory;
 
     /**

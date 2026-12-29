@@ -33,11 +33,18 @@ class TranslateActionTest extends TestCase
         $this->translator = $this->mock(TranslatorInterface::class);
     }
 
+    /**
+     * @return array{translated: int, failed: int, rejected_categories: int, rejected_tags: int}
+     */
     private function translate(int $limit): array
     {
         return $this->app->make(TranslateAction::class)($limit);
     }
 
+    /**
+     * @param array<string, mixed> $overrides
+     * @return array<string, mixed> 翻訳サービスの結果
+     */
     private function response(array $overrides = []): array
     {
         return array_merge(['title' => '題名', 'description' => '本文'], $overrides);
@@ -126,6 +133,9 @@ class TranslateActionTest extends TestCase
         $this->assertNull($posting->locations->sole()->longitude);
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public static function amountsOutOfRange(): array
     {
         return [
@@ -148,6 +158,9 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public static function unreadablePayloads(): array
     {
         return [
@@ -159,6 +172,9 @@ class TranslateActionTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<string, mixed>|null $response
+     */
     #[DataProvider('unusableResponses')]
     public function test_unusable_response_is_marked_as_failed(?array $response, string $reason): void
     {
@@ -171,6 +187,9 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
+    /**
+     * @return array<string, array{array<string, mixed>|null, string}>
+     */
     public static function unusableResponses(): array
     {
         return [
@@ -243,6 +262,9 @@ class TranslateActionTest extends TestCase
         $this->assertSame(['Tokyo Japan', 'Tokyo'], [$posting->locations[0]->raw_location, $posting->locations[0]->city_name]);
     }
 
+    /**
+     * @param array<string, mixed> $descriptor
+     */
     #[DataProvider('unsavableValues')]
     public function test_unsavable_payload_value_is_marked_without_calling_translator(array $descriptor, string $reason): void
     {
@@ -255,6 +277,9 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
+    /**
+     * @return array<string, array{array<string, mixed>, string}>
+     */
     public static function unsavableValues(): array
     {
         $url = 'https://example.com/';

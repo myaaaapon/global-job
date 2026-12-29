@@ -7,12 +7,16 @@ use App\Enums\ContractType;
 use App\Enums\RemoteType;
 use App\Models\Company;
 use App\Models\JobImport;
+use App\Models\JobPosting;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<JobPosting>
+ */
 class JobPostingFactory extends Factory
 {
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function definition()
     {

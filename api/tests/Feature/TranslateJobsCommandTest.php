@@ -12,6 +12,8 @@ use Database\Factories\JobImportFactory;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Request;
+use LogicException;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -25,7 +27,11 @@ class TranslateJobsCommandTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** ログに出た内容。context の取りこぼしを防ぐため、message とあわせて文字列にする */
+    /**
+     * ログに出た内容。context の取りこぼしを防ぐため、message とあわせて文字列にする
+     *
+     * @var list<string>
+     */
     private array $logged = [];
 
     /**
@@ -61,6 +67,8 @@ class TranslateJobsCommandTest extends TestCase
 
     /**
      * 区切りと題名を外した、モデルに渡した原文を返す。
+     *
+     * @param Request $request
      */
     private function posting($request): string
     {
@@ -70,11 +78,17 @@ class TranslateJobsCommandTest extends TestCase
         return $matches[2];
     }
 
+    /**
+     * @return array{choices: list<array{message: array{content: string}}>}
+     */
     private static function completion(string $content): array
     {
         return ['choices' => [['message' => ['content' => $content]]]];
     }
 
+    /**
+     * @param array<string, mixed> $overrides
+     */
     private function translation(array $overrides = []): string
     {
         return json_encode(array_merge([
@@ -186,18 +200,21 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(1, JobPosting::count());
     }
 
+    /**
+     * @throws LogicException 書き込みの失敗を再現する
+     */
     public function test_save_is_rolled_back_when_a_write_fails(): void
     {
         $this->createJobImport();
         Http::fake(['*' => Http::response(self::completion($this->translation()))]);
         JobPosting::created(function () {
-            throw new \LogicException('write failed');
+            throw new LogicException('write failed');
         });
 
         try {
             $this->artisan('batch:translate');
             $this->fail('例外が投げられていない');
-        } catch (\LogicException $e) {
+        } catch (LogicException $e) {
             $this->assertSame('write failed', $e->getMessage());
         } finally {
             JobPosting::flushEventListeners();
@@ -207,6 +224,9 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(0, Company::count());
     }
 
+    /**
+     * @param array<string, mixed> $body
+     */
     #[DataProvider('contentErrors')]
     public function test_response_caused_by_content_does_not_block_following_rows(int $status, array $body): void
     {
@@ -227,6 +247,9 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertNothingLeaked(Artisan::output());
     }
 
+    /**
+     * @return array<string, array{int, array<string, mixed>}>
+     */
     public static function contentErrors(): array
     {
         $error = fn (string $code) => [400, ['error' => ['code' => $code, 'message' => 'response-body']]];
@@ -242,6 +265,9 @@ class TranslateJobsCommandTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<string, mixed> $body
+     */
     #[DataProvider('serviceErrors')]
     public function test_service_error_fails_without_marking_or_leaking(int $status, array $body): void
     {
@@ -254,6 +280,9 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
+    /**
+     * @return array<string, array{int, array<string, mixed>}>
+     */
     public static function serviceErrors(): array
     {
         return [
@@ -266,6 +295,9 @@ class TranslateJobsCommandTest extends TestCase
         ];
     }
 
+    /**
+     * @throws ConnectionException 接続の失敗を再現する
+     */
     public function test_connection_error_fails_without_leaking(): void
     {
         $this->createJobImport();
@@ -290,6 +322,9 @@ class TranslateJobsCommandTest extends TestCase
         Http::assertNothingSent();
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public static function malformedKeys(): array
     {
         return [
@@ -330,6 +365,9 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertEquals([$valid->id], JobPosting::pluck('job_import_id')->all());
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public static function overrideAttempts(): array
     {
         return [
@@ -412,6 +450,9 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(['PHP'], $posting->tags->pluck('name')->all());
     }
 
+    /**
+     * @param array<string, mixed> $overrides
+     */
     #[DataProvider('unexpectedOutputs')]
     public function test_unexpected_output_is_failed_and_following_rows_continue(array $overrides, string $reason): void
     {
@@ -429,6 +470,9 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(1, JobPosting::count());
     }
 
+    /**
+     * @return array<string, array{array<string, mixed>, string}>
+     */
     public static function unexpectedOutputs(): array
     {
         $shape = fn (array $overrides) => [$overrides, 'unexpected_shape'];
@@ -482,6 +526,9 @@ class TranslateJobsCommandTest extends TestCase
         $this->assertSame(1, JobPosting::count());
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public static function legitimatePostings(): array
     {
         return [
@@ -560,6 +607,9 @@ class TranslateJobsCommandTest extends TestCase
 
     /**
      * 決まった値にない職種とタグは、失敗にせず既定値にして、件数をログに残す。
+     *
+     * @param array<string, mixed> $overrides
+     * @param list<string> $expectedTags
      */
     #[DataProvider('unacceptedClassifications')]
     public function test_unaccepted_classification_falls_back(array $overrides, array $expectedTags, ?string $warning): void
@@ -583,6 +633,9 @@ class TranslateJobsCommandTest extends TestCase
             : $this->assertStringContainsString($warning, $log);
     }
 
+    /**
+     * @return array<string, array{array<string, mixed>, list<string>, string|null}>
+     */
     public static function unacceptedClassifications(): array
     {
         return [
