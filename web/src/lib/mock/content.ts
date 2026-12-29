@@ -1,49 +1,8 @@
 /**
- * フッターの写真の出典と、お知らせ。お知らせの API はまだないためモックのみ。
- * 写真は Unsplash の無料ライセンス。
+ * お知らせ。API がまだないため、ここに仮の値を置いている。
  */
 
 import type { Localized } from '@/lib/i18n/messages';
-
-export const CREDITS: [name: string, url: string][] = [
-  [
-    'Luca Bravo',
-    'https://unsplash.com/photos/panoramic-photography-of-brooklyn-bridge-_QdFx92MO2U',
-  ],
-  ['Claudio Schwarz', 'https://unsplash.com/photos/fernsehturmbberlin-pN684G33h_M'],
-  [
-    'Marcin Skalij',
-    'https://unsplash.com/photos/gray-buildings-near-body-of-water-in-aerial-photo-AhmLdXl_azU',
-  ],
-  [
-    'Benjamin Davies',
-    'https://unsplash.com/photos/aerial-photography-of-london-skyline-during-daytime-Oja2ty_9ZLM',
-  ],
-  [
-    'Caleb',
-    'https://unsplash.com/photos/sydney-opera-house-near-body-of-water-during-daytime-JmuyB_LibRo',
-  ],
-  [
-    'Nguyen Dang Hoang Nhu',
-    'https://unsplash.com/photos/brown-concrete-building-near-river-during-daytime-6tcJQYz--jU',
-  ],
-  [
-    'zablanca_clicks',
-    'https://unsplash.com/photos/a-large-building-with-a-lot-of-people-around-it-ZB9Mad3xL8Q',
-  ],
-  ['nrd', 'https://unsplash.com/photos/an-empty-office-with-a-long-table-and-chairs-DeDWCcLUHSs'],
-  [
-    'Cherrydeck',
-    'https://unsplash.com/photos/people-sitting-on-chair-in-front-of-laptop-computers-rMILC1PIwM0',
-  ],
-  [
-    'Chris Montgomery',
-    'https://unsplash.com/photos/macbook-pro-displaying-group-of-people-smgTvepind4',
-  ],
-  ['CHUTTERSNAP', 'https://unsplash.com/photos/gate-closing-signage-mytSmcgVHRE'],
-  ['Cullen Cedric', 'https://unsplash.com/photos/text-GHXNJWmNAeI'],
-  ['Ilya Pavlov', 'https://unsplash.com/photos/monitor-showing-java-programming-OqtafYT5kTw'],
-];
 
 export const NEWS: { d: string; img: string; t: Localized }[] = [
   {
