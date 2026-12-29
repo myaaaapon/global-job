@@ -2,17 +2,15 @@
 
 namespace App\Actions\Job;
 
-use App\Models\Category;
+use App\Enums\Category;
 use App\Models\Company;
-use App\Models\ContractType;
 use App\Models\Country;
-use App\Models\HtmlTag;
-use App\Models\Item;
-use App\Models\ItemTag;
-use App\Models\Remote;
+use App\Models\FetchedJob;
+use App\Models\JobPosting;
 use App\Models\Tag;
 use App\Services\TranslatorInterface;
 use App\Services\TranslatorUnavailableException;
+use App\Services\UsaJobsPayloadParser;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -27,31 +25,24 @@ class TranslateAction
     private const MAX_STRING_LENGTH = 255;
 
     /**
-     * 区分、国、タグ、金額の表記として想定する文字数
+     * 訳した仕事内容の上限バイト数。想定を超える大きさは保存しない
      */
-    private const MAX_NAME_LENGTH = 100;
-
-    private const MAX_TAGS = 30;
+    private const MAX_DESCRIPTION_BYTES = 65535;
 
     /**
-     * MySQL の text 型のカラムに入るバイト数
+     * 翻訳結果の tag の上限。超える応答は、指示を上書きされた可能性があるため全体を保存しない
      */
-    private const MAX_TEXT_BYTES = 65535;
+    private const MAX_TAGS_IN_RESPONSE = 30;
 
     /**
-     * NOT NULL のカラムに入れる、原文に記載がない場合の値
+     * 1つの求人に付けるタグの上限
      */
-    private const NOT_STATED = '記載なし';
-
-    private const OTHER = 'その他';
+    private const MAX_TAGS = 5;
 
     /**
      * 翻訳結果に含まれてよいキー
      */
-    private const RESPONSE_KEYS = [
-        'title', 'body', 'company_name', 'company_country_name', 'company_address', 'price',
-        'category_name', 'contract_type_name', 'remote_name', 'published_at', 'image_url', 'tag',
-    ];
+    private const RESPONSE_KEYS = ['title', 'description', 'category_name', 'tag'];
 
     /**
      * 画面に現れずに文章の意味や並びを変えられる文字。
@@ -92,50 +83,75 @@ class TranslateAction
      */
     private $translator;
 
-    public function __construct(TranslatorInterface $translator)
+    /**
+     * @var UsaJobsPayloadParser
+     */
+    private $parser;
+
+    public function __construct(TranslatorInterface $translator, UsaJobsPayloadParser $parser)
     {
         $this->translator = $translator;
+        $this->parser = $parser;
     }
 
     /**
-     * 保存できない翻訳結果は、失敗として記録する。
+     * 会社名、勤務地、報酬などの答えが決まる値は、応答から取り出す。
+     * 翻訳サービスには題名と仕事内容だけを渡し、翻訳、職種の判定、タグ付けを任せる。
+     * 読み取れない応答と、保存できない翻訳結果は、失敗として記録する。
      *
      * @param int $limit 1回に翻訳する件数の上限
-     * @return array{translated: int, failed: int}
+     * @return array{translated: int, failed: int, rejected_categories: int, rejected_tags: int}
      * @throws TranslatorUnavailableException 翻訳サービスを呼び出せない場合。それまでに保存した分は残る
      */
     public function __invoke(int $limit): array
     {
-        $result = ['translated' => 0, 'failed' => 0];
+        $result = ['translated' => 0, 'failed' => 0, 'rejected_categories' => 0, 'rejected_tags' => 0];
+        /** 表記の揺れでタグが増えないように、登録済みのタグだけを使う */
+        $tags = Tag::orderBy('id')->pluck('name', 'id')->all();
 
-        foreach ($this->untranslated($limit) as $htmlTag) {
-            $content = mb_scrub((string) $htmlTag->job->content, 'UTF-8');
+        foreach ($this->untranslated($limit) as $fetchedJob) {
+            $source = $this->read($fetchedJob->payload);
+            if ($source === null) {
+                $this->markFailed($fetchedJob->id, 'unreadable_payload');
+                $result['failed']++;
+                continue;
+            }
+
+            $content = "{$source['title']}\n\n{$source['description']}";
             $visible = $this->removeInvisible($content);
 
             /** 指示の上書きを試みる原文は、モデルに送らない */
             if ($this->attemptsOverride($content)) {
-                $this->recordSuspiciousInput($htmlTag->id, 'instruction_override');
-                $this->markFailed($htmlTag->id, 'instruction_override');
+                $this->recordSuspiciousInput($fetchedJob->id, 'instruction_override');
+                $this->markFailed($fetchedJob->id, 'instruction_override');
                 $result['failed']++;
                 continue;
             }
 
             /** 不可視の文字は通常のページにも混ざるため、記録して取り除いたうえで翻訳する */
             if ($visible !== $content) {
-                $this->recordSuspiciousInput($htmlTag->id, 'invisible_characters');
+                $this->recordSuspiciousInput($fetchedJob->id, 'invisible_characters');
             }
 
-            $response = $this->translator->translate($visible);
+            $response = $this->translator->translate($visible, array_values($tags));
             $reason = 'no_result';
             $translation = $response === null ? null : $this->normalize($response, $reason);
 
             if ($translation === null) {
-                $this->markFailed($htmlTag->id, $reason);
+                $this->markFailed($fetchedJob->id, $reason);
                 $result['failed']++;
                 continue;
             }
 
-            $this->save($htmlTag->id, $translation);
+            $category = $this->category($translation['category_name']);
+            if ($category === null && $translation['category_name'] !== null) {
+                $result['rejected_categories']++;
+            }
+
+            $tagIds = $this->tagIds($translation['tags'], $tags);
+            $result['rejected_tags'] += count($translation['tags']) - count($tagIds);
+
+            $this->save($fetchedJob->id, $source, $translation, $category ?? Category::Other, $tagIds);
             $result['translated']++;
         }
 
@@ -143,15 +159,14 @@ class TranslateAction
     }
 
     /**
-     * アイテムがなく、翻訳の失敗も記録されていない HTML タグを、求人とあわせて古い順に取得する。
+     * 求人がなく、翻訳の失敗も記録されていない取得結果を、古い順に取得する。
      *
      * @param int $limit 取得する件数の上限
-     * @return Collection HtmlTag の一覧
+     * @return Collection FetchedJob の一覧
      */
     private function untranslated(int $limit): Collection
     {
-        return HtmlTag::with('job')
-            ->whereDoesntHave('item')
+        return FetchedJob::whereDoesntHave('jobPosting')
             ->whereNull('translation_failed_at')
             ->orderBy('id')
             ->limit($limit)
@@ -159,95 +174,151 @@ class TranslateAction
     }
 
     /**
-     * 翻訳結果を1つのトランザクションで保存する。対象にアイテムがすでにある場合は何もしない。
+     * 応答から値を取り出し、翻訳しない値はカラムに入る形へ整える。
      *
-     * @param int $htmlTagId
+     * @param string $payload 取得した生の応答
+     * @return array|null 会社名などの必須の値を読み取れない場合は null
+     */
+    private function read(string $payload): ?array
+    {
+        $source = $this->parser->parse(mb_scrub($payload, 'UTF-8'));
+        if ($source === null) {
+            return null;
+        }
+
+        $source['company_name'] = $this->column($source['company_name']);
+        if ($source['company_name'] === null) {
+            return null;
+        }
+
+        $source['published_on'] = $this->date($source['published_on']);
+
+        $locations = [];
+        foreach ($source['locations'] as $location) {
+            $location['city_name'] = $this->column($location['city_name']);
+            $location['raw_name'] = $this->column($location['raw_name']);
+            if ($location['raw_name'] !== null) {
+                $locations[] = $location;
+            }
+        }
+        $source['locations'] = $locations;
+
+        return $source;
+    }
+
+    /**
+     * @param mixed $value
+     * @return string|null カラムに入る長さの1行の文字列
+     */
+    private function column($value): ?string
+    {
+        $text = $this->text($value);
+
+        return $text === null ? null : mb_substr($text, 0, self::MAX_STRING_LENGTH);
+    }
+
+    private function category(?string $name): ?Category
+    {
+        return $name === null ? null : Category::fromLabel($name);
+    }
+
+    /**
+     * 大文字と小文字の違いだけの名前は、登録済みのタグとみなす。
+     *
+     * @param string[] $names 翻訳結果のタグの名前
+     * @param array<int, string> $tags 登録済みのタグの ID と名前
+     * @return int[] 上限の件数までの、登録済みのタグの ID
+     */
+    private function tagIds(array $names, array $tags): array
+    {
+        $ids = array_change_key_case(array_flip($tags));
+        $found = [];
+        foreach ($names as $name) {
+            $id = $ids[strtolower($name)] ?? null;
+            if ($id !== null) {
+                $found[$id] = $id;
+            }
+        }
+
+        return array_slice(array_values($found), 0, self::MAX_TAGS);
+    }
+
+    /**
+     * 翻訳結果を1つのトランザクションで保存する。対象の求人がすでにある場合は何もしない。
+     *
+     * @param int $fetchedJobId
+     * @param array<string, mixed> $source 応答から取り出した値
      * @param array<string, mixed> $translation 検証済みの翻訳結果
+     * @param Category $category
+     * @param int[] $tagIds
      * @return void
      */
-    private function save(int $htmlTagId, array $translation): void
+    private function save(int $fetchedJobId, array $source, array $translation, Category $category, array $tagIds): void
     {
-        DB::transaction(function () use ($htmlTagId, $translation) {
-            /** 手動実行が重なってもアイテムが重複しないように、対象の行をロックしてから確かめる */
-            $htmlTag = HtmlTag::lockForUpdate()->findOrFail($htmlTagId);
-            if ($htmlTag->item()->exists()) {
+        DB::transaction(function () use ($fetchedJobId, $source, $translation, $category, $tagIds) {
+            /** 手動実行が重なっても一意制約の違反で中断しないように、対象の行をロックしてから確かめる */
+            $fetchedJob = FetchedJob::lockForUpdate()->findOrFail($fetchedJobId);
+            if ($fetchedJob->jobPosting()->exists()) {
                 return;
             }
 
-            $item = Item::create([
-                'html_tag_id' => $htmlTag->id,
+            $posting = JobPosting::create(array_merge($source['salary'], [
+                'fetched_job_id' => $fetchedJob->id,
+                'company_id' => $this->findOrCreateCompany($source)->id,
                 'title' => $translation['title'],
-                'body' => $translation['body'],
-                'company_id' => $this->findOrCreateCompany($translation)->id,
-                'price' => $translation['price'],
-                'category_id' => Category::firstOrCreate(['name' => $translation['category_name']])->id,
-                'contract_type_id' => ContractType::firstOrCreate(['name' => $translation['contract_type_name']])->id,
-                'remote_id' => Remote::firstOrCreate(['name' => $translation['remote_name']])->id,
-                'published_at' => $translation['published_at'],
-                'image_url' => $translation['image_url'],
-            ]);
+                'description' => $translation['description'],
+                'category' => $category,
+                'contract_type' => $source['contract_type'],
+                'remote_type' => $source['remote_type'],
+                'published_on' => $source['published_on'],
+            ]));
+
+            $posting->locations()->createMany($source['locations']);
+            $posting->tags()->attach($tagIds);
 
             /** 再試行で成功した行に、前回の失敗の理由を残さない */
-            $htmlTag->newQuery()->whereKey($htmlTag->id)->update(['translation_failed_reason' => null]);
-
-            foreach ($translation['tags'] as $name) {
-                /** DB の照合順序では大文字と小文字の違う名前が同じタグになるため、firstOrCreate で重複を防ぐ */
-                ItemTag::firstOrCreate([
-                    'item_id' => $item->id,
-                    'tag_id' => Tag::firstOrCreate(['name' => $name])->id,
-                ]);
-            }
+            FetchedJob::whereKey($fetchedJob->id)->update(['translation_failure_reason' => null]);
         });
     }
 
     /**
      * 翻訳の失敗を日時と理由で記録する。
      *
-     * @param int $htmlTagId
+     * @param int $fetchedJobId
      * @param string $reason 失敗の理由を表す識別子
      * @return void
      */
-    private function markFailed(int $htmlTagId, string $reason): void
+    private function markFailed(int $fetchedJobId, string $reason): void
     {
-        HtmlTag::whereKey($htmlTagId)->update(['translation_failed_at' => now(), 'translation_failed_reason' => $reason]);
+        FetchedJob::whereKey($fetchedJobId)->update(['translation_failed_at' => now(), 'translation_failure_reason' => $reason]);
     }
 
     /**
      * 原文に不審な内容を検知したことを記録する。
      */
-    private function recordSuspiciousInput(int $htmlTagId, string $reason): void
+    private function recordSuspiciousInput(int $fetchedJobId, string $reason): void
     {
-        HtmlTag::whereKey($htmlTagId)->update(['suspicious_input' => $reason]);
-    }
-
-    /**
-     * 会社が名前で登録されているかを返す。
-     *
-     * @param string $name 会社名
-     * @return bool
-     */
-    private function companyExists(string $name): bool
-    {
-        return Company::where('name', $name)->exists();
+        FetchedJob::whereKey($fetchedJobId)->update(['suspicious_input_reason' => $reason]);
     }
 
     /**
      * 会社を名前で引き、なければ国とともに登録する。登録済みの会社は上書きしない。
      *
-     * @param array $translation
+     * @param array $source 応答から取り出した値
      * @return Company
      */
-    private function findOrCreateCompany(array $translation): Company
+    private function findOrCreateCompany(array $source): Company
     {
-        $company = Company::where('name', $translation['company_name'])->first();
+        $company = Company::where('name', $source['company_name'])->first();
         if ($company) {
             return $company;
         }
 
+        $country = $source['company_country'];
+
         return Company::create([
-            'name' => $translation['company_name'],
-            'address' => $translation['company_address'],
-            'country_id' => Country::firstOrCreate(['name' => $translation['company_country_name']])->id,
+            'name' => $source['company_name'],
+            'country_id' => Country::firstOrCreate(['code' => $country['code']], ['name' => $country['name']])->id,
         ]);
     }
 
@@ -290,9 +361,9 @@ class TranslateAction
     /**
      * 翻訳結果を検証し、カラムに入る値へ整える。
      * 想定外のキー、型、長さ、文字種があれば、指示を上書きされた可能性があるため全体を保存しない。
-     * 本文は長い求人が正当にあり得るため、長さでは失敗にせず、カラムに入る大きさに切り詰める。
-     * 題名、本文、会社名は代わりの値を作れないため必須である。
-     * 国は新しく登録する会社にだけ必要である。
+     * 仕事内容は長い求人が正当にあり得るため、長さでは失敗にせず、上限の大きさに切り詰める。
+     * 題名と仕事内容は代わりの値を作れないため必須である。
+     * 職種とタグは決まった値と突き合わせて使うため、ここでは形だけを確かめる。
      *
      * @param array $response
      * @param string $reason 保存できない場合に、理由を表す識別子を入れる
@@ -307,68 +378,43 @@ class TranslateAction
         }
 
         $title = $this->text($response['title'] ?? null);
-        $body = $this->multilineText($response['body'] ?? null);
-        $companyName = $this->text($response['company_name'] ?? null);
-        if ($title === null || $body === null || $companyName === null) {
+        $description = $this->multilineText($response['description'] ?? null);
+        if ($title === null || $description === null) {
             $reason = 'missing_required';
 
             return null;
         }
 
-        $body = mb_strcut($body, 0, self::MAX_TEXT_BYTES);
+        $description = mb_strcut($description, 0, self::MAX_DESCRIPTION_BYTES);
 
-        /** 本文は日本語に訳した結果のため、日本語の文字がないものは翻訳結果とみなさない */
-        if (!preg_match('/[\p{Hiragana}\p{Katakana}\p{Han}]/u', $body)) {
+        /** 日本語に訳した結果のため、日本語の文字がないものは翻訳結果とみなさない */
+        if (!preg_match('/[\p{Hiragana}\p{Katakana}\p{Han}]/u', $description)) {
             $reason = 'not_japanese';
 
             return null;
         }
 
-        $country = $this->text($response['company_country_name'] ?? null);
-        $address = $this->text($response['company_address'] ?? null);
-        $price = $this->text($response['price'] ?? null);
-        $category = $this->text($response['category_name'] ?? null);
-        $contractType = $this->text($response['contract_type_name'] ?? null);
-        $remote = $this->text($response['remote_name'] ?? null);
-        $tags = array_values(array_unique(array_filter(array_map(function ($tag) {
-            return $this->text($tag);
-        }, $response['tag'] ?? []), function (?string $tag) {
-            return $tag !== null;
-        })));
-
-        $names = array_merge([$country, $price, $category, $contractType, $remote], $tags);
-        if (!$this->isWithin([$title, $companyName, $address], self::MAX_STRING_LENGTH)
-            || !$this->isWithin($names, self::MAX_NAME_LENGTH)) {
+        if (mb_strlen($title) > self::MAX_STRING_LENGTH) {
             $reason = 'too_long';
 
             return null;
         }
 
-        if ($this->containsUrl(array_merge([$title, $companyName, $address], $names))) {
+        if ($this->containsUrl([$title])) {
             $reason = 'url_in_field';
 
             return null;
         }
 
-        if ($country === null && !$this->companyExists($companyName)) {
-            $reason = 'no_country';
-
-            return null;
-        }
+        $tags = array_map(function ($tag) {
+            return $this->text($tag);
+        }, $response['tag'] ?? []);
 
         return [
             'title' => $title,
-            'body' => $body,
-            'company_name' => $companyName,
-            'company_country_name' => $country,
-            'company_address' => $address ?? self::NOT_STATED,
-            'price' => $price ?? self::NOT_STATED,
-            'category_name' => $category ?? self::OTHER,
-            'contract_type_name' => $contractType ?? self::OTHER,
-            'remote_name' => $remote ?? self::OTHER,
-            'published_at' => $this->date($response['published_at'] ?? null),
-            'image_url' => $this->url($response['image_url'] ?? null),
-            'tags' => $tags,
+            'description' => $description,
+            'category_name' => $this->text($response['category_name'] ?? null),
+            'tags' => array_values(array_unique(array_filter($tags, fn (?string $tag) => $tag !== null))),
         ];
     }
 
@@ -383,30 +429,13 @@ class TranslateAction
         }
 
         $tags = $response['tag'] ?? [];
-        if (!is_array($tags) || count($tags) > self::MAX_TAGS) {
+        if (!is_array($tags) || count($tags) > self::MAX_TAGS_IN_RESPONSE) {
             return false;
         }
 
         unset($response['tag']);
         foreach (array_merge(array_values($response), array_values($tags)) as $value) {
             if ($value !== null && !is_string($value) && !is_int($value) && !is_float($value)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * 1行の項目に長い文章が入るのは想定外のため、受け付けない。
-     *
-     * @param array $values 文字列か null の配列
-     * @param int $length 上限の文字数
-     */
-    private function isWithin(array $values, int $length): bool
-    {
-        foreach ($values as $value) {
-            if ($value !== null && mb_strlen($value) > $length) {
                 return false;
             }
         }
@@ -472,20 +501,5 @@ class TranslateAction
         }
 
         return checkdate((int) $matches[2], (int) $matches[3], (int) $matches[1]) ? $value : null;
-    }
-
-    /**
-     * 画面のリンクや画像に使う値のため、http と https 以外は受け付けない。
-     *
-     * @param mixed $value
-     * @return string|null
-     */
-    private function url($value): ?string
-    {
-        if (!is_string($value) || strlen($value) > self::MAX_STRING_LENGTH || preg_match(self::INVISIBLE_PATTERN, $value)) {
-            return null;
-        }
-
-        return preg_match('#\Ahttps?://[^\s"\'<>]+\z#i', $value) ? $value : null;
     }
 }

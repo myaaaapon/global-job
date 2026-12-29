@@ -4,7 +4,9 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Models\Job;
+use App\Enums\Category;
+use App\Enums\RemoteType;
+use App\Models\JobPosting;
 
 class GetJobRequest extends FormRequest
 {
@@ -26,12 +28,12 @@ class GetJobRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_id' => ['integer', 'exists:categories,id'],
-            'country_id' => ['integer', 'exists:countries,id'],
-            'remote_id' => ['integer', 'exists:remotes,id'],
+            'category' => ['integer', Rule::in(Category::values())],
+            'company_country_code' => ['string', 'exists:countries,code'],
+            'remote_type' => ['integer', Rule::in(RemoteType::values())],
             'tag' => ['array'],
             'tag.*.id' => ['integer', Rule::exists('tags', 'id'), 'distinct'],
-            'limit' => ['integer', 'in:' . implode(',', Job::getPaginationPatterns())],
+            'limit' => ['integer', 'in:' . implode(',', JobPosting::getPaginationPatterns())],
         ];
     }
 }

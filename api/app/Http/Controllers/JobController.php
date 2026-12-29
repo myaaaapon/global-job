@@ -20,9 +20,9 @@ class JobController extends Controller
     public function index(GetJobRequest $request, IndexAction $action): AnonymousResourceCollection
     {
         $jobs = $action(
-            $request->category_id,
-            $request->country_id,
-            $request->remote_id,
+            $request->category,
+            $request->company_country_code,
+            $request->remote_type,
             $request->input('tag.*.id'),
             $request->limit
         );

@@ -24,7 +24,7 @@ class TranslateJobs extends Command
      *
      * @var string
      */
-    protected $description = '未翻訳の求人を ChatGPT で翻訳し、items テーブルに保存します。';
+    protected $description = '未翻訳の求人を ChatGPT で翻訳し、job_postings テーブルに保存します。';
 
     /**
      * コマンドの実行
@@ -54,7 +54,11 @@ class TranslateJobs extends Command
         }
 
         if ($result['failed'] > 0) {
-            Log::warning("batch:translate で翻訳できない求人がありました（{$result['failed']} 件）。html_tags.translation_failed_at を確認してください。");
+            Log::warning("batch:translate で翻訳できない求人がありました（{$result['failed']} 件）。fetched_jobs.translation_failed_at を確認してください。");
+        }
+
+        if ($result['rejected_categories'] > 0 || $result['rejected_tags'] > 0) {
+            Log::warning("batch:translate で翻訳結果の一部を採用しませんでした（職種 {$result['rejected_categories']} 件、タグ {$result['rejected_tags']} 件）。");
         }
 
         $this->info("翻訳が完了しました。成功 {$result['translated']} 件、失敗 {$result['failed']} 件。");

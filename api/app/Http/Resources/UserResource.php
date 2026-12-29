@@ -28,13 +28,13 @@ class UserResource extends JsonResource
             'name' => $user->name,
             'email' => $user->email,
             'status' => [
-                'id' => $user->status->id,
-                'name' => $user->status->name,
+                'id' => $user->status->value,
+                'name' => $user->status->label(),
             ],
-            'tag' => $user->userTags->map(function ($userTag) {
+            'tag' => $user->tags->map(function ($tag) {
                 return [
-                    'id' => $userTag->tag->id,
-                    'name' => $userTag->tag->name,
+                    'id' => $tag->id,
+                    'name' => $tag->name,
                 ];
             })->all(),
             'match' => JobResource::collection($user->getRelation('match')),

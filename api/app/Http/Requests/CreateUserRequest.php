@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use App\Models\UserStatus;
+use App\Enums\UserStatus;
 use Illuminate\Validation\Rule;
 
 class CreateUserRequest extends FormRequest
@@ -26,10 +26,10 @@ class CreateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'unique:users'],
+            'name' => ['required'],
             'email' => ['required', 'email', 'unique:users'],
             'password' => ['required'],
-            'status_id' => ['required', 'integer', 'in:' . implode(',', UserStatus::getStatusIds())],
+            'status' => ['required', 'integer', Rule::in(UserStatus::values())],
             'tag' => ['array'],
             'tag.*.id' => ['integer', Rule::exists('tags', 'id'), 'distinct'],
         ];

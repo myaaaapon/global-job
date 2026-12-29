@@ -2,8 +2,7 @@
 
 namespace App\Actions\Job;
 
-use App\Models\Item;
-use App\Models\Job;
+use App\Models\JobPosting;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -17,34 +16,34 @@ class IndexAction
      * 検索条件は、指定されたものだけを使う。複数のタグは、いずれかに一致すればよい。
      *
      * @param int[]|null $tagIds
-     * @return LengthAwarePaginator Item のページ
+     * @return LengthAwarePaginator JobPosting のページ
      * @throws ModelNotFoundException
      */
-    public function __invoke(?int $categoryId, ?int $countryId, ?int $remoteId, ?array $tagIds, ?int $limit): LengthAwarePaginator
+    public function __invoke(?int $category, ?string $companyCountryCode, ?int $remoteType, ?array $tagIds, ?int $limit): LengthAwarePaginator
     {
-        $query = Item::with(['company.country', 'category', 'contractType', 'itemTags.tag', 'remote']);
+        $query = JobPosting::with(['company.country', 'tags', 'locations']);
 
-        if ($categoryId !== null) {
-            $query->where('category_id', $categoryId);
+        if ($category !== null) {
+            $query->where('category', $category);
         }
 
-        if ($countryId !== null) {
-            $query->whereHas('company', function (Builder $query) use ($countryId) {
-                $query->where('country_id', $countryId);
+        if ($companyCountryCode !== null) {
+            $query->whereHas('company.country', function (Builder $query) use ($companyCountryCode) {
+                $query->where('code', $companyCountryCode);
             });
         }
 
-        if ($remoteId !== null) {
-            $query->where('remote_id', $remoteId);
+        if ($remoteType !== null) {
+            $query->where('remote_type', $remoteType);
         }
 
         if ($tagIds !== null) {
-            $query->whereHas('itemTags', function (Builder $query) use ($tagIds) {
-                $query->whereIn('tag_id', $tagIds);
+            $query->whereHas('tags', function (Builder $query) use ($tagIds) {
+                $query->whereKey($tagIds);
             });
         }
 
-        $limit = $limit ?? Job::PAGINATION_LIMIT_10;
+        $limit = $limit ?? JobPosting::PAGINATION_LIMIT_10;
         $items = $query->paginate($limit);
         if (!$items) {
             throw new ModelNotFoundException('Job not found');
