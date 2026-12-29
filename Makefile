@@ -54,7 +54,7 @@ translate: ## 翻訳バッチを実行する (料金がかかる。件数は LIM
 schedule: ## スケジューラを手元で動かす (キーがあれば毎時の翻訳で料金がかかる)
 	docker compose exec app php artisan schedule:work
 
-# 既知の advisory は #63 で扱うため、audit は失敗しても続ける
+# advisory はコードの変更と関係なく増えるため、audit は失敗しても続ける
 check: ## CI と同じ検査を同じ順序で実行する
 	@$(MAKE) check-api
 	-@$(MAKE) audit
@@ -64,7 +64,7 @@ check-api: ## api の検査を実行する (audit を除く)
 	$(API) composer validate
 	@$(MAKE) install-api env key analyse test
 
-audit: ## api の依存の脆弱性を調べる (既知の指摘があり失敗する)
+audit: ## api の依存の脆弱性を調べる
 	$(API) composer audit --locked
 
 check-web: ## web の検査だけを実行する

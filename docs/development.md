@@ -14,6 +14,28 @@ DB のデータは名前付きボリューム `global-job_db-data` に残る。`
 
 `app` と `web` はコンテナ内で root (uid 0) として動く。コンテナが作る `api/vendor/`、`api/storage/logs/`、`api/bootstrap/cache/`、`web/next-env.d.ts` などのファイルは root 所有になる。Linux のホストではホスト側の所有者も root になり、手元で編集や削除ができなくなる (Linux では未確認)。その場合は `sudo chown -R "$(id -u):$(id -g)" api web` で戻す。
 
+## 版
+
+| 対象 | 版 |
+|---|---|
+| PHP | 8.3 (Laravel 13 の下限) |
+| Laravel | 13 |
+| Sanctum | 4 |
+| PHPUnit | 12 (13 は PHP 8.4 が要る) |
+| PHPStan と larastan | 2 と 3 (レベル 2) |
+
+Laravel 8 と PHP 8.1 から上げたときの主な変更は次のとおりである。段ごとの詳細はコミットにある。
+
+| 版 | 対応 |
+|---|---|
+| 9 | CORS を framework のミドルウェアにする。ルールのない配列のキーを検証済みの値に残す (`AppServiceProvider`) |
+| 10 | `personal_access_tokens` に `expires_at` を足す。発行済みのトークンはそのまま使える |
+| 11 | 骨組みを `bootstrap/app.php` の構成にする。`Kernel` と `Handler` はない。テストの SQLite に `utf8mb4_bin` を登録する。テストの指定を docblock から属性 (`#[Test]`、`#[DataProvider]`) にする |
+| 12 | 独自の検査を PHPStan 2 に合わせる |
+| 13 | CSRF のミドルウェアの改名 (`PreventRequestForgery`) に合わせる |
+
+以前の版の環境がある場合は、`api/.env` の `CACHE_DRIVER` を `CACHE_STORE`、`BROADCAST_DRIVER` を `BROADCAST_CONNECTION`、`FILESYSTEM_DRIVER` を `FILESYSTEM_DISK` に書き換えて、`make up` する。イメージの作り直し、依存の導入、マイグレーションが行われる。
+
 ## テストと静的解析
 
 テストはメモリ上の SQLite で実行し、`api/.env` の DB には接続しない。接続先は `api/phpunit.xml` で指定している。「テストはインメモリの SQLite でのみ実行する」と表示されて止まる場合は、設定キャッシュが残っているので `docker compose exec app php artisan config:clear` を実行する。

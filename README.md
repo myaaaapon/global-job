@@ -8,7 +8,7 @@
 
 | パス | 内容 |
 |---|---|
-| `api/` | 求人情報を提供する Laravel 8 の API |
+| `api/` | 求人情報を提供する Laravel 13 の API |
 | `web/` | 求人の検索と詳細を表示する Next.js の画面 |
 | `api/app/Console/Commands` | 未翻訳の求人を OpenAI API で日本語にして保存するバッチ |
 
@@ -79,7 +79,6 @@ make help     # コマンドの一覧
 
 ## 把握している課題
 
-- Laravel 8 はサポートが終了しており、`composer audit` に指摘が残る ([#63](https://github.com/myaaaapon/global-job/issues/63))
 - 画面が API に接続していない
 
 ## 文書

@@ -27,6 +27,6 @@ jobs:
 
       - run: make check-api
 
-      # 既知の advisory は #63 で扱うため、失敗を表示して続ける
+      # advisory はコードの変更と関係なく増えるため、失敗を表示して続ける
       - run: make audit
         continue-on-error: true
