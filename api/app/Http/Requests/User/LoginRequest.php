@@ -16,7 +16,7 @@ class LoginRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true; // 特定の認可ロジックがないため、常に true に設定します。
+        return true; /** 特定の認可ロジックがないため、常に true に設定します。 */
     }
 
     /**

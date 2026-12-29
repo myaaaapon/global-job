@@ -1,6 +1,2 @@
 parameters:
-	ignoreErrors:
-		-
-			message: "#^Use a /\\*\\* \\*/ comment instead of\\: // 特定の認可ロジックがないため、常に true に設定します。$#"
-			count: 1
-			path: app/Http/Requests/User/LoginRequest.php
+	ignoreErrors: []
