@@ -5,7 +5,7 @@ namespace App\Actions\Job;
 use App\Enums\Category;
 use App\Models\Company;
 use App\Models\Country;
-use App\Models\FetchedJob;
+use App\Models\JobImport;
 use App\Models\JobPosting;
 use App\Models\Tag;
 use App\Services\TranslatorInterface;
@@ -109,10 +109,10 @@ class TranslateAction
         /** 表記の揺れでタグが増えないように、登録済みのタグだけを使う */
         $tags = Tag::orderBy('id')->pluck('name', 'id')->all();
 
-        foreach ($this->untranslated($limit) as $fetchedJob) {
-            $source = $this->read($fetchedJob->payload);
+        foreach ($this->untranslated($limit) as $jobImport) {
+            $source = $this->read($jobImport->payload);
             if ($source === null) {
-                $this->markFailed($fetchedJob->id, 'unreadable_payload');
+                $this->markFailed($jobImport->id, 'unreadable_payload');
                 $result['failed']++;
                 continue;
             }
@@ -122,15 +122,15 @@ class TranslateAction
 
             /** 指示の上書きを試みる原文は、モデルに送らない */
             if ($this->attemptsOverride($content)) {
-                $this->recordSuspiciousInput($fetchedJob->id, 'instruction_override');
-                $this->markFailed($fetchedJob->id, 'instruction_override');
+                $this->recordSuspiciousInput($jobImport->id, 'instruction_override');
+                $this->markFailed($jobImport->id, 'instruction_override');
                 $result['failed']++;
                 continue;
             }
 
             /** 不可視の文字は通常のページにも混ざるため、記録して取り除いたうえで翻訳する */
             if ($visible !== $content) {
-                $this->recordSuspiciousInput($fetchedJob->id, 'invisible_characters');
+                $this->recordSuspiciousInput($jobImport->id, 'invisible_characters');
             }
 
             $response = $this->translator->translate($visible, array_values($tags));
@@ -138,7 +138,7 @@ class TranslateAction
             $translation = $response === null ? null : $this->normalize($response, $reason);
 
             if ($translation === null) {
-                $this->markFailed($fetchedJob->id, $reason);
+                $this->markFailed($jobImport->id, $reason);
                 $result['failed']++;
                 continue;
             }
@@ -151,7 +151,7 @@ class TranslateAction
             $tagIds = $this->tagIds($translation['tags'], $tags);
             $result['rejected_tags'] += count($translation['tags']) - count($tagIds);
 
-            $this->save($fetchedJob->id, $source, $translation, $category ?? Category::Other, $tagIds);
+            $this->save($jobImport->id, $source, $translation, $category ?? Category::Other, $tagIds);
             $result['translated']++;
         }
 
@@ -162,11 +162,11 @@ class TranslateAction
      * 求人がなく、翻訳の失敗も記録されていない取得結果を、古い順に取得する。
      *
      * @param int $limit 取得する件数の上限
-     * @return Collection FetchedJob の一覧
+     * @return Collection JobImport の一覧
      */
     private function untranslated(int $limit): Collection
     {
-        return FetchedJob::whereDoesntHave('jobPosting')
+        return JobImport::whereDoesntHave('jobPosting')
             ->whereNull('translation_failed_at')
             ->orderBy('id')
             ->limit($limit)
@@ -246,24 +246,24 @@ class TranslateAction
     /**
      * 翻訳結果を1つのトランザクションで保存する。対象の求人がすでにある場合は何もしない。
      *
-     * @param int $fetchedJobId
+     * @param int $jobImportId
      * @param array<string, mixed> $source 応答から取り出した値
      * @param array<string, mixed> $translation 検証済みの翻訳結果
      * @param Category $category
      * @param int[] $tagIds
      * @return void
      */
-    private function save(int $fetchedJobId, array $source, array $translation, Category $category, array $tagIds): void
+    private function save(int $jobImportId, array $source, array $translation, Category $category, array $tagIds): void
     {
-        DB::transaction(function () use ($fetchedJobId, $source, $translation, $category, $tagIds) {
+        DB::transaction(function () use ($jobImportId, $source, $translation, $category, $tagIds) {
             /** 手動実行が重なっても一意制約の違反で中断しないように、対象の行をロックしてから確かめる */
-            $fetchedJob = FetchedJob::lockForUpdate()->findOrFail($fetchedJobId);
-            if ($fetchedJob->jobPosting()->exists()) {
+            $jobImport = JobImport::lockForUpdate()->findOrFail($jobImportId);
+            if ($jobImport->jobPosting()->exists()) {
                 return;
             }
 
             $posting = JobPosting::create(array_merge($source['salary'], [
-                'fetched_job_id' => $fetchedJob->id,
+                'job_import_id' => $jobImport->id,
                 'company_id' => $this->findOrCreateCompany($source)->id,
                 'title' => $translation['title'],
                 'description' => $translation['description'],
@@ -277,28 +277,28 @@ class TranslateAction
             $posting->tags()->attach($tagIds);
 
             /** 再試行で成功した行に、前回の失敗の理由を残さない */
-            FetchedJob::whereKey($fetchedJob->id)->update(['translation_failure_reason' => null]);
+            JobImport::whereKey($jobImport->id)->update(['translation_failure_reason' => null]);
         });
     }
 
     /**
      * 翻訳の失敗を日時と理由で記録する。
      *
-     * @param int $fetchedJobId
+     * @param int $jobImportId
      * @param string $reason 失敗の理由を表す識別子
      * @return void
      */
-    private function markFailed(int $fetchedJobId, string $reason): void
+    private function markFailed(int $jobImportId, string $reason): void
     {
-        FetchedJob::whereKey($fetchedJobId)->update(['translation_failed_at' => now(), 'translation_failure_reason' => $reason]);
+        JobImport::whereKey($jobImportId)->update(['translation_failed_at' => now(), 'translation_failure_reason' => $reason]);
     }
 
     /**
      * 原文に不審な内容を検知したことを記録する。
      */
-    private function recordSuspiciousInput(int $fetchedJobId, string $reason): void
+    private function recordSuspiciousInput(int $jobImportId, string $reason): void
     {
-        FetchedJob::whereKey($fetchedJobId)->update(['suspicious_input_reason' => $reason]);
+        JobImport::whereKey($jobImportId)->update(['suspicious_input_reason' => $reason]);
     }
 
     /**

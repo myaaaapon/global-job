@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call(JobSourceSeeder::class);
         $this->call(CountrySeeder::class);
         $this->call(CompanySeeder::class);
-        $this->call(FetchedJobSeeder::class);
+        $this->call(JobImportSeeder::class);
         $this->call(JobPostingSeeder::class);
     }
 }

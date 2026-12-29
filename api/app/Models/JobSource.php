@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  *
- * @property-read Collection|FetchedJob[] $fetchedJobs
+ * @property-read Collection|JobImport[] $jobImports
  */
 class JobSource extends Model
 {
@@ -31,8 +31,8 @@ class JobSource extends Model
     /**
      * @return HasMany
      */
-    public function fetchedJobs(): HasMany
+    public function jobImports(): HasMany
     {
-        return $this->hasMany(FetchedJob::class);
+        return $this->hasMany(JobImport::class);
     }
 }

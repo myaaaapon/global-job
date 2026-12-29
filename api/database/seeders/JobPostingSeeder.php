@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Company;
-use App\Models\FetchedJob;
+use App\Models\JobImport;
 use App\Models\JobPosting;
 use App\Models\JobPostingLocation;
 use App\Models\Tag;
@@ -35,10 +35,10 @@ class JobPostingSeeder extends Seeder
         ];
 
         /** 翻訳バッチの対象が残るように、一部の取得結果には求人を作らない */
-        foreach (FetchedJob::inRandomOrder()->take(15)->get() as $index => $fetchedJob) {
+        foreach (JobImport::inRandomOrder()->take(15)->get() as $index => $jobImport) {
             [$amount, $interval, $text] = $salaries[array_rand($salaries)];
 
-            $posting = JobPosting::factory()->for($fetchedJob)->create([
+            $posting = JobPosting::factory()->for($jobImport)->create([
                 'company_id' => $companies->random()->id,
                 'salary_min' => $amount,
                 'salary_max' => $amount,

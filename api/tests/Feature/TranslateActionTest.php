@@ -7,11 +7,11 @@ use App\Enums\ContractType;
 use App\Enums\RemoteType;
 use App\Models\Company;
 use App\Models\Country;
-use App\Models\FetchedJob;
+use App\Models\JobImport;
 use App\Models\JobPosting;
 use App\Services\TranslatorInterface;
 use App\Services\TranslatorUnavailableException;
-use Database\Factories\FetchedJobFactory;
+use Database\Factories\JobImportFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -44,7 +44,7 @@ class TranslateActionTest extends TestCase
 
     public function test_only_title_and_description_are_sent_to_translator(): void
     {
-        FetchedJob::factory()->create();
+        JobImport::factory()->create();
         $this->translator->shouldReceive('translate')->once()
             ->with("Software Engineer\n\nDevelop and maintain web applications.", [])
             ->andReturn($this->response());
@@ -54,7 +54,7 @@ class TranslateActionTest extends TestCase
 
     public function test_structured_values_are_taken_from_payload(): void
     {
-        FetchedJob::factory()->create();
+        JobImport::factory()->create();
         $this->translator->shouldReceive('translate')->andReturn($this->response());
 
         $this->translate(5);
@@ -79,7 +79,7 @@ class TranslateActionTest extends TestCase
 
     public function test_values_that_cannot_be_converted_keep_original_text(): void
     {
-        FetchedJob::factory()->create(['payload' => FetchedJobFactory::payload([
+        JobImport::factory()->create(['payload' => JobImportFactory::payload([
             'PositionLocation' => [
                 ['LocationName' => 'Atlantis', 'CountryCode' => 'Atlantis', 'CountrySubDivisionCode' => 'Missouri', 'Latitude' => 0.0, 'Longitude' => 0.0],
                 ['LocationName' => 'Bavaria, Germany', 'CountryCode' => 'Germany', 'CountrySubDivisionCode' => 'Bavaria'],
@@ -109,13 +109,13 @@ class TranslateActionTest extends TestCase
      */
     public function test_unreadable_payload_is_marked_without_calling_translator(string $payload): void
     {
-        $fetchedJob = FetchedJob::factory()->create(['payload' => $payload]);
+        $jobImport = JobImport::factory()->create(['payload' => $payload]);
         $this->translator->shouldNotReceive('translate');
 
         $this->assertSame(1, $this->translate(10)['failed']);
 
-        $this->assertNotNull($fetchedJob->fresh()->translation_failed_at);
-        $this->assertSame('unreadable_payload', $fetchedJob->fresh()->translation_failure_reason);
+        $this->assertNotNull($jobImport->fresh()->translation_failed_at);
+        $this->assertSame('unreadable_payload', $jobImport->fresh()->translation_failure_reason);
         $this->assertSame(0, JobPosting::count());
     }
 
@@ -124,7 +124,7 @@ class TranslateActionTest extends TestCase
         return [
             'html' => ['<html><body>Job</body></html>'],
             'other format' => ['{"title": "Job"}'],
-            'no organization' => [FetchedJobFactory::payload(['OrganizationName' => ''])],
+            'no organization' => [JobImportFactory::payload(['OrganizationName' => ''])],
         ];
     }
 
@@ -133,12 +133,12 @@ class TranslateActionTest extends TestCase
      */
     public function test_unusable_response_is_marked_as_failed(?array $response, string $reason): void
     {
-        $fetchedJob = FetchedJob::factory()->create();
+        $jobImport = JobImport::factory()->create();
         $this->translator->shouldReceive('translate')->andReturn($response);
 
         $this->assertSame(1, $this->translate(10)['failed']);
 
-        $this->assertSame($reason, $fetchedJob->fresh()->translation_failure_reason);
+        $this->assertSame($reason, $jobImport->fresh()->translation_failure_reason);
         $this->assertSame(0, JobPosting::count());
     }
 
@@ -157,7 +157,7 @@ class TranslateActionTest extends TestCase
     {
         $country = Country::factory()->create(['code' => 'JP']);
         Company::factory()->for($country)->create(['name' => 'Sample Bureau']);
-        FetchedJob::factory()->create();
+        JobImport::factory()->create();
         $this->translator->shouldReceive('translate')->andReturn($this->response());
 
         $this->translate(10);
@@ -168,7 +168,7 @@ class TranslateActionTest extends TestCase
 
     public function test_service_error_stops_without_marking(): void
     {
-        FetchedJob::factory()->count(2)->create();
+        JobImport::factory()->count(2)->create();
         $this->translator->shouldReceive('translate')->once()->andThrow(new TranslatorUnavailableException('error'));
 
         try {
@@ -178,7 +178,7 @@ class TranslateActionTest extends TestCase
             $this->assertSame('error', $e->getMessage());
         }
 
-        $this->assertSame(0, FetchedJob::whereNotNull('translation_failed_at')->count());
+        $this->assertSame(0, JobImport::whereNotNull('translation_failed_at')->count());
         $this->assertSame(0, JobPosting::count());
     }
 }

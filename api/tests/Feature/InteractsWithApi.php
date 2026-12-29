@@ -7,7 +7,7 @@ use App\Enums\ContractType;
 use App\Enums\RemoteType;
 use App\Models\Company;
 use App\Models\Country;
-use App\Models\FetchedJob;
+use App\Models\JobImport;
 use App\Models\JobPosting;
 use App\Models\JobPostingLocation;
 use App\Models\JobSource;
@@ -33,8 +33,8 @@ trait InteractsWithApi
         $canada = Country::factory()->create(['code' => 'CA', 'name' => 'カナダ']);
         $source = JobSource::factory()->create();
 
-        /** fetched_jobs の ID と job_postings の ID をずらし、取り違えを検出できるようにする */
-        FetchedJob::factory()->for($source)->create();
+        /** job_imports の ID と job_postings の ID をずらし、取り違えを検出できるようにする */
+        JobImport::factory()->for($source)->create();
 
         $this->fixtures = [
             'source' => $source,
@@ -49,8 +49,8 @@ trait InteractsWithApi
     private function createPosting(array $tags = [], array $attributes = []): JobPosting
     {
         $number = ++$this->sequence;
-        $fetchedJob = FetchedJob::factory()->for($this->fixtures['source'])->create(['url' => "https://example.com/jobs/{$number}"]);
-        $posting = JobPosting::factory()->for($fetchedJob)->create(array_merge([
+        $jobImport = JobImport::factory()->for($this->fixtures['source'])->create(['url' => "https://example.com/jobs/{$number}"]);
+        $posting = JobPosting::factory()->for($jobImport)->create(array_merge([
             'company_id' => $this->fixtures['company']->id,
             'title' => "求人{$number}",
             'description' => "本文{$number}",

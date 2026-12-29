@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Actions\Job\TranslateAction;
-use App\Models\FetchedJob;
+use App\Models\JobImport;
 use App\Models\JobPosting;
 use App\Models\JobPostingLocation;
 use App\Services\TranslatorInterface;
@@ -18,7 +18,7 @@ class DatabaseSeederTest extends TestCase
     {
         $this->seed();
 
-        $this->assertSame(20, FetchedJob::count());
+        $this->assertSame(20, JobImport::count());
         $this->assertSame(15, JobPosting::count());
         $this->assertSame(20, JobPostingLocation::count());
 

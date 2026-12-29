@@ -6,7 +6,7 @@ use App\Enums\Language;
 use App\Models\JobSource;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class FetchedJobFactory extends Factory
+class JobImportFactory extends Factory
 {
     /**
      * @return array

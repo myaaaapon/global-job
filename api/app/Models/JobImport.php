@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property-read JobSource $jobSource
  * @property-read JobPosting|null $jobPosting
  */
-class FetchedJob extends Model
+class JobImport extends Model
 {
     use HasFactory;
 

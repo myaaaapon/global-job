@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateFetchedJobsTable extends Migration
+class CreateJobImportsTable extends Migration
 {
     /**
      * 取得した生の応答を、表示する求人 (job_postings) と分けて残す。
@@ -14,7 +14,7 @@ class CreateFetchedJobsTable extends Migration
      */
     public function up(): void
     {
-        Schema::create('fetched_jobs', function (Blueprint $table) {
+        Schema::create('job_imports', function (Blueprint $table) {
             $table->id();
             $table->foreignId('job_source_id')->constrained()->cascadeOnDelete();
             /** 別の ID が同じ値とみなされると別の求人を上書きするため、バイト列で比べる */
@@ -38,6 +38,6 @@ class CreateFetchedJobsTable extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('fetched_jobs');
+        Schema::dropIfExists('job_imports');
     }
 }

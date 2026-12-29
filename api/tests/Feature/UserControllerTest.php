@@ -118,7 +118,7 @@ class UserControllerTest extends TestCase
         $headers = $this->bearer($user);
         /**
          * 認証が必須のため非会員の応答では確かめられず、JobResource にない項目が落ちることで確かめる。
-         * fetched_job_id は JobPosting の列だが、JobResource は返さない。
+         * job_import_id は JobPosting の列だが、JobResource は返さない。
          */
         $match = $this->expectedPosting($this->createPosting(['php']), ['php']);
         $this->createPosting(['go']);

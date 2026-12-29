@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * 表示する求人
  *
  * @property int $id
- * @property int $fetched_job_id
+ * @property int $job_import_id
  * @property int $company_id
  * @property string $title 日本語に訳した題名
  * @property string $description 日本語に訳した仕事内容
@@ -34,7 +34,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  *
- * @property-read FetchedJob $fetchedJob
+ * @property-read JobImport $jobImport
  * @property-read Company $company
  * @property-read Collection|Tag[] $tags
  * @property-read Collection|JobPostingLocation[] $locations
@@ -52,7 +52,7 @@ class JobPosting extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'fetched_job_id',
+        'job_import_id',
         'company_id',
         'title',
         'description',
@@ -83,9 +83,9 @@ class JobPosting extends Model
     /**
      * @return BelongsTo
      */
-    public function fetchedJob(): BelongsTo
+    public function jobImport(): BelongsTo
     {
-        return $this->belongsTo(FetchedJob::class);
+        return $this->belongsTo(JobImport::class);
     }
 
     /**

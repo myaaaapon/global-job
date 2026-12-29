@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Country;
-use App\Models\FetchedJob;
+use App\Models\JobImport;
 use App\Models\JobPosting;
 use App\Models\JobPostingLocation;
 use App\Models\JobSource;
@@ -25,20 +25,20 @@ class SchemaTest extends TestCase
     public function test_external_id_is_unique_per_source(): void
     {
         $source = JobSource::factory()->create();
-        FetchedJob::factory()->for($source)->create(['external_id' => 'abc']);
-        FetchedJob::factory()->create(['external_id' => 'abc']);
-        FetchedJob::factory()->for($source)->create(['external_id' => 'ABC']);
+        JobImport::factory()->for($source)->create(['external_id' => 'abc']);
+        JobImport::factory()->create(['external_id' => 'abc']);
+        JobImport::factory()->for($source)->create(['external_id' => 'ABC']);
 
         $this->expectException(QueryException::class);
-        FetchedJob::factory()->for($source)->create(['external_id' => 'abc']);
+        JobImport::factory()->for($source)->create(['external_id' => 'abc']);
     }
 
-    public function test_fetched_job_has_at_most_one_posting(): void
+    public function test_job_import_has_at_most_one_posting(): void
     {
         $posting = JobPosting::factory()->create();
 
         $this->expectException(QueryException::class);
-        JobPosting::factory()->create(['fetched_job_id' => $posting->fetched_job_id]);
+        JobPosting::factory()->create(['job_import_id' => $posting->job_import_id]);
     }
 
     public function test_country_code_is_unique(): void
@@ -83,8 +83,8 @@ class SchemaTest extends TestCase
     {
         $columns = [
             'companies' => ['country_id'],
-            'fetched_jobs' => ['job_source_id', 'translation_failed_at', 'suspicious_input_reason'],
-            'job_postings' => ['fetched_job_id', 'company_id', 'category', 'contract_type', 'remote_type', 'published_on', 'salary_currency'],
+            'job_imports' => ['job_source_id', 'translation_failed_at', 'suspicious_input_reason'],
+            'job_postings' => ['job_import_id', 'company_id', 'category', 'contract_type', 'remote_type', 'published_on', 'salary_currency'],
             'job_posting_locations' => ['job_posting_id', 'country_code', 'subdivision_code'],
             'job_posting_tag' => ['job_posting_id', 'tag_id'],
             'tag_user' => ['user_id', 'tag_id'],

@@ -54,7 +54,7 @@ class TranslateJobs extends Command
         }
 
         if ($result['failed'] > 0) {
-            Log::warning("batch:translate で翻訳できない求人がありました（{$result['failed']} 件）。fetched_jobs.translation_failed_at を確認してください。");
+            Log::warning("batch:translate で翻訳できない求人がありました（{$result['failed']} 件）。job_imports.translation_failed_at を確認してください。");
         }
 
         if ($result['rejected_categories'] > 0 || $result['rejected_tags'] > 0) {

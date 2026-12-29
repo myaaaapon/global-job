@@ -23,7 +23,7 @@ class ShowAction
             throw new ModelNotFoundException('Job not found');
         }
 
-        $item->setAttribute('url', $item->fetchedJob->url);
+        $item->setAttribute('url', $item->jobImport->url);
 
         $relatedItems = JobPosting::whereHas('tags', function ($query) use ($item) {
             $query->whereKey($item->tags->modelKeys());

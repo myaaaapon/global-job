@@ -16,7 +16,7 @@ class CreateJobPostingsTable extends Migration
         Schema::create('job_postings', function (Blueprint $table) {
             $table->id();
             /** 1件の応答から求人が重複して作られないようにする */
-            $table->foreignId('fetched_job_id')->unique()->constrained();
+            $table->foreignId('job_import_id')->unique()->constrained();
             $table->foreignId('company_id')->index()->constrained();
             $table->string('title')->comment('日本語に訳した題名');
             $table->mediumText('description')->comment('日本語に訳した仕事内容');

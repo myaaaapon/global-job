@@ -6,7 +6,7 @@ use App\Enums\Category;
 use App\Enums\ContractType;
 use App\Enums\RemoteType;
 use App\Models\Company;
-use App\Models\FetchedJob;
+use App\Models\JobImport;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class JobPostingFactory extends Factory
@@ -17,7 +17,7 @@ class JobPostingFactory extends Factory
     public function definition()
     {
         return [
-            'fetched_job_id' => FetchedJob::factory(),
+            'job_import_id' => JobImport::factory(),
             'company_id' => Company::factory(),
             'title' => $this->faker->jobTitle(),
             'description' => $this->faker->paragraph(),
