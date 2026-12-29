@@ -6,7 +6,7 @@
 
 | サービス | 内容 | 手元からの接続先 |
 |---|---|---|
-| `app` | PHP 8.1 の組み込みサーバーと composer | http://localhost:8000 |
+| `app` | PHP 8.3 の組み込みサーバーと composer | http://localhost:8000 |
 | `db` | MySQL 8.4 (utf8mb4) | 127.0.0.1:3306 |
 | `web` | Node.js 24 で動く Next.js の開発サーバー | http://localhost:3000 |
 

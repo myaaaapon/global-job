@@ -1,4 +1,4 @@
-FROM php:8.1.34-cli-trixie
+FROM php:8.3.38-cli-trixie
 
 # unzip と git は composer がパッケージを取得するのに使う
 RUN apt-get update \
