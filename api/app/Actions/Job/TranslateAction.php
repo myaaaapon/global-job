@@ -170,7 +170,7 @@ class TranslateAction
      * 求人がなく、翻訳の失敗も記録されていない取得結果を、古い順に取得する。
      *
      * @param int $limit 取得する件数の上限
-     * @return Collection JobImport の一覧
+     * @return Collection<int, JobImport>
      */
     private function untranslated(int $limit): Collection
     {

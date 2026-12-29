@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,3 +18,6 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+/** 件数の上限（--limit）とあわせて API の利用料を抑える。前の実行が残っていれば飛ばし、異常終了で残ったロックは30分で切れる */
+Schedule::command('batch:translate')->hourly()->withoutOverlapping(30);

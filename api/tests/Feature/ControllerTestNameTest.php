@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Routing\Controller as BaseController;
+use PHPUnit\Framework\Attributes\Test;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use ReflectionClass;
@@ -114,7 +115,7 @@ class ControllerTestNameTest extends TestCase
         $methods = array_filter(
             $test->getMethods(ReflectionMethod::IS_PUBLIC),
             fn ($method) => $method->getFileName() === $test->getFileName()
-                && (str_starts_with($method->getName(), 'test') || preg_match('/@test\b/', (string) $method->getDocComment()))
+                && (str_starts_with($method->getName(), 'test') || $method->getAttributes(Test::class) !== [])
         );
 
         return $this->sortedNames($methods);

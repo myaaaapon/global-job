@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -26,7 +27,7 @@ class UserControllerTest extends TestCase
         $this->createFixtures();
     }
 
-    /** @test */
+    #[Test]
     public function login(): void
     {
         $this->assertValidationErrors(['email', 'password'], $this->send('POST', '/api/users/login'), 'ログインの必須項目');
@@ -54,7 +55,7 @@ class UserControllerTest extends TestCase
         $this->assertStatusCode(401, $this->send('GET', '/api/users', $issued), '再ログインでログイン以外で発行したトークンも失効する');
     }
 
-    /** @test */
+    #[Test]
     public function logout(): void
     {
         $user = $this->createMember(['php']);
@@ -69,7 +70,7 @@ class UserControllerTest extends TestCase
         $this->assertStatusCode(401, $this->send('GET', '/api/users', $headers), 'ログアウト後のトークンは使えない');
     }
 
-    /** @test */
+    #[Test]
     public function store(): void
     {
         $response = $this->send('POST', '/api/users');
@@ -79,6 +80,8 @@ class UserControllerTest extends TestCase
         $php = ['id' => $this->fixtures['php']->id];
         $this->assertValidationErrors(['tag.0.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [['id' => 999]]])), '存在しないタグで登録できない');
         $this->assertValidationErrors(['tag.0.id', 'tag.1.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [$php, $php]])), '重複したタグで登録できない');
+        $this->assertValidationErrors(['tag.0', 'tag.0.id'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [['name' => 'x']]])), 'id 以外のキーのタグで登録できない');
+        $this->assertValidationErrors(['tag.0'], $this->send('POST', '/api/users', [], $this->userInput(['tag' => [$php + ['name' => 'x']]])), '知らないキーを含むタグで登録できない');
         $this->assertSame(0, DB::table('users')->count(), '入力エラーでは登録しない');
 
         $go = ['id' => $this->fixtures['go']->id];
@@ -109,7 +112,7 @@ class UserControllerTest extends TestCase
         $this->assertTrue(User::where('email', 'another@example.com')->exists(), '会員が登録した利用者が保存される');
     }
 
-    /** @test */
+    #[Test]
     public function show(): void
     {
         $user = $this->createMember(['php']);
@@ -142,7 +145,7 @@ class UserControllerTest extends TestCase
         $this->assertCount(4, $response->json('data.match'), '一致する求人は4件まで');
     }
 
-    /** @test */
+    #[Test]
     public function update(): void
     {
         $user = $this->createMember(['php', 'go']);
@@ -156,6 +159,8 @@ class UserControllerTest extends TestCase
             ['更新にはパスワードと区分が必須', ['name' => 'new-user', 'email' => 'new@example.com'], ['password', 'status']],
             ['存在しないタグに更新できない', $this->userInput(['tag' => [['id' => 999]]]), ['tag.0.id']],
             ['重複したタグに更新できない', $this->userInput(['tag' => [$react, $react]]), ['tag.0.id', 'tag.1.id']],
+            ['id 以外のキーのタグに更新できない', $this->userInput(['tag' => [['name' => 'x']]]), ['tag.0', 'tag.0.id']],
+            ['知らないキーを含むタグに更新できない', $this->userInput(['tag' => [$react + ['name' => 'x']]]), ['tag.0']],
         ];
 
         foreach ($invalid as [$condition, $input, $keys]) {
@@ -180,9 +185,19 @@ class UserControllerTest extends TestCase
 
         $this->assertStatusCode(200, $this->send('PUT', '/api/users', $headers, $this->userInput()), 'タグを指定せず、自分の名前とメールアドレスのまま更新できる');
         $this->assertSame([], $this->tagIds($user), 'タグを指定しなければすべて外す');
+
+        /** 画面は Cookie で認証する。更新でパスワードのハッシュが変わっても、ログインしたままにする */
+        $spa = ['Referer' => 'http://localhost:3000/'];
+        $login = $this->send('POST', '/api/users/login', $spa, ['email' => 'new@example.com', 'password' => 'new-password']);
+        $this->assertStatusCode(401, $this->send('GET', '/api/users', $spa), 'Cookie を送らなければ認証されない');
+        $session = config('session.cookie');
+        $this->withCredentials()->withCookie($session, $login->getCookie($session)->getValue());
+        $this->assertStatusCode(200, $this->send('GET', '/api/users', $spa), 'Cookie で認証できる');
+        $this->assertStatusCode(200, $this->send('PUT', '/api/users', $spa, $this->userInput()), 'Cookie 認証で更新できる');
+        $this->assertStatusCode(200, $this->send('GET', '/api/users', $spa), '更新した後も同じ Cookie で使える');
     }
 
-    /** @test */
+    #[Test]
     public function destroy(): void
     {
         $user = $this->createMember(['php']);

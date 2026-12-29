@@ -20,13 +20,13 @@ jobs:
       # PHP と composer の版は docker/php/Dockerfile に合わせる
       - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: '8.1'
+          php-version: '8.3'
           extensions: bcmath, pdo_sqlite
           tools: composer:2.11.4
           coverage: none
 
       - run: make check-api
 
-      # 既知の advisory は #63 で扱うため、失敗を表示して続ける
+      # advisory はコードの変更と関係なく増えるため、失敗を表示して続ける
       - run: make audit
         continue-on-error: true

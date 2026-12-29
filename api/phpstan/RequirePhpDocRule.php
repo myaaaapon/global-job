@@ -8,7 +8,7 @@ use PhpParser\Node\Stmt\Property;
 use PhpParser\NodeFinder;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
-use PHPStan\Rules\RuleError;
+use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
@@ -34,7 +34,7 @@ class RequirePhpDocRule implements Rule
     /**
      * @param Node $node
      * @param Scope $scope
-     * @return array<int, RuleError>
+     * @return list<IdentifierRuleError>
      */
     public function processNode(Node $node, Scope $scope): array
     {
@@ -65,9 +65,7 @@ class RequirePhpDocRule implements Rule
         if ($node->returnType === null ? !$isConstructor : $this->isVague($node->returnType)) {
             $required['/@return\s/'] = '@return';
         }
-        $throw = (new NodeFinder())->findFirst($node->stmts ?? [], function (Node $child) {
-            return $child instanceof Node\Stmt\Throw_ || $child instanceof Node\Expr\Throw_;
-        });
+        $throw = (new NodeFinder())->findFirstInstanceOf($node->stmts ?? [], Node\Expr\Throw_::class);
         if ($throw !== null) {
             $required['/@throws\s/'] = '@throws';
         }
@@ -137,10 +135,10 @@ class RequirePhpDocRule implements Rule
 
     /**
      * @param string $message
-     * @return RuleError
+     * @return IdentifierRuleError
      */
-    private function error(string $message): RuleError
+    private function error(string $message): IdentifierRuleError
     {
-        return RuleErrorBuilder::message($message)->build();
+        return RuleErrorBuilder::message($message)->identifier('globalJob.requirePhpDoc')->build();
     }
 }

@@ -52,7 +52,6 @@ class PHPStanRulesTest extends TestCase
             'Comment contains a decorative separator.',
             'PHPDoc type must not be wrapped in braces.',
             'PHPDoc tag @var above a method has no effect.',
-            'PHPDoc tag @var does not specify variable name.',
             'Import the class with use instead of a fully qualified name in PHPDoc: int|\ArrayObject',
             'Import the class with use instead of a fully qualified name in PHPDoc: array<int, \ArrayObject>',
         ];

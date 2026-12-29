@@ -7,6 +7,7 @@ use App\Enums\RemoteType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -26,7 +27,7 @@ class JobControllerTest extends TestCase
         $this->createFixtures();
     }
 
-    /** @test */
+    #[Test]
     public function index(): void
     {
         $response = $this->send('GET', '/api/jobs');
@@ -93,9 +94,14 @@ class JobControllerTest extends TestCase
 
         $id = $this->fixtures['php']->id;
         $this->assertValidationErrors(['tag.0.id', 'tag.1.id'], $this->send('GET', "/api/jobs?tag[0][id]={$id}&tag[1][id]={$id}"), '重複したタグを拒否する');
+
+        $response = $this->send('GET', '/api/jobs?tag[0][name]=x');
+        $this->assertValidationErrors(['tag.0', 'tag.0.id'], $response, 'id 以外のキーだけのタグを拒否する');
+        $this->assertSame('tag.0には、id だけを持つ配列を指定してください。', $response->json('errors')['tag.0'][0], '知らないキーが理由だと分かる文言を返す');
+        $this->assertValidationErrors(['tag.0'], $this->send('GET', "/api/jobs?tag[0][id]={$id}&tag[0][name]=x"), 'id があっても知らないキーを拒否する');
     }
 
-    /** @test */
+    #[Test]
     public function show(): void
     {
         $posting = $this->createPosting(['php']);

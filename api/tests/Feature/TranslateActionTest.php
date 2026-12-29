@@ -14,6 +14,7 @@ use App\Services\TranslatorUnavailableException;
 use Database\Factories\JobImportFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery\MockInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -106,9 +107,8 @@ class TranslateActionTest extends TestCase
 
     /**
      * 列に入らない金額と座標は、値がないものとする。
-     *
-     * @dataProvider amountsOutOfRange
      */
+    #[DataProvider('amountsOutOfRange')]
     public function test_value_out_of_range_is_not_saved(string $amount): void
     {
         JobImport::factory()->create(['payload' => JobImportFactory::payload([
@@ -126,7 +126,7 @@ class TranslateActionTest extends TestCase
         $this->assertNull($posting->locations->sole()->longitude);
     }
 
-    public function amountsOutOfRange(): array
+    public static function amountsOutOfRange(): array
     {
         return [
             'negative' => ['-1'],
@@ -135,9 +135,7 @@ class TranslateActionTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider unreadablePayloads
-     */
+    #[DataProvider('unreadablePayloads')]
     public function test_unreadable_payload_is_marked_without_calling_translator(string $payload): void
     {
         $jobImport = JobImport::factory()->create(['payload' => $payload]);
@@ -150,7 +148,7 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
-    public function unreadablePayloads(): array
+    public static function unreadablePayloads(): array
     {
         return [
             'html' => ['<html><body>Job</body></html>'],
@@ -161,9 +159,7 @@ class TranslateActionTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider unusableResponses
-     */
+    #[DataProvider('unusableResponses')]
     public function test_unusable_response_is_marked_as_failed(?array $response, string $reason): void
     {
         $jobImport = JobImport::factory()->create();
@@ -175,7 +171,7 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
-    public function unusableResponses(): array
+    public static function unusableResponses(): array
     {
         return [
             'not json' => [null, 'no_result'],
@@ -247,9 +243,7 @@ class TranslateActionTest extends TestCase
         $this->assertSame(['Tokyo Japan', 'Tokyo'], [$posting->locations[0]->raw_location, $posting->locations[0]->city_name]);
     }
 
-    /**
-     * @dataProvider unsavableValues
-     */
+    #[DataProvider('unsavableValues')]
     public function test_unsavable_payload_value_is_marked_without_calling_translator(array $descriptor, string $reason): void
     {
         $jobImport = JobImport::factory()->create(['payload' => JobImportFactory::payload($descriptor)]);
@@ -261,7 +255,7 @@ class TranslateActionTest extends TestCase
         $this->assertSame(0, JobPosting::count());
     }
 
-    public function unsavableValues(): array
+    public static function unsavableValues(): array
     {
         $url = 'https://example.com/';
         $long = str_repeat('a', 256);
