@@ -31,6 +31,8 @@ services:
       - web-npm-cache:/root/.npm
     environment:
       NEXT_TELEMETRY_DISABLED: "1"
+      # 画面のサーバーから API を呼ぶ URL。コンテナの中の localhost は app を指さない
+      API_URL: http://app:8000
     ports:
       - "127.0.0.1:${WEB_PORT:-3000}:3000"
     command: sh -c "npm ci && exec npm run dev"
