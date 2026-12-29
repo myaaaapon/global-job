@@ -6,6 +6,7 @@ use App\Enums\Category;
 use App\Enums\ContractType;
 use App\Enums\RemoteType;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -110,6 +111,34 @@ class JobPosting extends Model
     public function locations(): HasMany
     {
         return $this->hasMany(JobPostingLocation::class);
+    }
+
+    /**
+     * 求人を出した会社の本社がある国で絞る。勤務地の国ではない。
+     *
+     * @param Builder $query
+     * @param string $code ISO 3166-1 alpha-2
+     * @return Builder
+     */
+    public function scopeWhereCompanyCountry(Builder $query, string $code): Builder
+    {
+        return $query->whereHas('company.country', function (Builder $query) use ($code) {
+            $query->where('code', $code);
+        });
+    }
+
+    /**
+     * 指定したタグのいずれかが付いた求人に絞る。空の場合は何も一致しない。
+     *
+     * @param Builder $query
+     * @param array $tagIds タグの ID
+     * @return Builder
+     */
+    public function scopeWhereAnyTag(Builder $query, array $tagIds): Builder
+    {
+        return $query->whereHas('tags', function (Builder $query) use ($tagIds) {
+            $query->whereKey($tagIds);
+        });
     }
 
     /**

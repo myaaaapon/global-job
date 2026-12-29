@@ -20,16 +20,22 @@ class IndexAction
     public function __invoke(array $filters): LengthAwarePaginator
     {
         return JobPosting::with(['company.country', 'tags', 'locations'])
-            ->when($filters['category'] ?? null, fn (Builder $query, $category) => $query->where('category', $category))
-            ->when($filters['company_country_code'] ?? null, fn (Builder $query, $code) => $query->whereHas(
-                'company.country',
-                fn (Builder $query) => $query->where('code', $code)
-            ))
-            ->when($filters['remote_type'] ?? null, fn (Builder $query, $remoteType) => $query->where('remote_type', $remoteType))
-            ->when($filters['tag'] ?? null, fn (Builder $query, $tags) => $query->whereHas(
-                'tags',
-                fn (Builder $query) => $query->whereKey(array_column($tags, 'id'))
-            ))
+            ->when(
+                $filters['category'] ?? null,
+                fn (Builder $query, string $category) => $query->where('category', $category)
+            )
+            ->when(
+                $filters['company_country_code'] ?? null,
+                fn (Builder $query, string $code) => $query->whereCompanyCountry($code)
+            )
+            ->when(
+                $filters['remote_type'] ?? null,
+                fn (Builder $query, string $remoteType) => $query->where('remote_type', $remoteType)
+            )
+            ->when(
+                $filters['tag'] ?? null,
+                fn (Builder $query, array $tags) => $query->whereAnyTag(array_column($tags, 'id'))
+            )
             ->paginate((int) ($filters['limit'] ?? JobPosting::PAGINATION_LIMIT_10));
     }
 }
