@@ -7,6 +7,7 @@ AI コーディングエージェントがこのリポジトリで作業する�
 1. 着手前に対象の issue を読む。issue がなければ起票してから始める。issue には「課題」と「方針」を書き、作業中に方針が変わったら issue を直す。
 2. 仕様に曖昧な点や矛盾があれば、推測で進めずに質問する。
 3. 1つの Pull Request では原則1つの issue を扱う。指示されていないリファクタリングはしない。
+   ただし、作業中に気づいた関連する不備は、別の issue に切り分けず、その場で同じ Pull Request で直す。古くなった記述、同じ範囲の規約違反、レビューで見つかった問題がこれに当たる。issue を分けるのは、独立して着手でき、独立してレビューできるときだけにする。
 4. 変更後は [docs/review.md](docs/review.md) の「確認する観点」で自己点検する。
 5. Pull Request は「Pull Request の本文」に従って書く。
 6. レビューの指摘と返答は [docs/review.md](docs/review.md) の「書き方」に従う。
@@ -25,6 +26,13 @@ AI コーディングエージェントがこのリポジトリで作業する�
 - issue のない作業はしない。
 - この命名規則は、新しく作るブランチと Pull Request に適用する。既存のブランチは改名せず、過去の Pull Request には遡って適用しない。
 - GitHub でブランチを改名すると、そのブランチを base にする Pull Request は追従するが、head にする Pull Request は閉じる。Pull Request を開いているブランチは改名しない。
+
+## コミットメッセージ
+
+- 1行だけ書く。本文と署名行は入れない。
+- 形式は `[#<issue番号>] <内容>` にする。
+- **人のレビューで見つかった指摘を直したコミットには、末尾に `Reported-by: <GitHub のユーザー名>` の行を足す。** これだけは例外として本文を持つ。
+- AI が自分で見つけて直したものには付けない。**後から見て、どちらが見つけたのかを区別できるようにするためである。** 付けるかどうかを迷ったら付けない。
 
 ## Pull Request の本文
 
@@ -59,8 +67,8 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 
 | パス | 内容 |
 |---|---|
-| `api/` | 求人情報を提供する Laravel 8 の API |
-| `web/` | 求人の検索と詳細を表示する Next.js の画面。API には未接続 |
+| `api/` | 求人情報を提供する Laravel 13 の API |
+| `web/` | 求人の検索と詳細を表示する Next.js の画面。求人は `api/` から取得する |
 | `docs/` | 開発の進め方に関する文書 |
 
 未翻訳の求人を翻訳して保存するバッチは、`api/` の Artisan コマンド `batch:translate` である。モデルやマイグレーションを変えるときは、バッチへの影響も確認する。
@@ -103,7 +111,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | アクション | `<操作>Action`（モデルごとのディレクトリに置く） | `Job/IndexAction` |
 | FormRequest | モデル名のフォルダに置き、コントローラーのメソッド名と `Request` | `User/StoreRequest` |
 | メソッド、変数 | camelCase | `markFailed` |
-| 定数 | 大文字とアンダースコア | `RELATE_DISPLAY_LIMIT` |
+| 定数 | 大文字とアンダースコア | `RELATED_JOBS_DISPLAY_LIMIT` |
 | テーブル、カラム、JSON のキー | snake_case（テーブルは複数形） | `item_tags`、`contract_type` |
 
 整形は `api/.editorconfig` に従う。整形のツールは未導入である（#17）。静的解析は `composer analyse` で、PHPDoc の欠落と「コメント」の規約の一部も検査する。検査の範囲は `docs/development.md` にある。`api/phpstan-baseline.neon` には導入前からある `//` コメントだけを記録し、指摘を追加しない。
