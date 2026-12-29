@@ -9,6 +9,7 @@ parameters:
         - tests
         - database
         - routes
+        - config
     # 独自ルールのテストが読む、わざと違反を書いたファイル
     excludePaths:
         - tests/Unit/fixtures
