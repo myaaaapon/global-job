@@ -5,9 +5,9 @@ namespace Tools\PHPStan;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
+use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
-use PHPStan\Rules\RuleError;
 
 /**
  * AGENTS.md の「コメント」の規約のうち、機械で判定できるものを報告します。
@@ -27,7 +27,7 @@ class CommentStyleRule implements Rule
     /**
      * @param Node $node
      * @param Scope $scope
-     * @return array<int, RuleError>
+     * @return list<IdentifierRuleError>
      */
     public function processNode(Node $node, Scope $scope): array
     {
@@ -59,7 +59,7 @@ class CommentStyleRule implements Rule
             }
 
             foreach ($messages as $message) {
-                $errors[] = RuleErrorBuilder::message($message)->line($line)->build();
+                $errors[] = RuleErrorBuilder::message($message)->line($line)->identifier('globalJob.commentStyle')->build();
             }
         }
 
