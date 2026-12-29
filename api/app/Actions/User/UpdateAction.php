@@ -12,18 +12,20 @@ use Illuminate\Support\Facades\Hash;
 class UpdateAction
 {
     /**
-     * @param int[] $tagIds
+     * 区分は入力で変更させないため、更新する項目を1つずつ指定する。
+     *
+     * @param array<string, mixed> $input UpdateUserRequest の検証済みの値
      */
-    public function __invoke(string $name, string $email, string $password, array $tagIds): void
+    public function __invoke(array $input): void
     {
         $userId = Auth::id();
         $user = User::findOrFail($userId);
 
-        $user->name = $name;
-        $user->email = $email;
-        $user->password = Hash::make($password);
+        $user->name = $input['name'];
+        $user->email = $input['email'];
+        $user->password = Hash::make($input['password']);
         $user->save();
 
-        $user->tags()->sync($tagIds);
+        $user->tags()->sync(array_column($input['tag'] ?? [], 'id'));
     }
 }

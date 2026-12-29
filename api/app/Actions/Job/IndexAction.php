@@ -4,7 +4,6 @@ namespace App\Actions\Job;
 
 use App\Models\JobPosting;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
@@ -15,40 +14,22 @@ class IndexAction
     /**
      * 検索条件は、指定されたものだけを使う。複数のタグは、いずれかに一致すればよい。
      *
-     * @param int[]|null $tagIds
+     * @param array<string, mixed> $filters GetJobRequest の検証済みの値
      * @return LengthAwarePaginator JobPosting のページ
-     * @throws ModelNotFoundException
      */
-    public function __invoke(?int $category, ?string $companyCountryCode, ?int $remoteType, ?array $tagIds, ?int $limit): LengthAwarePaginator
+    public function __invoke(array $filters): LengthAwarePaginator
     {
-        $query = JobPosting::with(['company.country', 'tags', 'locations']);
-
-        if ($category !== null) {
-            $query->where('category', $category);
-        }
-
-        if ($companyCountryCode !== null) {
-            $query->whereHas('company.country', function (Builder $query) use ($companyCountryCode) {
-                $query->where('code', $companyCountryCode);
-            });
-        }
-
-        if ($remoteType !== null) {
-            $query->where('remote_type', $remoteType);
-        }
-
-        if ($tagIds !== null) {
-            $query->whereHas('tags', function (Builder $query) use ($tagIds) {
-                $query->whereKey($tagIds);
-            });
-        }
-
-        $limit = $limit ?? JobPosting::PAGINATION_LIMIT_10;
-        $items = $query->paginate($limit);
-        if (!$items) {
-            throw new ModelNotFoundException('Job not found');
-        }
-
-        return $items;
+        return JobPosting::with(['company.country', 'tags', 'locations'])
+            ->when($filters['category'] ?? null, fn (Builder $query, $category) => $query->where('category', $category))
+            ->when($filters['company_country_code'] ?? null, fn (Builder $query, $code) => $query->whereHas(
+                'company.country',
+                fn (Builder $query) => $query->where('code', $code)
+            ))
+            ->when($filters['remote_type'] ?? null, fn (Builder $query, $remoteType) => $query->where('remote_type', $remoteType))
+            ->when($filters['tag'] ?? null, fn (Builder $query, $tags) => $query->whereHas(
+                'tags',
+                fn (Builder $query) => $query->whereKey(array_column($tags, 'id'))
+            ))
+            ->paginate((int) ($filters['limit'] ?? JobPosting::PAGINATION_LIMIT_10));
     }
 }

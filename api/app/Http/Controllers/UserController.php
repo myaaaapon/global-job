@@ -27,7 +27,7 @@ class UserController extends Controller
      */
     public function login(LoginRequest $request, LoginAction $action): JsonResponse
     {
-        $token = $action($request->email, $request->password);
+        $token = $action($request->validated());
         if ($token) {
             return response()->json(['token' => $token], Response::HTTP_OK);
         }
@@ -55,15 +55,7 @@ class UserController extends Controller
      */
     public function store(CreateUserRequest $request, StoreAction $action): JsonResponse
     {
-        $tagIds = $request->input('tag', []);
-        $tagIds = array_map(fn ($tag) => $tag['id'], $tagIds);
-
-        $action(
-            $request->name,
-            $request->email,
-            $request->password,
-            $tagIds
-        );
+        $action($request->validated());
         return response()->json(['message' => 'Create successfully'], Response::HTTP_OK);
     }
 
@@ -90,15 +82,7 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, UpdateAction $action): JsonResponse
     {
         $request->user()->id;
-        $tagIds = $request->input('tag', []);
-        $tagIds = array_map(fn ($tag) => $tag['id'], $tagIds);
-
-        $action(
-            $request->name,
-            $request->email,
-            $request->password,
-            $tagIds
-        );
+        $action($request->validated());
         return response()->json(['message' => 'Update successfully'], Response::HTTP_OK);
     }
 
