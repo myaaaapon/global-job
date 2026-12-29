@@ -1,12 +1,14 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Job;
 
 use Illuminate\Foundation\Http\FormRequest;
-use App\Enums\UserStatus;
 use Illuminate\Validation\Rule;
+use App\Enums\Category;
+use App\Enums\RemoteType;
+use App\Models\JobPosting;
 
-class UpdateUserRequest extends FormRequest
+class IndexRequest extends FormRequest
 {
     /**
      * ユーザーがこのリクエストを行うことを許可するかどうかを判断します。
@@ -25,15 +27,13 @@ class UpdateUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        $userId = $this->user()->id;
-
         return [
-            'name' => ['required'],
-            'email' => ['required', 'email', 'unique:users,email,' . $userId],
-            'password' => ['required'],
-            'status' => ['required', 'integer', Rule::in(UserStatus::values())],
+            'category' => ['integer', Rule::in(Category::values())],
+            'company_country_code' => ['string', 'exists:countries,code'],
+            'remote_type' => ['integer', Rule::in(RemoteType::values())],
             'tag' => ['array'],
             'tag.*.id' => ['integer', Rule::exists('tags', 'id'), 'distinct'],
+            'limit' => ['integer', 'in:' . implode(',', JobPosting::getPaginationPatterns())],
         ];
     }
 }

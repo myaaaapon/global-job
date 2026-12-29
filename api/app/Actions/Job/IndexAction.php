@@ -14,7 +14,7 @@ class IndexAction
     /**
      * 検索条件は、指定されたものだけを使う。複数のタグは、いずれかに一致すればよい。
      *
-     * @param array<string, mixed> $filters GetJobRequest の検証済みの値
+     * @param array<string, mixed> $filters Job\IndexRequest の検証済みの値
      * @return LengthAwarePaginator JobPosting のページ
      */
     public function __invoke(array $filters): LengthAwarePaginator

@@ -6,10 +6,10 @@ use App\Actions\Job\IndexAction;
 use App\Actions\User\LoginAction;
 use App\Actions\User\StoreAction;
 use App\Actions\User\UpdateAction;
-use App\Http\Requests\CreateUserRequest;
-use App\Http\Requests\GetJobRequest;
-use App\Http\Requests\LoginRequest;
-use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\User\StoreRequest;
+use App\Http\Requests\Job\IndexRequest;
+use App\Http\Requests\User\LoginRequest;
+use App\Http\Requests\User\UpdateRequest;
 use App\Models\User;
 use ReflectionMethod;
 use Tests\TestCase;
@@ -54,10 +54,10 @@ class ActionInputKeysTest extends TestCase
     public function actions(): array
     {
         return [
-            'job index' => [IndexAction::class, GetJobRequest::class, []],
+            'job index' => [IndexAction::class, IndexRequest::class, []],
             /** status は必須だが保存には使わない（#13） */
-            'user store' => [StoreAction::class, CreateUserRequest::class, ['status']],
-            'user update' => [UpdateAction::class, UpdateUserRequest::class, ['status']],
+            'user store' => [StoreAction::class, StoreRequest::class, ['status']],
+            'user update' => [UpdateAction::class, UpdateRequest::class, ['status']],
             'user login' => [LoginAction::class, LoginRequest::class, []],
         ];
     }

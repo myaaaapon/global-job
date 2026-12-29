@@ -14,7 +14,7 @@ class UpdateAction
     /**
      * 区分は入力で変更させないため、更新する項目を1つずつ指定する。
      *
-     * @param array<string, mixed> $input UpdateUserRequest の検証済みの値
+     * @param array<string, mixed> $input User\UpdateRequest の検証済みの値
      */
     public function __invoke(array $input): void
     {

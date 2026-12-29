@@ -9,9 +9,9 @@ use App\Actions\User\ShowAction;
 use App\Actions\User\StoreAction;
 use App\Actions\User\UpdateAction;
 use Illuminate\Http\Response;
-use App\Http\Requests\CreateUserRequest;
-use App\Http\Requests\LoginRequest;
-use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\User\StoreRequest;
+use App\Http\Requests\User\LoginRequest;
+use App\Http\Requests\User\UpdateRequest;
 use App\Http\Resources\UserResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -49,11 +49,11 @@ class UserController extends Controller
     /**
      * ユーザーを作成する。
      *
-     * @param  CreateUserRequest $request
+     * @param  StoreRequest $request
      * @param  StoreAction $action
      * @return JsonResponse JSONレスポンス
      */
-    public function store(CreateUserRequest $request, StoreAction $action): JsonResponse
+    public function store(StoreRequest $request, StoreAction $action): JsonResponse
     {
         $action($request->validated());
         return response()->json(['message' => 'Create successfully'], Response::HTTP_OK);
@@ -75,11 +75,11 @@ class UserController extends Controller
     /**
      * ユーザー情報を更新する。
      *
-     * @param  UpdateUserRequest $request
+     * @param  UpdateRequest $request
      * @param  UpdateAction $action
      * @return JsonResponse JSONレスポンス
      */
-    public function update(UpdateUserRequest $request, UpdateAction $action): JsonResponse
+    public function update(UpdateRequest $request, UpdateAction $action): JsonResponse
     {
         $request->user()->id;
         $action($request->validated());

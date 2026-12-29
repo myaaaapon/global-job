@@ -14,7 +14,7 @@ class StoreAction
     /**
      * 区分は入力を使わない。入力の値を使うと、誰でも管理者として登録できる。
      *
-     * @param array<string, mixed> $input CreateUserRequest の検証済みの値
+     * @param array<string, mixed> $input User\StoreRequest の検証済みの値
      */
     public function __invoke(array $input): void
     {

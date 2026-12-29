@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\User;
 
 use Illuminate\Foundation\Http\FormRequest;
 use App\Enums\UserStatus;
 use Illuminate\Validation\Rule;
 
-class CreateUserRequest extends FormRequest
+class StoreRequest extends FormRequest
 {
     /**
      * ユーザーがこのリクエストを行うことを許可するかどうかを判断します。
