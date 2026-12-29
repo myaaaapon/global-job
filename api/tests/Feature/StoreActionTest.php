@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /**
- * UserControllerTest は保存した名前を確かめないため、引数がそのまま保存されることをここで固定する。
+ * アクションに渡した引数がそのまま保存されることを確かめる。
  */
 class StoreActionTest extends TestCase
 {
