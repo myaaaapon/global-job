@@ -185,6 +185,16 @@ class UserControllerTest extends TestCase
 
         $this->assertStatusCode(200, $this->send('PUT', '/api/users', $headers, $this->userInput()), 'タグを指定せず、自分の名前とメールアドレスのまま更新できる');
         $this->assertSame([], $this->tagIds($user), 'タグを指定しなければすべて外す');
+
+        /** 画面は Cookie で認証する。更新でパスワードのハッシュが変わっても、ログインしたままにする */
+        $spa = ['Referer' => 'http://localhost:3000/'];
+        $login = $this->send('POST', '/api/users/login', $spa, ['email' => 'new@example.com', 'password' => 'new-password']);
+        $this->assertStatusCode(401, $this->send('GET', '/api/users', $spa), 'Cookie を送らなければ認証されない');
+        $session = config('session.cookie');
+        $this->withCredentials()->withCookie($session, $login->getCookie($session)->getValue());
+        $this->assertStatusCode(200, $this->send('GET', '/api/users', $spa), 'Cookie で認証できる');
+        $this->assertStatusCode(200, $this->send('PUT', '/api/users', $spa, $this->userInput()), 'Cookie 認証で更新できる');
+        $this->assertStatusCode(200, $this->send('GET', '/api/users', $spa), '更新した後も同じ Cookie で使える');
     }
 
     #[Test]
