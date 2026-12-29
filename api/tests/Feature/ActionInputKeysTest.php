@@ -29,10 +29,11 @@ class ActionInputKeysTest extends TestCase
     {
         $form = new $request();
         $form->setUserResolver(fn () => (new User())->forceFill(['id' => 1]));
-        $expected = array_diff(
+        /** array_diff は添字を飛ばしたまま返し、PHPUnit 12 は添字の違いも不一致にするため、振り直す */
+        $expected = array_values(array_diff(
             array_unique(array_map(fn (string $key) => explode('.', $key)[0], array_keys($form->rules()))),
             $unused
-        );
+        ));
 
         $method = new ReflectionMethod($action, '__invoke');
         $variable = '\$' . $method->getParameters()[0]->getName() . '\b';
