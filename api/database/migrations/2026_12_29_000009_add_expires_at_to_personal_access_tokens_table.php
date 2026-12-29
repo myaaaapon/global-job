@@ -8,8 +8,6 @@ class AddExpiresAtToPersonalAccessTokensTable extends Migration
 {
     /**
      * Sanctum 3 以降はトークンの発行で expires_at に書き込む。発行済みのトークンは NULL のまま使える。
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -18,9 +16,6 @@ class AddExpiresAtToPersonalAccessTokensTable extends Migration
         });
     }
 
-    /**
-     * @return void
-     */
     public function down(): void
     {
         Schema::table('personal_access_tokens', function (Blueprint $table) {
