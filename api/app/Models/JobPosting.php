@@ -48,8 +48,6 @@ class JobPosting extends Model
 
     public const RELATE_DISPLAY_LIMIT = 4;
 
-    public const SALARY_INTERVALS = ['year', 'month', 'hour'];
-
     /**
      * @var array<int, string>
      */
