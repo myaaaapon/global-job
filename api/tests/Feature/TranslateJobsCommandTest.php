@@ -68,7 +68,7 @@ class TranslateJobsCommandTest extends TestCase
     /**
      * 区切りと題名を外した、モデルに渡した原文を返す。
      *
-     * @param Request $request
+     * @param Request|array<string, mixed> $request 送った要求か、その本文
      */
     private function posting($request): string
     {
