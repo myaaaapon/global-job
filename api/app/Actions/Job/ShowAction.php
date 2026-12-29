@@ -25,9 +25,10 @@ class ShowAction
 
         $item->setAttribute('url', $item->jobImport->url);
 
-        $relatedItems = JobPosting::whereHas('tags', function ($query) use ($item) {
-            $query->whereKey($item->tags->modelKeys());
-        })->where('id', '!=', $item->id)->limit(JobPosting::RELATE_DISPLAY_LIMIT)->get();
+        $relatedItems = JobPosting::whereAnyTag($item->tags->modelKeys())
+            ->where('id', '!=', $item->id)
+            ->limit(JobPosting::RELATE_DISPLAY_LIMIT)
+            ->get();
 
         return $item->setRelation('relate', $relatedItems);
     }

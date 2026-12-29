@@ -32,9 +32,7 @@ class ShowAction
         $userTagIds = $user->tags->modelKeys();
 
         /** ユーザーが持つタグIDと一致する求人を取得 */
-        $items = JobPosting::whereHas('tags', function ($query) use ($userTagIds) {
-            $query->whereKey($userTagIds);
-        })->take(JobPosting::RELATE_DISPLAY_LIMIT)->get();
+        $items = JobPosting::whereAnyTag($userTagIds)->take(JobPosting::RELATE_DISPLAY_LIMIT)->get();
 
         return $user->setRelation('match', $items);
     }
