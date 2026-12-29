@@ -15,7 +15,7 @@ abstract class TestCase extends BaseTestCase
      * config:cache が残っていると phpunit.xml の指定が効かず、開発用 DB が消えるため。
      * DATABASE_URL は設定値を接続時に上書きするので、設定ではなく接続そのものを見る。
      *
-     * @return array
+     * @return array<class-string, int>
      * @throws RuntimeException インメモリの SQLite 以外に接続している場合
      */
     protected function setUpTraits()
@@ -33,9 +33,7 @@ abstract class TestCase extends BaseTestCase
          * Laravel 11 からは、SQLite でもマイグレーションの照合順序がそのまま SQL に書かれる。
          * SQLite の既定と同じバイト列の比較を登録する。MySQL の utf8mb4_bin は末尾の空白を無視するが、この比較は区別する。
          */
-        if ($driver === 'sqlite') {
-            DB::connection()->getPdo()->sqliteCreateCollation('utf8mb4_bin', 'strcmp');
-        }
+        DB::connection()->getPdo()->sqliteCreateCollation('utf8mb4_bin', 'strcmp');
 
         return parent::setUpTraits();
     }

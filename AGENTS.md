@@ -106,7 +106,7 @@ gh pr view <番号> --json body -q .body | perl -CSD -Mutf8 -0777 -ne 's/\r//g; 
 | 定数 | 大文字とアンダースコア | `RELATE_DISPLAY_LIMIT` |
 | テーブル、カラム、JSON のキー | snake_case（テーブルは複数形） | `item_tags`、`contract_type` |
 
-整形は `api/.editorconfig` に従う。整形のツールは未導入である（#17）。静的解析は `composer analyse` で、PHPDoc の欠落と「コメント」の規約の一部も検査する。検査の範囲は `docs/development.md` にある。`api/phpstan-baseline.neon` には導入前からある `//` コメントだけを記録し、指摘を追加しない。
+整形は `api/.editorconfig` に従う。整形のツールは未導入である（#17）。静的解析は `composer analyse` で、PHPDoc の欠落と「コメント」の規約の一部も検査する。検査の範囲は `docs/development.md` にある。`api/phpstan-baseline.neon` は空である。指摘は baseline に逃がさず、直すこと。直せないものだけを、理由とともに記録する。
 
 ## コメント
 

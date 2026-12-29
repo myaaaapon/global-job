@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Enums\UserStatus;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -30,6 +31,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class User extends Authenticatable
 {
+    /** @use HasFactory<UserFactory> */
     use HasFactory;
     use HasApiTokens;
     use Notifiable;
@@ -38,7 +40,7 @@ class User extends Authenticatable
     /**
      * シリアライズ時に非表示にする属性
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $hidden = [
         'password',
@@ -59,12 +61,12 @@ class User extends Authenticatable
     /**
      * フィルアブル属性
      *
-     * @var array<string>
+     * @var list<string>
      */
     protected $fillable = ['name', 'email', 'password', 'status'];
 
     /**
-     * @return BelongsToMany
+     * @return BelongsToMany<Tag, $this>
      */
     public function tags(): BelongsToMany
     {

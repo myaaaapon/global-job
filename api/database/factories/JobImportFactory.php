@@ -4,12 +4,16 @@ namespace Database\Factories;
 
 use App\Enums\Language;
 use App\Models\JobSource;
+use App\Models\JobImport;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<JobImport>
+ */
 class JobImportFactory extends Factory
 {
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function definition()
     {
@@ -25,7 +29,7 @@ class JobImportFactory extends Factory
     /**
      * USAJOBS Search API の応答の1件分の形をした、架空の求人。
      *
-     * @param array $descriptor MatchedObjectDescriptor の上書きする項目
+     * @param array<string, mixed> $descriptor MatchedObjectDescriptor の上書きする項目
      * @return string
      */
     public static function payload(array $descriptor = []): string

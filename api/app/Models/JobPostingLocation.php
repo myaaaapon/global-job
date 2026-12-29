@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Database\Factories\JobPostingLocationFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,10 +26,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class JobPostingLocation extends Model
 {
+    /** @use HasFactory<JobPostingLocationFactory> */
     use HasFactory;
 
     /**
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = [
         'job_posting_id',
@@ -49,7 +51,7 @@ class JobPostingLocation extends Model
     ];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<JobPosting, $this>
      */
     public function jobPosting(): BelongsTo
     {

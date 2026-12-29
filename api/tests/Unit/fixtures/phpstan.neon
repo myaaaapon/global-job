@@ -1,0 +1,10 @@
+# PHPStanRulesTest 用。違反を書いたファイルは通常の解析から外しているため、ここで対象に戻す
+includes:
+    - ../../../phpstan.neon
+
+parameters:
+    # 期待する指摘の一覧を、独自ルールの分に絞るためにレベル2にする
+    level: 2
+    excludePaths!:
+        analyse: []
+        analyseAndScan: []

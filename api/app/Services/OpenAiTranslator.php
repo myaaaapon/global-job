@@ -45,7 +45,7 @@ class OpenAiTranslator implements TranslatorInterface
      *
      * @param string $content 求人の原文
      * @param string[] $tagNames 選んでよいタグの名前
-     * @return array|null 応答が JSON でない場合と、原文が原因で失敗した場合は null
+     * @return array<mixed>|null 応答が JSON でない場合と、原文が原因で失敗した場合は null
      * @throws TranslatorUnavailableException 接続できない場合と、原文が原因でないエラーが返った場合
      */
     public function translate(string $content, array $tagNames): ?array
@@ -125,7 +125,7 @@ class OpenAiTranslator implements TranslatorInterface
      * JSON の前後に説明文やコードブロックの記号が付くことがあるため、波括弧の範囲だけを読む。
      *
      * @param string $message
-     * @return array|null
+     * @return array<mixed>|null
      */
     private function decode(string $message): ?array
     {

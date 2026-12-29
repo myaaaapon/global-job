@@ -23,7 +23,7 @@ class IndexRequest extends FormRequest
     /**
      * リクエストに適用されるバリデーションルールを取得します。
      *
-     * @return array
+     * @return array<string, list<mixed>>
      */
     public function rules(): array
     {

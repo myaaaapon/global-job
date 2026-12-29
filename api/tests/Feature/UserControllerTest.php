@@ -229,11 +229,18 @@ class UserControllerTest extends TestCase
         $this->assertSame($before, [$current->email, $this->tagIds($current)], "{$method} {$uri} の拒否後も内容は変わらない");
     }
 
+    /**
+     * @return list<int> 利用者に付いたタグの ID
+     */
     private function tagIds(User $user): array
     {
         return DB::table('tag_user')->where('user_id', $user->id)->orderBy('tag_id')->pluck('tag_id')->map(fn ($id) => (int) $id)->all();
     }
 
+    /**
+     * @param array<string, mixed> $overrides
+     * @return array<string, mixed>
+     */
     private function userInput(array $overrides = []): array
     {
         return array_merge([

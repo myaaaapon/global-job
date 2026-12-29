@@ -6,6 +6,7 @@ use App\Enums\Category;
 use App\Enums\ContractType;
 use App\Enums\RemoteType;
 use Carbon\Carbon;
+use Database\Factories\JobPostingFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -42,6 +43,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class JobPosting extends Model
 {
+    /** @use HasFactory<JobPostingFactory> */
     use HasFactory;
 
     public const PAGINATION_LIMIT_10 = 10;
@@ -50,7 +52,7 @@ class JobPosting extends Model
     public const RELATE_DISPLAY_LIMIT = 4;
 
     /**
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = [
         'job_import_id',
@@ -82,7 +84,7 @@ class JobPosting extends Model
     ];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<JobImport, $this>
      */
     public function jobImport(): BelongsTo
     {
@@ -90,7 +92,7 @@ class JobPosting extends Model
     }
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Company, $this>
      */
     public function company(): BelongsTo
     {
@@ -98,7 +100,7 @@ class JobPosting extends Model
     }
 
     /**
-     * @return BelongsToMany
+     * @return BelongsToMany<Tag, $this>
      */
     public function tags(): BelongsToMany
     {
@@ -106,7 +108,7 @@ class JobPosting extends Model
     }
 
     /**
-     * @return HasMany
+     * @return HasMany<JobPostingLocation, $this>
      */
     public function locations(): HasMany
     {
@@ -116,9 +118,9 @@ class JobPosting extends Model
     /**
      * 求人を出した会社の本社がある国で絞る。勤務地の国ではない。
      *
-     * @param Builder $query
+     * @param Builder<JobPosting> $query
      * @param string $code ISO 3166-1 alpha-2
-     * @return Builder
+     * @return Builder<JobPosting>
      */
     public function scopeWhereCompanyCountry(Builder $query, string $code): Builder
     {
@@ -130,9 +132,9 @@ class JobPosting extends Model
     /**
      * 指定したタグのいずれかが付いた求人に絞る。空の場合は何も一致しない。
      *
-     * @param Builder $query
-     * @param array $tagIds タグの ID
-     * @return Builder
+     * @param Builder<JobPosting> $query
+     * @param int[] $tagIds タグの ID
+     * @return Builder<JobPosting>
      */
     public function scopeWhereAnyTag(Builder $query, array $tagIds): Builder
     {
@@ -144,7 +146,7 @@ class JobPosting extends Model
     /**
      * ページネーションのパターンを配列で返します。
      *
-     * @return array
+     * @return array<int, int>
      * ページネーションのパターンを連想配列として返します。
      * キーには定数値、値には表示する件数を指定します。
      */

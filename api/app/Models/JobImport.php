@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Language;
 use Carbon\Carbon;
+use Database\Factories\JobImportFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -29,12 +30,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  */
 class JobImport extends Model
 {
+    /** @use HasFactory<JobImportFactory> */
     use HasFactory;
 
     /**
      * 翻訳の状態は翻訳バッチだけが書くため、含めない。
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = ['job_source_id', 'external_id', 'url', 'payload', 'language'];
 
@@ -47,7 +49,7 @@ class JobImport extends Model
     ];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<JobSource, $this>
      */
     public function jobSource(): BelongsTo
     {
@@ -55,7 +57,7 @@ class JobImport extends Model
     }
 
     /**
-     * @return HasOne
+     * @return HasOne<JobPosting, $this>
      */
     public function jobPosting(): HasOne
     {

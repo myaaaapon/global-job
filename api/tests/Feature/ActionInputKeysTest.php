@@ -23,6 +23,8 @@ class ActionInputKeysTest extends TestCase
 {
     /**
      * @param string[] $unused 検証するが、アクションが使わないキー
+     * @param class-string $action
+     * @param class-string<IndexRequest|StoreRequest|UpdateRequest|LoginRequest> $request
      */
     #[DataProvider('actions')]
     public function test_action_reads_the_keys_of_its_request(string $action, string $request, array $unused): void
@@ -53,6 +55,9 @@ class ActionInputKeysTest extends TestCase
         );
     }
 
+    /**
+     * @return array<string, array{class-string, class-string<IndexRequest|StoreRequest|UpdateRequest|LoginRequest>, list<string>}>
+     */
     public static function actions(): array
     {
         return [

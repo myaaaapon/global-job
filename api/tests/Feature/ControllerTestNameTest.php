@@ -47,7 +47,7 @@ class ControllerTestNameTest extends TestCase
     /**
      * 追加したコントローラーも対象になるように、ディレクトリから一覧を作る。
      *
-     * @return ReflectionClass[]
+     * @return list<ReflectionClass<object>>
      */
     private function controllers(): array
     {
@@ -96,6 +96,9 @@ class ControllerTestNameTest extends TestCase
 
     /**
      * 基底クラスのメソッドは除く。
+     *
+     * @param ReflectionClass<object> $controller
+     * @return list<string>
      */
     private function actionNames(ReflectionClass $controller): array
     {
@@ -109,6 +112,9 @@ class ControllerTestNameTest extends TestCase
 
     /**
      * PHPUnit がテストとして実行するメソッドのうち、このクラスに書いたもの。
+     *
+     * @param ReflectionClass<object> $test
+     * @return list<string>
      */
     private function testNames(ReflectionClass $test): array
     {
@@ -121,6 +127,10 @@ class ControllerTestNameTest extends TestCase
         return $this->sortedNames($methods);
     }
 
+    /**
+     * @param array<int, ReflectionMethod> $methods
+     * @return list<string>
+     */
     private function sortedNames(array $methods): array
     {
         $names = array_values(array_map(fn ($method) => $method->getName(), $methods));

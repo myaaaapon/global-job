@@ -78,6 +78,9 @@ class SchemaTest extends TestCase
         $this->assertContains($column, $this->leadingIndexColumns($table));
     }
 
+    /**
+     * @return array<string, array{string, string}> テーブル名と列名
+     */
     public static function indexedColumns(): array
     {
         $columns = [
