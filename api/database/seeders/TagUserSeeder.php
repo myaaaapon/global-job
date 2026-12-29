@@ -6,7 +6,7 @@ use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-class UserTagSeeder extends Seeder
+class TagUserSeeder extends Seeder
 {
     /**
      * データベースのシーダーを実行します。

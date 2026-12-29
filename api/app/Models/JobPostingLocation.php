@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $city_name 市区町村名
  * @property string|null $latitude 緯度
  * @property string|null $longitude 経度
- * @property string $raw_name 取得元の勤務地の表記
+ * @property string $raw_location 取得元の勤務地の表記
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  *
@@ -37,7 +37,7 @@ class JobPostingLocation extends Model
         'city_name',
         'latitude',
         'longitude',
-        'raw_name',
+        'raw_location',
     ];
 
     /**

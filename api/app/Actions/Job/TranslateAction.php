@@ -196,8 +196,8 @@ class TranslateAction
         $locations = [];
         foreach ($source['locations'] as $location) {
             $location['city_name'] = $this->column($location['city_name']);
-            $location['raw_name'] = $this->column($location['raw_name']);
-            if ($location['raw_name'] !== null) {
+            $location['raw_location'] = $this->column($location['raw_location']);
+            if ($location['raw_location'] !== null) {
                 $locations[] = $location;
             }
         }

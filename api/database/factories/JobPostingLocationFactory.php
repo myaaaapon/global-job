@@ -19,7 +19,7 @@ class JobPostingLocationFactory extends Factory
             'city_name' => '渋谷区',
             'latitude' => 35.6618,
             'longitude' => 139.7041,
-            'raw_name' => '東京都渋谷区',
+            'raw_location' => '東京都渋谷区',
         ];
     }
 }

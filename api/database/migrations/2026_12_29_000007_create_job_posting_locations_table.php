@@ -21,7 +21,7 @@ class CreateJobPostingLocationsTable extends Migration
             $table->string('city_name')->nullable()->comment('市区町村名');
             $table->decimal('latitude', 10, 7)->nullable()->comment('緯度');
             $table->decimal('longitude', 10, 7)->nullable()->comment('経度');
-            $table->string('raw_name')->comment('取得元の勤務地の表記');
+            $table->string('raw_location')->comment('取得元の勤務地の表記');
             $table->timestamps();
         });
     }

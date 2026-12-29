@@ -69,12 +69,12 @@ class TranslateActionTest extends TestCase
         $this->assertSame('116362.00', $posting->salary_max);
         $this->assertSame('USD', $posting->salary_currency);
         $this->assertSame('year', $posting->salary_interval);
-        $this->assertSame('USD 89508.0-116362.0 PA', $posting->salary_text);
+        $this->assertSame('USD 89508.0-116362.0 PA', $posting->raw_salary);
 
         $location = $posting->locations->sole();
         $this->assertSame(['US', 'US-MO', 'Kansas City'], [$location->country_code, $location->subdivision_code, $location->city_name]);
         $this->assertSame('39.0997000', $location->latitude);
-        $this->assertSame('Kansas City, Missouri', $location->raw_name);
+        $this->assertSame('Kansas City, Missouri', $location->raw_location);
     }
 
     public function test_values_that_cannot_be_converted_keep_original_text(): void
@@ -96,11 +96,11 @@ class TranslateActionTest extends TestCase
         $this->assertNull($posting->salary_max);
         $this->assertNull($posting->salary_currency);
         $this->assertNull($posting->salary_interval);
-        $this->assertSame('USD 100-200 PD', $posting->salary_text);
+        $this->assertSame('USD 100-200 PD', $posting->raw_salary);
         $this->assertNull($posting->published_on);
         $this->assertSame(
             [[null, null, null, 'Atlantis'], ['DE', null, null, 'Bavaria, Germany']],
-            $posting->locations->map(fn ($l) => [$l->country_code, $l->subdivision_code, $l->latitude, $l->raw_name])->all()
+            $posting->locations->map(fn ($l) => [$l->country_code, $l->subdivision_code, $l->latitude, $l->raw_location])->all()
         );
     }
 

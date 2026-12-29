@@ -131,7 +131,7 @@ class UsaJobsPayloadParser
             'salary_max' => $max,
             'salary_currency' => $converted ? self::CURRENCY : null,
             'salary_interval' => $converted ? $interval : null,
-            'salary_text' => $text === '' ? null : mb_substr($text, 0, 255),
+            'raw_salary' => $text === '' ? null : mb_substr($text, 0, 255),
         ];
     }
 
@@ -175,7 +175,7 @@ class UsaJobsPayloadParser
                 'city_name' => $city,
                 'latitude' => $located ? (float) $latitude : null,
                 'longitude' => $located ? (float) $longitude : null,
-                'raw_name' => $this->string($value['LocationName'] ?? null) ?: $city,
+                'raw_location' => $this->string($value['LocationName'] ?? null) ?: $city,
             ];
         }
 

@@ -28,7 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $salary_max 報酬の上限
  * @property string|null $salary_currency 通貨 (ISO 4217)
  * @property string|null $salary_interval 支払い間隔
- * @property string|null $salary_text 取得元の報酬の表記
+ * @property string|null $raw_salary 取得元の報酬の表記
  * @property Carbon|null $published_on 取得元が公開した日
  * @property string|null $image_url
  * @property Carbon|null $created_at
@@ -63,7 +63,7 @@ class JobPosting extends Model
         'salary_max',
         'salary_currency',
         'salary_interval',
-        'salary_text',
+        'raw_salary',
         'published_on',
         'image_url',
     ];

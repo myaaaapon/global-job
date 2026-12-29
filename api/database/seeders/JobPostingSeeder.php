@@ -44,7 +44,7 @@ class JobPostingSeeder extends Seeder
                 'salary_max' => $amount,
                 'salary_currency' => 'JPY',
                 'salary_interval' => $interval,
-                'salary_text' => $text,
+                'raw_salary' => $text,
             ]);
             $posting->tags()->attach($tags->random(2)->modelKeys());
 
@@ -58,7 +58,7 @@ class JobPostingSeeder extends Seeder
                     'city_name' => $city,
                     'latitude' => null,
                     'longitude' => null,
-                    'raw_name' => $name,
+                    'raw_location' => $name,
                 ]);
             }
         }

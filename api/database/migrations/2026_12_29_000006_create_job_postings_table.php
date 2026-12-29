@@ -28,7 +28,7 @@ class CreateJobPostingsTable extends Migration
             $table->decimal('salary_max', 12, 2)->nullable()->comment('報酬の上限');
             $table->char('salary_currency', 3)->nullable()->comment('報酬の通貨 (ISO 4217)');
             $table->string('salary_interval', 10)->nullable()->comment('報酬の支払い間隔 (year, month, hour)');
-            $table->string('salary_text')->nullable()->comment('取得元の報酬の表記');
+            $table->string('raw_salary')->nullable()->comment('取得元の報酬の表記');
             $table->date('published_on')->nullable()->index()->comment('取得元が公開した日');
             $table->string('image_url')->nullable()->comment('画像の URL');
             $table->timestamps();

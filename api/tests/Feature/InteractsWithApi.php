@@ -61,7 +61,7 @@ trait InteractsWithApi
             'salary_max' => 600000,
             'salary_currency' => 'JPY',
             'salary_interval' => 'month',
-            'salary_text' => '50万円/月',
+            'raw_salary' => '50万円/月',
             'published_on' => '2023-07-01',
             'image_url' => 'https://example.com/image.png',
         ], $attributes));
@@ -85,7 +85,7 @@ trait InteractsWithApi
             'description' => $posting->description,
             'published_on' => '2023-07-01',
             'image_url' => 'https://example.com/image.png',
-            'salary' => ['min' => '500000.00', 'max' => '600000.00', 'currency' => 'JPY', 'interval' => 'month', 'text' => '50万円/月'],
+            'salary' => ['min' => '500000.00', 'max' => '600000.00', 'currency' => 'JPY', 'interval' => 'month', 'raw' => '50万円/月'],
             'company' => [
                 'id' => $this->fixtures['company']->id,
                 'name' => 'ABC',
@@ -97,7 +97,7 @@ trait InteractsWithApi
                 'city_name' => '渋谷区',
                 'latitude' => '35.6618000',
                 'longitude' => '139.7041000',
-                'raw_name' => '東京都渋谷区',
+                'raw_location' => '東京都渋谷区',
             ]],
             'category' => ['id' => Category::Backend->value, 'name' => 'バックエンドエンジニア'],
             'contract_type' => ['id' => ContractType::Outsourcing->value, 'name' => '業務委託'],

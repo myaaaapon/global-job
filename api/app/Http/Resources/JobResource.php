@@ -36,7 +36,7 @@ class JobResource extends JsonResource
                 'max' => $item->salary_max,
                 'currency' => $item->salary_currency,
                 'interval' => $item->salary_interval,
-                'text' => $item->salary_text,
+                'raw' => $item->raw_salary,
             ]),
             'company' => [
                 'id' => $item->company->id,
@@ -53,7 +53,7 @@ class JobResource extends JsonResource
                     'city_name' => $location->city_name,
                     'latitude' => $location->latitude,
                     'longitude' => $location->longitude,
-                    'raw_name' => $location->raw_name,
+                    'raw_location' => $location->raw_location,
                 ];
             })->all(),
             'category' => [
