@@ -15,7 +15,7 @@ abstract class TestCase extends BaseTestCase
      * config:cache が残っていると phpunit.xml の指定が効かず、開発用 DB が消えるため。
      * DATABASE_URL は設定値を接続時に上書きするので、設定ではなく接続そのものを見る。
      *
-     * @return array
+     * @return array<class-string, int>
      * @throws RuntimeException インメモリの SQLite 以外に接続している場合
      */
     protected function setUpTraits()

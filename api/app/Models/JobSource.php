@@ -31,7 +31,7 @@ class JobSource extends Model
     protected $fillable = ['name', 'base_url'];
 
     /**
-     * @return HasMany
+     * @return HasMany<JobImport, $this>
      */
     public function jobImports(): HasMany
     {

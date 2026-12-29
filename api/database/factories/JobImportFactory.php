@@ -29,7 +29,7 @@ class JobImportFactory extends Factory
     /**
      * USAJOBS Search API の応答の1件分の形をした、架空の求人。
      *
-     * @param array $descriptor MatchedObjectDescriptor の上書きする項目
+     * @param array<string, mixed> $descriptor MatchedObjectDescriptor の上書きする項目
      * @return string
      */
     public static function payload(array $descriptor = []): string

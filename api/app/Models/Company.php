@@ -33,7 +33,7 @@ class Company extends Model
     protected $fillable = ['name', 'country_id'];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<Country, $this>
      */
     public function country(): BelongsTo
     {
@@ -41,7 +41,7 @@ class Company extends Model
     }
 
     /**
-     * @return HasMany
+     * @return HasMany<JobPosting, $this>
      */
     public function jobPostings(): HasMany
     {

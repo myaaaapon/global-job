@@ -51,7 +51,7 @@ class JobPostingLocation extends Model
     ];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<JobPosting, $this>
      */
     public function jobPosting(): BelongsTo
     {

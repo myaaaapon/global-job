@@ -9,6 +9,9 @@ use App\Enums\RemoteType;
  * USAJOBS Search API の応答の1件分 (SearchResultItems の要素) から、決まった変換で得られる値を取り出す。
  * 応答の形は取得元ごとに違うため、取得元を増やすときは、同じキーを返すクラスを足す。
  * 文字列は取得元の値のままで、表示できる形に整えるのは呼び出し側である。
+ *
+ * @phpstan-type Salary array{salary_min: float|null, salary_max: float|null, salary_currency: string|null, salary_interval: string|null, raw_salary: string|null}
+ * @phpstan-type Location array{country_code: string|null, subdivision_code: string|null, city_name: string, latitude: float|null, longitude: float|null, raw_location: string}
  */
 class UsaJobsPayloadParser
 {
@@ -43,7 +46,7 @@ class UsaJobsPayloadParser
 
     /**
      * @param string $payload 取得した生の応答
-     * @return array|null 題名、仕事内容、会社名を読み取れない場合は null
+     * @return array{title: string, description: string, company_name: string, company_country: array{code: string, name: string}, contract_type: ContractType, remote_type: RemoteType, published_on: string, salary: Salary, locations: list<Location>}|null 題名、仕事内容、会社名を読み取れない場合は null
      */
     public function parse(string $payload): ?array
     {
@@ -82,7 +85,7 @@ class UsaJobsPayloadParser
     }
 
     /**
-     * @param array $descriptor MatchedObjectDescriptor
+     * @param array<mixed> $descriptor MatchedObjectDescriptor
      * @return string
      */
     private function description(array $descriptor): string
@@ -105,7 +108,7 @@ class UsaJobsPayloadParser
      * 支払い間隔が分からない金額は比べられないため、数値にしない。
      *
      * @param mixed $remunerations PositionRemuneration
-     * @return array salary_ で始まるカラムの値
+     * @return Salary salary_ で始まるカラムの値
      */
     private function salary($remunerations): array
     {
@@ -155,7 +158,7 @@ class UsaJobsPayloadParser
      * 座標は、緯度と経度がともに 0 の場合は未設定とみなす。
      *
      * @param mixed $values PositionLocation
-     * @return array job_posting_locations のカラムの値の配列
+     * @return list<Location> job_posting_locations のカラムの値の配列
      */
     private function locations($values): array
     {

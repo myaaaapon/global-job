@@ -31,7 +31,7 @@ class Country extends Model
     protected $fillable = ['code', 'name'];
 
     /**
-     * @return HasMany
+     * @return HasMany<Company, $this>
      */
     public function companies(): HasMany
     {

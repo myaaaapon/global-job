@@ -3,6 +3,8 @@
 namespace App\Actions\Job;
 
 use App\Enums\Category;
+use App\Enums\ContractType;
+use App\Enums\RemoteType;
 use App\Models\Company;
 use App\Models\Country;
 use App\Models\JobImport;
@@ -16,6 +18,13 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * 未翻訳の求人を翻訳して保存する。
+ *
+ * Source は取得した応答の値を保存できる形に整えたもの、Translation は検証済みの翻訳結果である。
+ *
+ * @phpstan-import-type Salary from UsaJobsPayloadParser
+ * @phpstan-type Location array{country_code: string|null, subdivision_code: string|null, city_name: string|null, latitude: float|null, longitude: float|null, raw_location: string}
+ * @phpstan-type Source array{title: string, description: string, company_name: string, company_country: array{code: string, name: string}, contract_type: ContractType, remote_type: RemoteType, published_on: string|null, salary: Salary, locations: list<Location>}
+ * @phpstan-type Translation array{title: string, description: string, category_name: string|null, tags: list<string>}
  */
 class TranslateAction
 {
@@ -185,7 +194,7 @@ class TranslateAction
      * 応答から値を取り出し、翻訳しない値はカラムに入る形へ整える。
      *
      * @param string $payload 取得した生の応答
-     * @return array|null 会社名などの必須の値を読み取れない場合は null
+     * @return Source|null 会社名などの必須の値を読み取れない場合は null
      */
     private function read(string $payload): ?array
     {
@@ -219,7 +228,7 @@ class TranslateAction
      * 応答の値もそのまま画面に出るため、翻訳結果の1行の項目と同じ基準で調べる。
      * 切り詰めると別の会社や勤務地と同じ値になり得るため、長い値は保存しない。
      *
-     * @param array $source タグと不可視の文字を取り除いた、応答の値
+     * @param Source $source タグと不可視の文字を取り除いた、応答の値
      * @return string|null 保存できない理由を表す識別子。保存できる場合は null
      */
     private function rejectionReason(array $source): ?string
@@ -269,8 +278,8 @@ class TranslateAction
      * 翻訳結果を1つのトランザクションで保存する。対象の求人がすでにある場合は何もしない。
      *
      * @param int $jobImportId
-     * @param array<string, mixed> $source 応答から取り出した値
-     * @param array<string, mixed> $translation 検証済みの翻訳結果
+     * @param Source $source 応答から取り出した値
+     * @param Translation $translation 検証済みの翻訳結果
      * @param Category $category
      * @param int[] $tagIds
      * @return void
@@ -326,7 +335,7 @@ class TranslateAction
     /**
      * 会社を名前で引き、なければ国とともに登録する。登録済みの会社は上書きしない。
      *
-     * @param array $source 応答から取り出した値
+     * @param Source $source 応答から取り出した値
      * @return Company
      */
     private function findOrCreateCompany(array $source): Company
@@ -387,9 +396,9 @@ class TranslateAction
      * 題名と仕事内容は代わりの値を作れないため必須である。
      * 職種とタグは決まった値と突き合わせて使うため、ここでは形だけを確かめる。
      *
-     * @param array $response
+     * @param array<mixed> $response
      * @param string $reason 保存できない場合に、理由を表す識別子を入れる
-     * @return array|null 保存できない場合は null
+     * @return Translation|null 保存できない場合は null
      */
     private function normalize(array $response, string &$reason): ?array
     {
@@ -441,7 +450,7 @@ class TranslateAction
     }
 
     /**
-     * @param array $response
+     * @param array<mixed> $response
      * @return bool キーが想定内で、値が文字列、数値、null（tag はその配列）の場合は true
      */
     private function hasExpectedShape(array $response): bool
@@ -468,7 +477,7 @@ class TranslateAction
     /**
      * 1行の項目の URL は誘導に使われ得るため、調べる。
      *
-     * @param array $values 文字列か null の配列
+     * @param array<int, string|null> $values
      */
     private function containsUrl(array $values): bool
     {

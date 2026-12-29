@@ -49,7 +49,7 @@ class JobImport extends Model
     ];
 
     /**
-     * @return BelongsTo
+     * @return BelongsTo<JobSource, $this>
      */
     public function jobSource(): BelongsTo
     {
@@ -57,7 +57,7 @@ class JobImport extends Model
     }
 
     /**
-     * @return HasOne
+     * @return HasOne<JobPosting, $this>
      */
     public function jobPosting(): HasOne
     {

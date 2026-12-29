@@ -41,7 +41,7 @@ class ModelTableNameTest extends TestCase
      * 追加したモデルも対象になるように、ディレクトリから一覧を作る。
      * データプロバイダはアプリの起動前に呼ばれるため、app_path() は使えない。
      *
-     * @return array
+     * @return array<string, array{string}>
      */
     public static function models(): array
     {

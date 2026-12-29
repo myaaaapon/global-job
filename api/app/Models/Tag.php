@@ -31,7 +31,7 @@ class Tag extends Model
     protected $fillable = ['name'];
 
     /**
-     * @return BelongsToMany
+     * @return BelongsToMany<User, $this>
      */
     public function users(): BelongsToMany
     {
@@ -39,7 +39,7 @@ class Tag extends Model
     }
 
     /**
-     * @return BelongsToMany
+     * @return BelongsToMany<JobPosting, $this>
      */
     public function jobPostings(): BelongsToMany
     {

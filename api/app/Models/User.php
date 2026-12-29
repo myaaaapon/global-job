@@ -66,7 +66,7 @@ class User extends Authenticatable
     protected $fillable = ['name', 'email', 'password', 'status'];
 
     /**
-     * @return BelongsToMany
+     * @return BelongsToMany<Tag, $this>
      */
     public function tags(): BelongsToMany
     {
