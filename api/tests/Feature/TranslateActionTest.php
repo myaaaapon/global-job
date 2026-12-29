@@ -105,6 +105,37 @@ class TranslateActionTest extends TestCase
     }
 
     /**
+     * 列に入らない金額と座標は、値がないものとする。
+     *
+     * @dataProvider amountsOutOfRange
+     */
+    public function test_value_out_of_range_is_not_saved(string $amount): void
+    {
+        JobImport::factory()->create(['payload' => JobImportFactory::payload([
+            'PositionRemuneration' => [['MinimumRange' => $amount, 'MaximumRange' => '200', 'RateIntervalCode' => 'PA']],
+            'PositionLocation' => [['LocationName' => 'Nowhere', 'Latitude' => 91, 'Longitude' => 10]],
+        ])]);
+        $this->translator->shouldReceive('translate')->andReturn($this->response());
+
+        $this->translate(5);
+
+        $posting = JobPosting::sole();
+        $this->assertNull($posting->salary_min);
+        $this->assertSame('200.00', $posting->salary_max);
+        $this->assertNull($posting->locations->sole()->latitude);
+        $this->assertNull($posting->locations->sole()->longitude);
+    }
+
+    public function amountsOutOfRange(): array
+    {
+        return [
+            'negative' => ['-1'],
+            'too large' => ['10000000000'],
+            'not a number' => ['abc'],
+        ];
+    }
+
+    /**
      * @dataProvider unreadablePayloads
      */
     public function test_unreadable_payload_is_marked_without_calling_translator(string $payload): void
@@ -125,6 +156,8 @@ class TranslateActionTest extends TestCase
             'html' => ['<html><body>Job</body></html>'],
             'other format' => ['{"title": "Job"}'],
             'no organization' => [JobImportFactory::payload(['OrganizationName' => ''])],
+            'no title' => [JobImportFactory::payload(['PositionTitle' => ''])],
+            'no description' => [JobImportFactory::payload(['UserArea' => []])],
         ];
     }
 
@@ -180,5 +213,70 @@ class TranslateActionTest extends TestCase
 
         $this->assertSame(0, JobImport::whereNotNull('translation_failed_at')->count());
         $this->assertSame(0, JobPosting::count());
+    }
+
+    public function test_html_is_removed_from_translation(): void
+    {
+        JobImport::factory()->create();
+        $this->translator->shouldReceive('translate')->andReturn($this->response([
+            'title' => '<b>題名</b>',
+            'description' => '<script>x</script><p>本文</p>',
+        ]));
+
+        $this->translate(5);
+
+        $posting = JobPosting::sole();
+        $this->assertSame('題名', $posting->title);
+        $this->assertSame('x本文', $posting->description);
+    }
+
+    public function test_values_taken_from_payload_are_cleaned(): void
+    {
+        JobImport::factory()->create(['payload' => JobImportFactory::payload([
+            'OrganizationName' => "<b>Sample</b>\u{202E} Bureau",
+            'PositionLocation' => [['LocationName' => "<i>Tokyo</i>\u{200B}\nJapan", 'CityName' => '<i>Tokyo</i>']],
+            'PositionRemuneration' => [['MinimumRange' => '<b>100</b>', 'MaximumRange' => "2\u{202E}00", 'RateIntervalCode' => 'PA']],
+        ])]);
+        $this->translator->shouldReceive('translate')->andReturn($this->response());
+
+        $this->translate(5);
+
+        $posting = JobPosting::sole();
+        $this->assertSame('USD 100-200 PA', $posting->raw_salary);
+        $this->assertSame('Sample Bureau', $posting->company->name);
+        $this->assertSame(['Tokyo Japan', 'Tokyo'], [$posting->locations[0]->raw_location, $posting->locations[0]->city_name]);
+    }
+
+    /**
+     * @dataProvider unsavableValues
+     */
+    public function test_unsavable_payload_value_is_marked_without_calling_translator(array $descriptor, string $reason): void
+    {
+        $jobImport = JobImport::factory()->create(['payload' => JobImportFactory::payload($descriptor)]);
+        $this->translator->shouldNotReceive('translate');
+
+        $this->assertSame(1, $this->translate(10)['failed']);
+
+        $this->assertSame($reason, $jobImport->fresh()->translation_failure_reason);
+        $this->assertSame(0, JobPosting::count());
+    }
+
+    public function unsavableValues(): array
+    {
+        $url = 'https://example.com/';
+        $long = str_repeat('a', 256);
+        $salary = fn (string $minimum) => ['PositionRemuneration' => [['MinimumRange' => $minimum, 'MaximumRange' => '2', 'RateIntervalCode' => 'PA']]];
+        $location = fn (string $name, string $city) => ['PositionLocation' => [['LocationName' => $name, 'CityName' => $city]]];
+
+        return [
+            'url in salary' => [$salary($url), 'url_in_field'],
+            'full width url in salary' => [$salary('ｗｗｗ．ｅｘａｍｐｌｅ'), 'url_in_field'],
+            'url in company' => [['OrganizationName' => $url], 'url_in_field'],
+            'url in location' => [$location($url, 'Tokyo'), 'url_in_field'],
+            'url in city' => [$location('Tokyo', $url), 'url_in_field'],
+            'long salary' => [$salary($long), 'too_long'],
+            'long company' => [['OrganizationName' => $long], 'too_long'],
+            'long location' => [$location($long, 'Tokyo'), 'too_long'],
+        ];
     }
 }

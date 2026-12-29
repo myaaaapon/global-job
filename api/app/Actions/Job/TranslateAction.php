@@ -117,6 +117,14 @@ class TranslateAction
                 continue;
             }
 
+            /** 取り出した値が保存できない場合は、料金のかかる翻訳を呼ばない */
+            $reason = $this->rejectionReason($source);
+            if ($reason !== null) {
+                $this->markFailed($jobImport->id, $reason);
+                $result['failed']++;
+                continue;
+            }
+
             $content = "{$source['title']}\n\n{$source['description']}";
             $visible = $this->removeInvisible($content);
 
@@ -186,17 +194,18 @@ class TranslateAction
             return null;
         }
 
-        $source['company_name'] = $this->column($source['company_name']);
+        $source['company_name'] = $this->text($source['company_name']);
         if ($source['company_name'] === null) {
             return null;
         }
 
         $source['published_on'] = $this->date($source['published_on']);
+        $source['salary']['raw_salary'] = $this->text($source['salary']['raw_salary']);
 
         $locations = [];
         foreach ($source['locations'] as $location) {
-            $location['city_name'] = $this->column($location['city_name']);
-            $location['raw_location'] = $this->column($location['raw_location']);
+            $location['city_name'] = $this->text($location['city_name']);
+            $location['raw_location'] = $this->text($location['raw_location']);
             if ($location['raw_location'] !== null) {
                 $locations[] = $location;
             }
@@ -207,14 +216,27 @@ class TranslateAction
     }
 
     /**
-     * @param mixed $value
-     * @return string|null カラムに入る長さの1行の文字列
+     * 応答の値もそのまま画面に出るため、翻訳結果の1行の項目と同じ基準で調べる。
+     * 切り詰めると別の会社や勤務地と同じ値になり得るため、長い値は保存しない。
+     *
+     * @param array $source タグと不可視の文字を取り除いた、応答の値
+     * @return string|null 保存できない理由を表す識別子。保存できる場合は null
      */
-    private function column($value): ?string
+    private function rejectionReason(array $source): ?string
     {
-        $text = $this->text($value);
+        $values = array_merge(
+            [$source['company_name'], $source['salary']['raw_salary']],
+            array_column($source['locations'], 'city_name'),
+            array_column($source['locations'], 'raw_location')
+        );
 
-        return $text === null ? null : mb_substr($text, 0, self::MAX_STRING_LENGTH);
+        foreach ($values as $value) {
+            if ($value !== null && mb_strlen($value) > self::MAX_STRING_LENGTH) {
+                return 'too_long';
+            }
+        }
+
+        return $this->containsUrl($values) ? 'url_in_field' : null;
     }
 
     private function category(?string $name): ?Category

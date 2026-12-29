@@ -48,7 +48,7 @@ docker compose exec app php artisan schedule:list
 
 求人の原文は外部の入力として扱う。指示の上書きを試みる言い回しがある原文は、API に送らず失敗にする。ゼロ幅文字などの不可視の文字は、取り除いてから送る。どちらも `job_imports.suspicious_input_reason` に理由 (`instruction_override`、`invisible_characters`) が残り、理由ごとに件数を数えられる。検知は補助で、多くの方法で迂回できる。防御の本体は出力の検証である。言い回しの検知は網羅できず、誤検知もある。`instruction_override` の行は、`translation_failed_at` を NULL に戻しても再び失敗する。
 
-翻訳できなかった行 (応答 `payload` から題名、仕事内容、会社名を読み取れない、翻訳結果に想定外のキーや型がある、タグが 30 個を超える、題名が長すぎるか URL がある、仕事内容に日本語の文字がない、応答が JSON でない、本文が空 (`content` が null)、題名か仕事内容がない、400 のエラーコードが `context_length_exceeded`、`content_policy_violation`、`content_filter`、`invalid_prompt`) は `job_imports.translation_failed_at` に日時が入り、対象から外れる。理由は `translation_failure_reason` に残る。もう一度試すときは `translation_failed_at` を NULL に戻す。API の呼び出し自体に失敗した場合 (上に挙げた以外のエラーを含む) は記録せずに中断し、次の実行でやり直す。同じ行が原因で失敗し続けると、後続は進まない。原因はログ (`api/storage/logs/laravel.log`) に残る。
+翻訳できなかった行 (応答 `payload` から題名、仕事内容、会社名を読み取れない、翻訳結果に想定外のキーや型がある、タグが 30 個を超える、題名が長すぎるか URL がある、応答から取り出した会社名、勤務地、報酬の表記が 255 文字を超えるか URL がある (この場合は API を呼ばない)、仕事内容に日本語の文字がない、応答が JSON でない、本文が空 (`content` が null)、題名か仕事内容がない、400 のエラーコードが `context_length_exceeded`、`content_policy_violation`、`content_filter`、`invalid_prompt`) は `job_imports.translation_failed_at` に日時が入り、対象から外れる。理由は `translation_failure_reason` に残る。もう一度試すときは `translation_failed_at` を NULL に戻す。API の呼び出し自体に失敗した場合 (上に挙げた以外のエラーを含む) は記録せずに中断し、次の実行でやり直す。同じ行が原因で失敗し続けると、後続は進まない。原因はログ (`api/storage/logs/laravel.log`) に残る。
 
 ## スキーマの作り直し
 

@@ -131,7 +131,7 @@ class UsaJobsPayloadParser
             'salary_max' => $max,
             'salary_currency' => $converted ? self::CURRENCY : null,
             'salary_interval' => $converted ? $interval : null,
-            'raw_salary' => $text === '' ? null : mb_substr($text, 0, 255),
+            'raw_salary' => $text === '' ? null : $text,
         ];
     }
 

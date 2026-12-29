@@ -15,7 +15,7 @@ class CreateCompaniesTable extends Migration
             $table->id();
             $table->string('name')->unique()->comment('会社名');
             /** 本社の国が分からない取得元があるため NULL を許す。勤務地は求人が持つ */
-            $table->foreignId('country_id')->nullable()->index()->constrained()->comment('本社の国');
+            $table->foreignId('country_id')->nullable()->index()->comment('本社の国')->constrained();
             $table->timestamps();
         });
     }
