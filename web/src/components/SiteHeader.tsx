@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { setLocale, setViewer } from '@/lib/actions';
+import { logout, setLocale } from '@/lib/actions';
 import type { RequestContext } from '@/lib/api/jobs';
 import { LOCALES, messages } from '@/lib/i18n/messages';
-import { VIEWERS } from '@/lib/preferences';
+import { NavLink } from './NavLink';
 import { PendingLink } from './PendingLink';
 import styles from './SiteHeader.module.css';
 import ui from './ui.module.css';
@@ -34,27 +34,25 @@ export function SiteHeader({ locale, viewer }: RequestContext) {
           </Link>
           <nav className={styles.nav} aria-label={t.main_nav}>
             <Link href="/">{t.nav_home}</Link>
-            {/* この PR の画面はどちらも「求人を探す」の配下にある */}
-            <Link href="/jobs" aria-current="page">
-              {t.nav_search}
-            </Link>
+            <NavLink href="/jobs">{t.nav_search}</NavLink>
             <PendingLink title={t.not_ready}>{member ? t.nav_mypage : t.nav_register}</PendingLink>
           </nav>
           <div className={styles.right}>
-            <span className={styles.viewAs}>
-              {t.viewas}
-              <form action={setViewer} className={styles.seg}>
-                {VIEWERS.map((value) => (
-                  <button key={value} name="viewer" value={value} aria-pressed={value === viewer}>
-                    {t[value]}
-                  </button>
-                ))}
+            {member ? (
+              <form action={logout}>
+                <button type="submit" className={ui.btnLine}>
+                  {t.logout}
+                </button>
               </form>
-            </span>
-            {!member && (
-              <PendingLink className={ui.btnSm} title={t.not_ready}>
-                {t.nav_register}
-              </PendingLink>
+            ) : (
+              <>
+                <Link className={ui.btnLine} href="/login">
+                  {t.login}
+                </Link>
+                <PendingLink className={ui.btnSm} title={t.not_ready}>
+                  {t.nav_register}
+                </PendingLink>
+              </>
             )}
           </div>
         </div>

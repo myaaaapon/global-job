@@ -103,39 +103,6 @@
   gap: var(--sp-3);
 }
 
-.viewAs {
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-.seg {
-  display: inline-flex;
-  border: 1px solid var(--base-line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.seg button {
-  background: var(--base-surface);
-  border: 0;
-  font-size: var(--fs-xs);
-  padding: var(--sp-1) var(--sp-3);
-  cursor: pointer;
-  color: var(--ink-2);
-}
-
-.seg button + button {
-  border-left: 1px solid var(--base-line);
-}
-
-.seg button[aria-pressed='true'] {
-  background: var(--main);
-  color: var(--on-dark);
-}
-
 /** 狭い画面では左の文言を落とし、ヘッダーは2段にする */
 @media (width <= 47.5rem) {
   .lead {

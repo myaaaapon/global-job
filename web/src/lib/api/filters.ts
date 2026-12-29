@@ -1,5 +1,5 @@
 /**
- * 絞り込み条件。クライアント部品からも読むため、データを持つモジュールを読み込まない。
+ * 絞り込み条件。クライアント部品からも読むため、サーバー専用のモジュールを読み込まない。
  */
 
 export type Viewer = 'guest' | 'member';
@@ -8,28 +8,33 @@ export const SORT_ORDERS = ['new', 'high', 'low'] as const;
 export type SortOrder = (typeof SORT_ORDERS)[number];
 
 /**
- * 画面の絞り込み条件。
- * 現在の API が受け付けるのは category_id、country_id、remote_id（各1つ）、tag、limit だけで、
- * 複数選択、キーワード、契約形態、並び替えは未対応。
+ * API が受け付ける q の文字数。
+ * API 側にも同じ値があり（IndexRequest の KEYWORD_MAX_LENGTH）、ずれるとここで切った値を API が拒む。
  */
+export const KEYWORD_MAX_LENGTH = 100;
+
+/** GET /api/jobs のクエリ。同じ条件の複数の値は、いずれかに一致すればよい */
 export type JobFilters = {
   q: string;
-  category_id: number[];
-  country_id: number[];
-  remote_id: number[];
-  contract_type_id: number[];
-  tag: number[];
+  categories: number[];
+  /** ISO 3166-1 alpha-2 */
+  company_country_codes: string[];
+  remote_types: number[];
+  contract_types: number[];
+  tags: number[];
   sort: SortOrder;
+  page: number;
 };
 
 export const EMPTY_FILTERS: JobFilters = {
   q: '',
-  category_id: [],
-  country_id: [],
-  remote_id: [],
-  contract_type_id: [],
-  tag: [],
+  categories: [],
+  company_country_codes: [],
+  remote_types: [],
+  contract_types: [],
+  tags: [],
   sort: 'new',
+  page: 1,
 };
 
 /** 非会員は報酬順を使えない。値を隠しても、並び順から大小が分かるため */

@@ -48,6 +48,11 @@
   background: var(--base-sunken);
 }
 
+.source {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
 .prose {
   padding: var(--sp-5) var(--pad);
   font-size: var(--fs-lg);

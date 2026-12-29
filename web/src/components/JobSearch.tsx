@@ -2,16 +2,21 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useOptimistic, useRef, useTransition, type ReactNode } from 'react';
-import { EMPTY_FILTERS, type JobFilters, type SortOrder } from '@/lib/api/filters';
+import {
+  EMPTY_FILTERS,
+  KEYWORD_MAX_LENGTH,
+  type JobFilters,
+  type SortOrder,
+} from '@/lib/api/filters';
 import type { Messages } from '@/lib/i18n/messages';
-import { toQueryString, type IdKey } from '@/lib/searchParams';
+import { jobsHref, type ListKey } from '@/lib/searchParams';
 import styles from './JobSearch.module.css';
 import ui from './ui.module.css';
 
 export type Facet = {
-  key: IdKey;
+  key: ListKey;
   title: string;
-  options: { id: number; label: string; count: number }[];
+  options: { value: number | string; label: string; count: number }[];
 };
 
 type Props = {
@@ -38,18 +43,20 @@ export function JobSearch({ t, filters, facets, sorts, total, children }: Props)
   }, [filters.q]);
 
   const apply = (change: Partial<JobFilters>) => {
-    const next = { ...current, q: keyword.current?.value ?? '', ...change };
+    /** 条件を変えたら、1ページ目から表示する */
+    const next = { ...current, q: keyword.current?.value ?? '', page: 1, ...change };
     startTransition(() => {
       setCurrent(next);
-      const query = toQueryString(next);
-      router.replace(query ? `/jobs?${query}` : '/jobs', { scroll: false });
+      router.replace(jobsHref(next), { scroll: false });
     });
   };
 
-  const toggle = (key: IdKey, id: number, checked: boolean) =>
+  const toggle = (key: ListKey, value: number | string, checked: boolean) => {
+    const selected: (number | string)[] = current[key];
     apply({
-      [key]: checked ? [...current[key], id] : current[key].filter((value) => value !== id),
+      [key]: checked ? [...selected, value] : selected.filter((item) => item !== value),
     });
+  };
 
   const reset = () => {
     if (keyword.current) keyword.current.value = '';
@@ -72,6 +79,7 @@ export function JobSearch({ t, filters, facets, sorts, total, children }: Props)
               <input
                 ref={keyword}
                 type="text"
+                maxLength={KEYWORD_MAX_LENGTH}
                 defaultValue={filters.q}
                 placeholder={t.kw_ph}
                 aria-label={t.search}
@@ -91,11 +99,11 @@ export function JobSearch({ t, filters, facets, sorts, total, children }: Props)
               <div key={facet.key} className={styles.facet}>
                 <h3>{facet.title}</h3>
                 {facet.options.map((option) => (
-                  <label key={option.id}>
+                  <label key={option.value}>
                     <input
                       type="checkbox"
-                      checked={current[facet.key].includes(option.id)}
-                      onChange={(event) => toggle(facet.key, option.id, event.target.checked)}
+                      checked={(current[facet.key] as (number | string)[]).includes(option.value)}
+                      onChange={(event) => toggle(facet.key, option.value, event.target.checked)}
                     />
                     {option.label}
                     <span className={styles.facetCount}>{option.count}</span>
